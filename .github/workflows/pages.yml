@@ -1,0 +1,60 @@
+name: Publish player to GitHub Pages
+
+on:
+  release:
+    types: [published]
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: Published stable release tag
+        required: true
+        type: string
+
+permissions: {}
+
+concurrency: github-pages
+
+jobs:
+  package:
+    if: github.event_name == 'workflow_dispatch' || github.event.release.prerelease == false
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - name: Download and verify the standalone player
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ inputs.tag || github.event.release.tag_name }}
+        run: |
+          set -euo pipefail
+          release=$(gh api "repos/$GITHUB_REPOSITORY/releases/tags/$(jq -rn --arg tag "$TAG" '$tag | @uri')")
+          digest=$(jq -er --arg tag "$TAG" '
+            select(.tag_name == $tag and .draft == false and .prerelease == false)
+            | .assets[] | select(.name == "guitar-puuro.html" and .state == "uploaded")
+            | .digest | select(test("^sha256:[0-9a-f]{64}$"))
+          ' <<< "$release") || {
+            echo "::error::Expected a stable release with guitar-puuro.html and a SHA-256 digest."
+            exit 1
+          }
+          mkdir _site
+          gh release download --repo "$GITHUB_REPOSITORY" --pattern guitar-puuro.html --output _site/index.html -- "$TAG"
+          printf '%s  _site/index.html\n' "${digest#sha256:}" | sha256sum --check
+
+      - uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf
+        with:
+          path: _site
+
+  deploy:
+    needs: package
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346

@@ -2,9 +2,11 @@
 
 Guitar Puuro is a browser-based guitar practice player. It opens with an original eight-bar exercise with clean lead, distorted rhythm, and drums. You can slow it down, loop a section, switch between tab and standard notation, and mute or solo tracks.
 
-## Run locally
+[Play online](https://akaraoglu.github.io/guitar_puuro/) · [Download offline](https://github.com/akaraoglu/guitar_puuro/releases/latest/download/guitar-puuro.html)
 
-[Download guitar-puuro.html](https://github.com/akaraoglu/guitar_puuro/releases/latest/download/guitar-puuro.html) and open it directly in your browser. The single file includes the player, demo, and sounds. You can move it to another folder or device and open it offline.
+## Play online or offline
+
+The hosted player and the offline download use the same standalone HTML file. The first load is about 53 MiB because the demo and sounds are included. To practice without internet access, save `guitar-puuro.html` and open it directly in your browser.
 
 Tap or click **Play** when the sounds finish loading.
 
@@ -38,7 +40,10 @@ Open the [GitHub release](https://github.com/akaraoglu/guitar_puuro/releases) fo
 
 1. Update the release link in the **Licenses and source** section of `app.html` to match the new tag.
 2. Build and test `guitar-puuro.html` from the tagged source.
-3. Upload only `guitar-puuro.html` to the GitHub release. Verify that GitHub’s automatic source archive builds the same file.
+3. Attach only `guitar-puuro.html` to the draft release before publishing. Verify that GitHub’s automatic source archive builds the same file.
+4. Publish the stable release and check **Actions → Publish player to GitHub Pages**. The workflow verifies the download against GitHub’s SHA-256 digest and publishes it as `index.html`. Branch pushes, drafts and prereleases leave the site unchanged.
+
+To deploy an existing stable release or roll back the site, choose **Actions → Publish player to GitHub Pages → Run workflow** on `main` and enter the release tag, such as `v1.0.0`. This changes only the hosted version. The offline link follows GitHub’s latest release.
 
 ## License
 
