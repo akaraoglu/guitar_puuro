@@ -1,0 +1,2082 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="ember" data-mode="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Guitar Puuro — Guitar Pro Study Console</title>
+<link rel="icon" href="data:,">
+<style>
+/*
+ * Color palette: Ember — adapted from Flexoki by Steph Ango (MIT License).
+ * Copyright (c) 2023 Steph Ango.
+ * Permission is hereby granted, free of charge, to any person obtaining a copy
+ * of this software and associated documentation files (the "Software"), to deal
+ * in the Software without restriction, including without limitation the rights
+ * to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+ * copies of the Software, and to permit persons to whom the Software is
+ * furnished to do so, subject to the following conditions:
+ * The above copyright notice and this permission notice shall be included in
+ * all copies or substantial portions of the Software.
+ *
+ * THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+ * IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+ * FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+ * AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+ * LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+ * OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+ * SOFTWARE.
+ */
+
+[data-theme="ember"] {
+  --bg: #fffcf0;
+  --surface: #ffffff;
+  --surface-alt: #f2f0e5;
+  --text: #100f0f;
+  --muted: #605f5a;
+  --border: #dad8ce;
+  --accent: #9d4310;
+  --accent-fill: #bc5215;
+  --on-accent: #fffcf0;
+  --success: #536907;
+  --success-bg: #edeecf;
+  --warning: #806000;
+  --warning-bg: #faeec6;
+  --error: #af3029;
+  --error-bg: #ffe1d5;
+  --fretboard-wood: #efeae0;
+  --fret-wire: #b9b5a8;
+  --string-wire: #858279;
+  --inlay: #c7c3b7;
+  --shadow-float: 0 12px 32px rgba(16, 15, 15, 0.14);
+}
+
+[data-theme="ember"][data-mode="dark"] {
+  --bg: #100f0f;
+  --surface: #1c1b1a;
+  --surface-alt: #282726;
+  --text: #cecdc3;
+  --muted: #9f9d96;
+  --border: #403e3c;
+  --accent: #ec8b49;
+  --accent-fill: #da702c;
+  --on-accent: #100f0f;
+  --success: #879a39;
+  --success-bg: #252d09;
+  --warning: #d0a215;
+  --warning-bg: #3a2d04;
+  --error: #e8705f;
+  --error-bg: #3e1715;
+  --fretboard-wood: #171514;
+  --fret-wire: #4a4743;
+  --string-wire: #6d6a63;
+  --inlay: #363431;
+  --shadow-float: 0 16px 40px rgba(0, 0, 0, 0.55);
+}
+
+html[data-mode="light"] { color-scheme: light; }
+html[data-mode="dark"] { color-scheme: dark; }
+
+:root {
+  --font-sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-mono: ui-monospace, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace;
+  --t-xs: 0.75rem;
+  --t-sm: 0.875rem;
+  --t-base: 0.9375rem;
+  --t-lg: 1.125rem;
+  --t-xl: 1.5rem;
+  --radius-sm: 4px;
+  --radius-md: 6px;
+  --radius-lg: 8px;
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
+  --sidebar-w: 312px;
+  --transport-h: 78px;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  padding: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-sans);
+  font-size: var(--t-base);
+  line-height: 1.45;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: clip;
+}
+
+button, input, select, textarea {
+  font-family: inherit;
+  font-size: inherit;
+  color: inherit;
+}
+
+button {
+  cursor: pointer;
+  background: transparent;
+  border: 1px solid transparent;
+  border-radius: var(--radius-sm);
+  padding: 0.4rem 0.7rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  transition: background-color 120ms ease, border-color 120ms ease, transform 120ms var(--ease-out), color 120ms ease;
+}
+
+button:active:not(:disabled) { transform: scale(0.97); }
+button:disabled { opacity: 0.45; cursor: not-allowed; }
+
+a { color: var(--accent); text-decoration: underline; text-underline-offset: 3px; }
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+
+.sr-only {
+  position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+  overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0;
+}
+
+.skip-link {
+  position: absolute; left: -9999px; top: 0.5rem; z-index: 200;
+  background: var(--accent-fill); color: var(--on-accent);
+  padding: 0.5rem 0.9rem; border-radius: var(--radius-sm); font-weight: 600; text-decoration: none;
+}
+.skip-link:focus { left: 0.75rem; }
+
+.mono { font-family: var(--font-mono); font-variant-numeric: tabular-nums; }
+
+.app-shell {
+  display: grid;
+  grid-template-columns: var(--sidebar-w) minmax(0, 1fr);
+  min-height: 100vh;
+  padding-bottom: var(--transport-h);
+}
+
+/* Sidebar */
+.sidebar {
+  background: var(--surface);
+  border-right: 1px solid var(--border);
+  display: flex;
+  flex-direction: column;
+  height: calc(100vh - var(--transport-h));
+  position: sticky;
+  top: 0;
+  min-width: 0;
+  z-index: 30;
+}
+
+.sidebar-brand {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.9rem 1rem 0.75rem;
+  border-bottom: 1px solid var(--border);
+  gap: 0.5rem;
+}
+
+.brand-mark { display: flex; align-items: center; gap: 0.55rem; min-width: 0; }
+.brand-title { font-size: var(--t-lg); font-weight: 700; letter-spacing: -0.02em; margin: 0; white-space: nowrap; }
+.brand-sub { font-size: var(--t-xs); color: var(--muted); display: block; }
+
+.sidebar-controls {
+  padding: 0.75rem 0.9rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+  border-bottom: 1px solid var(--border);
+  background: var(--surface-alt);
+}
+
+.search-wrap { position: relative; display: flex; align-items: center; }
+.search-wrap svg { position: absolute; left: 0.6rem; color: var(--muted); pointer-events: none; }
+
+.text-input, .select-input {
+  width: 100%;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 0.42rem 0.6rem;
+  font-size: var(--t-sm);
+  color: var(--text);
+}
+.search-wrap .text-input { padding-left: 2rem; }
+
+.filter-row { display: flex; gap: 0.35rem; flex-wrap: wrap; }
+
+.chip-btn {
+  font-size: var(--t-xs);
+  padding: 0.25rem 0.55rem;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  color: var(--muted);
+  font-weight: 500;
+}
+.chip-btn[aria-pressed="true"] {
+  background: var(--accent-fill);
+  color: var(--on-accent);
+  border-color: var(--accent-fill);
+  font-weight: 600;
+}
+
+.sidebar-nav {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.song-list {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  list-style: none;
+  margin: 0;
+  padding: 0.4rem 0.4rem 1.25rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+}
+
+.song-item-btn {
+  width: 100%;
+  text-align: left;
+  justify-content: space-between;
+  align-items: flex-start;
+  padding: 0.52rem 0.6rem;
+  border-radius: var(--radius-sm);
+  border: 1px solid transparent;
+  background: transparent;
+  gap: 0.5rem;
+}
+.song-item-btn:hover { background: var(--surface-alt); }
+.song-item-btn[aria-current="true"] { background: var(--surface-alt); border-color: var(--accent); }
+
+.song-item-main { min-width: 0; flex: 1; }
+.song-item-title {
+  font-size: var(--t-sm); font-weight: 600; color: var(--text);
+  display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+}
+.song-item-meta {
+  font-size: var(--t-xs); color: var(--muted);
+  display: flex; align-items: center; gap: 0.4rem; margin-top: 0.1rem; flex-wrap: wrap; overflow-wrap: anywhere;
+}
+.song-item-badges { display: flex; flex-direction: column; align-items: flex-end; gap: 0.2rem; flex-shrink: 0; max-width: 40%; }
+
+.tuning-tag {
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  padding: 0.1rem 0.38rem;
+  border-radius: 3px;
+  border: 1px solid var(--border);
+  background: var(--bg);
+  color: var(--muted);
+  overflow-wrap: anywhere;
+  flex-shrink: 0;
+}
+
+.status-pill {
+  font-family: var(--font-mono); font-size: 0.6875rem; padding: 0.16rem 0.48rem;
+  border-radius: 3px; font-weight: 600; white-space: nowrap;
+}
+.status-pill.is-ready { background: var(--success-bg); color: var(--success); }
+.status-pill.is-loading { background: var(--warning-bg); color: var(--warning); }
+.status-pill.is-fallback { background: var(--surface-alt); color: var(--muted); border: 1px solid var(--border); }
+
+.empty-list { padding: 1.5rem 1rem; text-align: center; color: var(--muted); font-size: var(--t-sm); }
+
+.btn-secondary {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  color: var(--text);
+  font-size: var(--t-sm);
+  font-weight: 500;
+}
+.btn-secondary:hover:not(:disabled) { background: var(--surface-alt); border-color: var(--muted); }
+
+.btn-primary {
+  background: var(--accent-fill);
+  color: var(--on-accent);
+  border: 1px solid var(--accent-fill);
+  font-weight: 600;
+  font-size: var(--t-sm);
+}
+.btn-primary:hover:not(:disabled) { filter: brightness(1.06); }
+
+.btn-ghost { color: var(--muted); font-size: var(--t-sm); }
+.btn-ghost:hover:not(:disabled) { color: var(--text); background: var(--surface-alt); }
+.btn-icon { padding: 0.4rem; min-width: 34px; min-height: 34px; }
+
+/* Panels */
+.studio-panel {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: 0.85rem 1rem;
+  min-width: 0;
+}
+
+.panel-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-bottom: 0.65rem;
+}
+
+.panel-title {
+  font-size: var(--t-sm);
+  font-weight: 700;
+  margin: 0;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+.panel-meta { font-size: var(--t-xs); color: var(--muted); }
+
+/* Dialogs */
+dialog.studio-dialog {
+  background: var(--surface); color: var(--text); border: 1px solid var(--border);
+  border-radius: var(--radius-lg); box-shadow: var(--shadow-float);
+  width: min(760px, calc(100vw - 2rem)); max-height: calc(100vh - 3rem);
+  padding: 0; overflow: hidden;
+}
+dialog.studio-dialog::backdrop { background: rgba(0, 0, 0, 0.58); }
+.dialog-inner { display: flex; flex-direction: column; max-height: calc(100vh - 3rem); }
+.dialog-head { display: flex; align-items: center; justify-content: space-between; padding: 0.9rem 1.15rem; border-bottom: 1px solid var(--border); }
+.dialog-head h2 { margin: 0; font-size: var(--t-lg); }
+.dialog-body { padding: 1rem 1.15rem; overflow-y: auto; display: flex; flex-direction: column; gap: 0.85rem; }
+.dialog-foot { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 0.5rem; padding: 0.8rem 1.15rem; border-top: 1px solid var(--border); background: var(--surface-alt); }
+.editor-textarea {
+  width: 100%; min-height: 220px; font-family: var(--font-mono); font-size: var(--t-sm);
+  line-height: 1.5; padding: 0.7rem; background: var(--bg); color: var(--text);
+  border: 1px solid var(--border); border-radius: var(--radius-sm); resize: vertical;
+}
+.status-banner { padding: 0.5rem 0.75rem; border-radius: var(--radius-sm); font-size: var(--t-sm); display: none; }
+.status-banner.is-visible { display: block; }
+.status-banner.is-error { background: var(--error-bg); color: var(--error); }
+.status-banner.is-success { background: var(--success-bg); color: var(--success); }
+
+.kbd-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 0.5rem; }
+.kbd-row { display: flex; align-items: center; justify-content: space-between; padding: 0.45rem 0.65rem; background: var(--surface-alt); border-radius: var(--radius-sm); font-size: var(--t-sm); }
+kbd { font-family: var(--font-mono); font-size: var(--t-xs); padding: 0.15rem 0.4rem; background: var(--bg); border: 1px solid var(--border); border-radius: 3px; }
+
+.drawer-backdrop { display: none; position: fixed; inset: 0; background: rgba(0, 0, 0, 0.55); z-index: 45; }
+.drawer-backdrop.is-open { display: block; }
+html.theme-switching *, html.theme-switching *::before, html.theme-switching *::after { transition: none !important; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
+}
+
+:root { --transport-h: 64px; --rail-w: 48px; }
+
+/* Note-timing colors shared by the fretboard and the tab cursor: green = now, orange = next, gray = past */
+[data-theme="ember"] { --note-now: #2f7a2a; --note-now-ink: #fffcf0; --note-next: #b4500f; --note-past: #7a7871; }
+[data-theme="ember"][data-mode="dark"] { --note-now: #7cc65a; --note-now-ink: #100f0f; --note-next: #ec8b49; --note-past: #8a8780; }
+
+/* ---------- Shell: sidebar + scrolling main, fixed transport ---------- */
+html, body { height: 100%; }
+body { overflow: hidden; }
+.app-shell {
+  display: grid;
+  grid-template-columns: var(--sidebar-w) minmax(0, 1fr);
+  grid-template-rows: minmax(0, 1fr);
+  height: calc(100dvh - var(--transport-h));
+  min-height: 0;
+  padding-bottom: 0;
+}
+.app-shell.is-rail { grid-template-columns: var(--rail-w) minmax(0, 1fr); }
+
+.sidebar { position: relative; height: 100%; }
+.sidebar-brand { padding: 0.6rem 0.65rem; gap: 0.35rem; justify-content: flex-start; }
+.sidebar-brand .brand-title { flex: 1; font-size: var(--t-base); }
+.brand-actions { display: inline-flex; gap: 0.15rem; }
+.sidebar-body { display: flex; flex-direction: column; flex: 1; min-height: 0; }
+.sidebar-controls { padding: 0.6rem 0.75rem; gap: 0.45rem; }
+
+.load-block { padding: 0.6rem 0.75rem 0.55rem; border-bottom: 1px solid var(--border); display: flex; flex-direction: column; gap: 0.25rem; }
+.load-btn { width: 100%; justify-content: center; background: var(--surface-alt); border: 1px solid var(--border); color: var(--text); font-weight: 600; font-size: var(--t-sm); padding: 0.45rem 0.6rem; }
+.load-btn:hover:not(:disabled) { background: var(--border); }
+.load-btn[hidden] { display: none; }
+.load-block .hint { margin: 0; text-align: center; }
+.load-status { margin: 0; font-size: var(--t-xs); color: var(--muted); overflow-wrap: anywhere; }
+.load-status:empty { display: none; }
+.load-status.is-error { color: var(--error); }
+
+/* Rail (collapsed sidebar) */
+.sidebar.is-rail .sidebar-label,
+.sidebar.is-rail .sidebar-body { display: none; }
+.sidebar.is-rail .sidebar-brand { flex-direction: column; padding: 0.5rem 0; border-bottom: 0; }
+.sidebar.is-rail .brand-actions { position: absolute; left: 0; right: 0; bottom: 0.6rem; flex-direction: column; align-items: center; gap: 0.25rem; }
+.sidebar.is-rail .load-block { padding: 0.25rem 0.35rem; border-bottom: 0; align-items: center; }
+.sidebar.is-rail .load-btn { width: 36px; height: 36px; padding: 0; }
+.sidebar.is-rail .icon-fold { transform: scaleX(-1); }
+
+/* ---------- Main column ---------- */
+.workspace {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  padding: 0.75rem 1rem 0.75rem;
+  overflow-y: auto;
+  min-height: 0;
+  scroll-padding-bottom: 12px;
+}
+.mobile-only { display: none; }
+
+
+/* Song header: 64px, two lines */
+.song-header {
+  container-type: inline-size;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  min-height: 52px;
+  flex-shrink: 0;
+}
+.song-heading-group { flex: 1; min-width: 0; }
+.song-title-line { display: flex; align-items: baseline; gap: 0.55rem; min-width: 0; }
+.song-title { font-size: 1.25rem; line-height: 1.3; font-weight: 700; letter-spacing: -0.015em; margin: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.song-artist { font-size: var(--t-sm); color: var(--muted); white-space: nowrap; }
+.song-meta { margin: 0.15rem 0 0; font-size: 0.8125rem; line-height: 1.4; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.song-meta strong { color: var(--text); font-weight: 600; }
+.song-meta a { color: var(--accent); }
+
+.header-actions { display: flex; align-items: center; gap: 0.35rem; flex-shrink: 0; }
+.tp-divider { width: 1px; height: 22px; background: var(--border); margin: 0 0.2rem; }
+.hdr-btn, .tb-btn {
+  display: inline-flex; align-items: center; gap: 0.4rem;
+  height: 32px; padding: 0 0.65rem;
+  font-size: var(--t-xs); font-weight: 600;
+  color: var(--text); background: var(--surface-alt);
+  border: 1px solid var(--border); border-radius: var(--radius-sm);
+  text-decoration: none; white-space: nowrap;
+}
+.hdr-btn:hover, .tb-btn:hover { background: var(--border); }
+a.hdr-btn { transition: background-color 120ms ease; }
+.hdr-btn[hidden] { display: none; }
+
+/* Lamp toggles: shape changes with state, label never changes */
+.lamp { width: 8px; height: 8px; border-radius: 50%; border: 1.5px solid var(--muted); flex-shrink: 0; }
+.lamp-toggle[aria-pressed="true"] { background: var(--bg); }
+.lamp-toggle[aria-pressed="true"] .lamp { background: var(--accent); border-color: var(--accent); }
+
+@container (max-width: 760px) {
+  .header-actions .hdr-label { display: none; }
+  .hdr-btn:not(.video-link) { width: 32px; padding: 0; justify-content: center; }
+}
+
+.hint { font-size: var(--t-xs); color: var(--muted); }
+
+/* ---------- Instruments panel ---------- */
+.panels-row {
+  display: grid;
+  grid-template-columns: minmax(0, 560px);
+  gap: 0.75rem;
+  align-items: start;
+  flex-shrink: 0;
+}
+.fold-panel { padding: 0; }
+.fold-head { margin: 0; font-size: inherit; }
+.fold-btn {
+  width: 100%; height: 36px; padding: 0 0.75rem;
+  justify-content: flex-start; gap: 0.5rem;
+  border-radius: var(--radius-md);
+  font-size: var(--t-sm); color: var(--text);
+}
+.fold-btn:hover { background: var(--surface-alt); }
+.fold-btn[aria-disabled="true"] { color: var(--muted); cursor: default; }
+.fold-chevron { flex-shrink: 0; color: var(--muted); }
+.fold-btn[aria-expanded="true"] .fold-chevron { transform: rotate(90deg); }
+.fold-title { font-weight: 700; }
+.fold-summary { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: var(--t-xs); color: var(--muted); font-weight: 500; }
+.fold-summary .warn { color: var(--warning); }
+.fold-body { padding: 0 0.75rem 0.75rem; }
+
+.soundfont-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 0.4rem; margin-bottom: 0.5rem; }
+.soundfont-controls .btn-secondary { min-height: 30px; }
+.soundfont-controls .load-status { flex-basis: 100%; margin: 0; }
+.track-list { display: flex; flex-direction: column; gap: 0.25rem; max-height: 352px; overflow-y: auto; }
+.track-row {
+  display: grid; grid-template-columns: minmax(0, 1fr) auto auto 96px;
+  align-items: center; gap: 0.35rem; min-height: 32px;
+  padding: 0 0.45rem 0 0.15rem; border-radius: var(--radius-sm);
+  background: var(--surface-alt); border: 1px solid transparent; font-size: var(--t-xs);
+}
+.track-row.is-shown { border-color: var(--accent); background: var(--bg); }
+.track-pick { justify-content: flex-start; min-width: 0; height: 30px; padding: 0 0.45rem; text-align: left; font-size: var(--t-xs); font-weight: 600; color: var(--text); }
+.track-pick:hover { background: var(--surface); }
+.track-pick .track-label { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.track-pick small { font-weight: 400; color: var(--muted); flex-shrink: 0; }
+.track-pick[aria-pressed="true"] { color: var(--accent); }
+.track-pick[aria-pressed="true"]::before { content: ""; flex-shrink: 0; border-left: 6px solid var(--accent); border-top: 4px solid transparent; border-bottom: 4px solid transparent; }
+.mini-toggle { font-size: 0.6875rem; font-weight: 700; font-family: var(--font-mono); width: 26px; height: 24px; padding: 0; background: var(--surface); border: 1px solid var(--border); color: var(--muted); }
+.mini-toggle[aria-pressed="true"].is-mute { background: var(--error-bg); color: var(--error); border-color: var(--error); }
+.mini-toggle[aria-pressed="true"].is-solo { background: var(--warning-bg); color: var(--warning); border-color: var(--warning); }
+.track-row input[type="range"] { width: 100%; accent-color: var(--accent-fill); margin: 0; }
+
+/* ---------- Tablature panel ---------- */
+.score-panel {
+  display: flex; flex-direction: column;
+  flex: 1 1 0; min-height: 520px;
+  padding: 0.5rem 0.75rem 0.75rem;
+  outline: none;
+}
+.score-toolbar { display: flex; align-items: center; justify-content: space-between; gap: 0.5rem 0.75rem; min-height: 40px; flex-wrap: wrap; flex-shrink: 0; }
+.score-toolbar-left, .score-toolbar-right { display: flex; align-items: center; gap: 0.5rem; min-width: 0; }
+.score-toolbar .panel-title { font-size: var(--t-sm); white-space: nowrap; }
+.toolbar-label { font-size: var(--t-xs); color: var(--muted); }
+.score-toolbar .select-input { width: auto; height: 32px; padding: 0 0.5rem; font-size: var(--t-xs); }
+.loop-status { display: inline-flex; align-items: center; gap: 0.35rem; height: 28px; padding: 0 0.15rem 0 0.55rem; border-radius: var(--radius-sm); background: var(--surface-alt); color: var(--text); font-size: var(--t-xs); font-weight: 600; white-space: nowrap; }
+.loop-status[hidden] { display: none; }
+.loop-status svg { color: var(--accent); }
+.loop-clear { width: 24px; height: 24px; padding: 0; color: var(--muted); font-size: 0.8rem; }
+.loop-clear:hover { color: var(--text); background: var(--border); }
+
+.section-tabs { display: flex; flex-wrap: nowrap; gap: 0.3rem; overflow-x: auto; padding: 2px 2px 4px; margin-bottom: 0.25rem; flex-shrink: 0; scrollbar-width: thin; }
+.section-tabs[hidden] { display: none; }
+.section-tab { flex-shrink: 0; height: 28px; font-size: var(--t-xs); padding: 0 0.55rem; background: var(--surface-alt); border: 1px solid var(--border); color: var(--text); font-weight: 500; }
+.section-tab[aria-pressed="true"] { background: var(--accent-fill); color: var(--on-accent); border-color: var(--accent-fill); font-weight: 600; }
+.section-tab .mono { color: inherit; opacity: 0.75; margin-left: 0.3rem; }
+.section-tab .loop-mark { margin-left: 0.3rem; }
+
+.fretboard-bar { position: relative; flex-shrink: 0; margin-bottom: 0.4rem; }
+.fretboard-scroll { width: 100%; overflow-x: auto; }
+.fretboard-svg { display: block; width: 100%; min-width: 720px; height: auto; user-select: none; }
+.fretboard-tuning { position: absolute; top: 0; right: 2px; }
+
+.score-scroll { position: relative; isolation: isolate; flex: 1 1 0; min-height: 240px; overflow: auto; border-radius: var(--radius-sm); background: var(--surface); border: 1px solid var(--border); }
+.score-host { min-height: 100%; }
+.score-overlay { position: absolute; inset: 0; z-index: 5; display: none; flex-direction: column; align-items: center; justify-content: center; gap: 0.6rem; background: var(--surface); color: var(--muted); font-size: var(--t-sm); text-align: center; padding: 1.5rem; }
+.score-overlay.is-visible { display: flex; }
+.score-overlay h3 { margin: 0; color: var(--text); font-size: var(--t-lg); }
+.score-overlay p { margin: 0; max-width: 54ch; }
+
+.at-cursor-bar { background: color-mix(in srgb, var(--note-now) 9%, transparent); }
+.at-cursor-beat { background: var(--note-now); width: 3px; }
+.at-selection div { background: rgba(218, 112, 44, 0.2); }
+.at-highlight * { fill: var(--note-now); stroke: var(--note-now); }
+
+.fb-legend { display: inline-flex; align-items: center; gap: 0.35rem; font-size: var(--t-xs); color: var(--muted); margin-right: 0.35rem; white-space: nowrap; }
+.fb-legend .lg { width: 10px; height: 10px; border-radius: 50%; flex-shrink: 0; }
+.fb-legend .lg + span { margin-right: 0.35rem; }
+.fb-legend .lg-now { background: var(--note-now); }
+.fb-legend .lg-next { border: 2px solid var(--note-next); }
+.fb-legend .lg-past { border: 1.5px solid var(--note-past); }
+
+/* ---------- Transport bar ---------- */
+.transport-bar {
+  position: fixed; left: 0; right: 0; bottom: 0; z-index: 40;
+  height: var(--transport-h);
+  display: grid; grid-template-columns: 1fr auto 1fr; align-items: center;
+  gap: 1rem; padding: 0 1rem;
+  background: var(--surface);
+}
+.progress-line { position: absolute; left: 0; right: 0; top: 0; height: 3px; background: var(--border); pointer-events: none; }
+.progress-line span { display: block; height: 100%; width: 0; background: var(--accent); }
+
+.transport-left { display: flex; align-items: center; min-width: 0; }
+.readout-well { display: inline-flex; align-items: center; height: 40px; padding: 0 0.85rem; border-radius: var(--radius-md); background: var(--bg); font-size: 0.9375rem; min-width: 0; }
+.readout-pos { display: inline-flex; align-items: center; gap: 0.45rem; white-space: nowrap; }
+.readout-pos[hidden] { display: none; }
+.readout-label { font-size: var(--t-xs); color: var(--muted); }
+.readout-value { color: var(--text); font-variant-numeric: tabular-nums; }
+.readout-sep { width: 1px; height: 18px; background: var(--border); margin: 0 0.3rem; }
+.readout-status { font-size: var(--t-xs); color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.readout-status.is-error { color: var(--error); }
+
+.transport-cluster { display: grid; grid-template-columns: 1fr 48px 1fr; align-items: center; gap: 0.5rem; }
+.cluster-side { display: flex; gap: 0.4rem; }
+.cluster-left { justify-content: flex-end; }
+.cluster-right { justify-content: flex-start; }
+.cluster-left, .cluster-right { min-width: 88px; }
+
+.tp-btn { width: 40px; height: 40px; padding: 0; border-radius: 8px; background: var(--surface-alt); color: var(--text); }
+.tp-btn:hover:not([aria-disabled="true"]) { background: var(--border); }
+.tp-btn[aria-disabled="true"], .play-btn[aria-disabled="true"] { cursor: not-allowed; }
+.tp-btn[aria-disabled="true"] { color: var(--muted); opacity: 0.6; }
+
+.play-btn { position: relative; width: 48px; height: 48px; padding: 0; border-radius: 50%; background: var(--accent-fill); color: var(--on-accent); }
+.play-btn:hover:not([aria-disabled="true"]) { filter: brightness(1.08); }
+.play-btn:focus-visible { outline-offset: 3px; }
+.play-btn[aria-disabled="true"] { background: var(--surface-alt); color: var(--muted); }
+.play-btn.is-loading::before {
+  content: ""; position: absolute; inset: -4px; border-radius: 50%;
+  border: 2px solid var(--border); border-top-color: var(--accent);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .play-btn.is-loading::before { animation: sound-loading 0.8s linear infinite; }
+}
+@keyframes sound-loading { to { transform: rotate(360deg); } }
+.play-btn.is-error { background: var(--error-bg); color: var(--error); box-shadow: 0 0 0 2px var(--error); }
+
+.transport-right { display: flex; align-items: center; justify-content: flex-end; gap: 0.45rem; min-width: 0; }
+.speed-control { display: inline-flex; align-items: center; gap: 0.5rem; font-size: var(--t-xs); color: var(--muted); }
+.speed-control input[type="range"] { width: 160px; accent-color: var(--accent-fill); }
+.speed-value { color: var(--text); font-weight: 600; min-width: 4ch; text-align: right; }
+.tb-glyph { display: none; }
+
+/* Press feedback and focus */
+.tp-btn:active:not([aria-disabled="true"]), .play-btn:active:not([aria-disabled="true"]) { transform: scale(0.97); }
+
+.tips-list { margin: 0.25rem 0 0; padding-left: 1.1rem; font-size: var(--t-sm); color: var(--text); display: grid; gap: 0.35rem; }
+
+/* ---------- Narrow screens ---------- */
+@media (max-width: 1180px) {
+  .panels-row { grid-template-columns: minmax(0, 1fr); }
+}
+
+@media (max-width: 980px) {
+  :root { --transport-h: calc(92px + env(safe-area-inset-bottom)); }
+  .app-shell, .app-shell.is-rail { grid-template-columns: minmax(0, 1fr); }
+  .sidebar, .sidebar.is-rail {
+    position: fixed; top: 0; bottom: 0; left: 0; width: min(320px, 88vw); height: 100dvh;
+    transform: translateX(-105%); transition: transform 240ms var(--ease-drawer);
+    box-shadow: var(--shadow-float); z-index: 50;
+  }
+  .sidebar.is-open { transform: translateX(0); }
+  #sidebarToggle { display: none; }
+  .mobile-only { display: inline-flex; }
+  .workspace { padding: 0.6rem 0.65rem; gap: 0.6rem; }
+  .song-header { align-items: flex-start; flex-wrap: wrap; }
+  .song-heading-group { flex-basis: calc(100% - 52px); }
+  .header-actions { width: 100%; }
+  .fold-summary { display: none; }
+  .fb-legend { display: none; }
+  .score-panel { min-height: 480px; padding: 0.45rem 0.55rem 0.55rem; }
+  .fretboard-svg { min-width: 560px; }
+
+  .transport-bar {
+    grid-template-columns: 1fr auto 1fr;
+    grid-template-rows: 36px 56px;
+    gap: 0 0.5rem; padding: 0 0.6rem env(safe-area-inset-bottom);
+  }
+  .transport-left { grid-column: 1 / 3; grid-row: 1; }
+  .transport-right { display: contents; }
+  .speed-control { grid-column: 3; grid-row: 1; justify-self: end; }
+  .speed-control input[type="range"] { width: 110px; }
+  .speed-control label { display: none; }
+  .transport-center { grid-column: 1 / -1; grid-row: 2; justify-self: center; }
+  .transport-cluster { gap: 0.35rem; }
+  .cluster-side { gap: 0.35rem; }
+  .tp-btn { width: 38px; height: 38px; }
+  #countInToggleBtn { grid-column: 1; grid-row: 2; justify-self: start; }
+  #clickToggleBtn { grid-column: 3; grid-row: 2; justify-self: end; }
+  .transport-bar .tb-text { display: none; }
+  .transport-bar .tb-glyph { display: inline-flex; align-items: center; font-size: 0.6875rem; font-weight: 700; letter-spacing: 0.02em; }
+  .transport-bar .tb-btn { height: 36px; padding: 0 0.5rem; gap: 0.3rem; }
+  .tp-divider { display: none; }
+  .readout-well { height: 30px; padding: 0 0.6rem; font-size: var(--t-sm); }
+  .cluster-left, .cluster-right { min-width: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tp-btn:active, .play-btn:active { transform: none; }
+}
+
+</style>
+</head>
+<body>
+<a class="skip-link" href="#scorePanel">Skip to tablature</a>
+
+<div class="drawer-backdrop" id="drawerBackdrop" aria-hidden="true"></div>
+
+<div class="app-shell" id="appShell">
+  <aside class="sidebar" id="sidebar" aria-label="Song library">
+    <div class="sidebar-brand">
+      <button type="button" class="btn-ghost btn-icon" id="sidebarToggle" aria-expanded="true" aria-controls="sidebarBody" aria-label="Hide song list" title="Hide song list">
+        <svg class="icon-fold" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M9.5 3.5 5 8l4.5 4.5M13 3.5 8.5 8l4.5 4.5"/></svg>
+      </button>
+      <span class="brand-title sidebar-label">Guitar Puuro</span>
+      <span class="brand-actions">
+        <button type="button" class="btn-ghost btn-icon" id="shortcutsBtn" aria-label="Keyboard shortcuts and tips" title="Shortcuts and tips (?)">
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="1.5" y="3.5" width="13" height="9" rx="1.5"/><path d="M4 6.5h1M7 6.5h2M11 6.5h1M5 9.5h6"/></svg>
+        </button>
+        <button type="button" class="btn-ghost btn-icon" id="themeToggleBtn" aria-label="Switch light or dark mode" title="Light / dark">
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M13.2 10.3A5.5 5.5 0 0 1 5.7 2.8a5.5 5.5 0 1 0 7.5 7.5Z"/></svg>
+        </button>
+      </span>
+    </div>
+
+    <div class="load-block">
+      <button type="button" class="btn-secondary load-btn" id="openFolderBtn" aria-label="Open song folder" title="Open song folder" hidden>
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M1.5 12.5v-9h5l2 2h6v7Z"/></svg>
+        <span class="sidebar-label">Open song folder</span>
+      </button>
+      <button type="button" class="btn-secondary load-btn" id="loadFileBtn" aria-label="Add files" aria-describedby="loadHint" title="Add files">
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M8 11V2.5M4.5 6 8 2.5 11.5 6M2.5 10.5v3h11v-3"/></svg>
+        <span class="sidebar-label">Add files</span>
+      </button>
+      <p class="hint sidebar-label" id="loadHint">.gp · .gpx · .gp5 · .gp4 · .gp3</p>
+      <p class="load-status sidebar-label" id="loadStatus" role="status"></p>
+      <p class="load-status sidebar-label" id="selectionStatus" role="status"></p>
+      <input type="file" id="folderInput" webkitdirectory class="sr-only" tabindex="-1" aria-hidden="true">
+      <input type="file" id="fileInput" multiple accept=".gp,.gpx,.gp5,.gp4,.gp3,.json" class="sr-only" tabindex="-1" aria-hidden="true">
+    </div>
+
+    <div class="sidebar-body" id="sidebarBody">
+      <div class="sidebar-controls">
+        <div class="search-wrap">
+          <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="7" cy="7" r="4.8"/><path d="M10.8 10.8 14 14"/></svg>
+          <label for="searchInput" class="sr-only">Search songs by title, band or technique</label>
+          <input type="search" id="searchInput" class="text-input" placeholder="Search songs…" autocomplete="off">
+        </div>
+        <div class="filter-row" id="tuningChips" role="group" aria-label="Filter by tuning"></div>
+      </div>
+      <nav class="sidebar-nav" aria-label="Songs">
+        <ul class="song-list" id="songList"></ul>
+      </nav>
+    </div>
+  </aside>
+
+  <main class="workspace" id="main-workspace">
+
+    <header class="song-header">
+      <button type="button" class="btn-secondary btn-icon mobile-only" id="openDrawerBtn" aria-label="Open song list" aria-expanded="false" aria-controls="sidebar">
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M2 4h12M2 8h12M2 12h12"/></svg>
+      </button>
+      <div class="song-heading-group">
+        <div class="song-title-line">
+          <h1 class="song-title" id="songTitle">Loading…</h1>
+          <span class="song-artist" id="songArtist"></span>
+        </div>
+        <p class="song-meta" id="songMeta"></p>
+      </div>
+      <div class="header-actions">
+        <button type="button" class="hdr-btn" id="exportMidiBtn" aria-label="Export MIDI" title="Export MIDI">
+          <svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M8 2.5V11M4.5 7.5 8 11l3.5-3.5M2.5 10.5v3h11v-3"/></svg>
+          <span class="hdr-label">Export MIDI</span>
+        </button>
+        <a class="hdr-btn" id="downloadGpLink" href="#" download aria-label="Download GP file" title="Download GP file">
+          <svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M8 2.5V11M4.5 7.5 8 11l3.5-3.5M2.5 10.5v3h11v-3"/></svg>
+          <span class="hdr-label">Download GP</span>
+        </a>
+        <a class="hdr-btn video-link" id="lessonLink" target="_blank" rel="noopener noreferrer" aria-label="YouTube lesson (opens in a new tab)" hidden>YouTube lesson</a>
+        <a class="hdr-btn video-link" id="backingTrackLink" target="_blank" rel="noopener noreferrer" aria-label="YouTube backing track (opens in a new tab)" hidden>Backing track</a>
+      </div>
+    </header>
+
+    <div class="panels-row">
+      <section class="studio-panel fold-panel" id="instrumentsPanel" aria-labelledby="instrumentsFoldBtn">
+        <h2 class="fold-head">
+          <button type="button" class="fold-btn" id="instrumentsFoldBtn" aria-expanded="false" aria-controls="instrumentsBody">
+            <svg class="fold-chevron" width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4.5 2.5 8 6l-3.5 3.5"/></svg>
+            <span class="fold-title">Instruments</span>
+            <span class="fold-summary" id="instrumentsSummary"></span>
+          </button>
+        </h2>
+        <div class="fold-body" id="instrumentsBody" hidden>
+          <div class="soundfont-controls">
+            <button type="button" class="btn-secondary" id="loadSoundFontBtn">Load SoundFont</button>
+            <button type="button" class="btn-secondary" id="defaultSoundFontBtn" disabled>Use default sounds</button>
+            <input type="file" id="soundFontInput" accept=".sf2,.sf3" class="sr-only" tabindex="-1" aria-hidden="true">
+            <p class="load-status" id="soundFontStatus" role="status"></p>
+          </div>
+          <div class="track-list" id="trackList" role="group" aria-label="Instruments: pick one to show its tab"></div>
+        </div>
+      </section>
+    </div>
+
+    <section class="studio-panel score-panel" id="scorePanel" aria-labelledby="scoreHeading" tabindex="-1">
+      <div class="score-toolbar">
+        <div class="score-toolbar-left">
+          <h2 class="panel-title" id="scoreHeading">Tablature <span class="panel-meta" id="shownTrackLabel"></span></h2>
+          <span class="loop-status" id="loopStatus" hidden>
+            <svg width="13" height="13" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 7a5 5 0 0 1 9-3M13 9a5 5 0 0 1-9 3M12 1.5V4H9.5M4 14.5V12h2.5"/></svg>
+            <span id="loopText"></span>
+            <button type="button" class="loop-clear" id="clearLoopBtn" aria-label="Clear loop" title="Clear loop (Esc)">✕</button>
+          </span>
+        </div>
+        <div class="score-toolbar-right">
+          <span class="fb-legend" aria-hidden="true"><span class="lg lg-now"></span><span>Now</span><span class="lg lg-next"></span><span>Next</span><span class="lg lg-past"></span><span>Past</span></span>
+          <label for="viewSelect" class="toolbar-label">View</label>
+          <select id="viewSelect" class="select-input">
+            <option value="Tab">Tab only</option>
+            <option value="ScoreTab">Notes + tab</option>
+          </select>
+          <button type="button" class="tb-btn lamp-toggle" id="followBtn" aria-pressed="true" title="Scroll the tab with playback"><span class="lamp" aria-hidden="true"></span>Follow</button>
+        </div>
+      </div>
+
+      <div class="section-tabs" id="sectionTabs" role="toolbar" aria-label="Song sections: Enter jumps, Shift+Enter or double-click loops" hidden></div>
+
+      <div class="fretboard-bar">
+        <div class="fretboard-scroll">
+          <svg id="fretboardSvg" class="fretboard-svg" viewBox="0 0 1040 185" role="img" aria-label="Fretboard: the green note is playing now, orange rings are coming next and fade with distance, gray rings were just played"></svg>
+        </div>
+        <span class="tuning-tag fretboard-tuning" id="fretTuningBadge">E A D G B E</span>
+      </div>
+
+      <div class="score-scroll" id="scoreScroll">
+        <div class="score-overlay" id="scoreOverlay" role="status"></div>
+        <div class="score-host" id="scoreHost"></div>
+      </div>
+    </section>
+
+    <div class="sr-only" aria-live="polite" id="liveAnnouncer"></div>
+  </main>
+</div>
+
+<footer class="transport-bar" aria-label="Playback controls">
+  <div class="progress-line" aria-hidden="true"><span id="progressFill"></span></div>
+
+  <div class="transport-left">
+    <div class="readout-well" id="readoutWell" aria-describedby="soundStatus">
+      <span class="readout-pos" id="readoutPos">
+        <span class="readout-label">Bar</span>
+        <span class="mono readout-value" id="barReadout">–</span>
+        <span class="readout-sep" aria-hidden="true"></span>
+        <span class="mono readout-value" id="timeReadout">0:00 / 0:00</span>
+      </span>
+      <span class="readout-status" id="readoutStatus" hidden></span>
+    </div>
+  </div>
+
+  <div class="transport-center">
+    <div class="transport-cluster">
+      <div class="cluster-side cluster-left">
+        <button type="button" class="tp-btn" id="stopBtn" aria-label="Stop" title="Stop">
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><rect x="3.5" y="3.5" width="9" height="9" rx="1.2"/></svg>
+        </button>
+        <button type="button" class="tp-btn" id="backBtn" aria-label="Back 5 seconds" title="Back 5 s (←)">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M5.5 8.5A8 8 0 1 1 4 13"/><path d="M5 3.5v5h5"/><text x="12" y="16.2" text-anchor="middle" font-size="8.5" font-weight="700" fill="currentColor" stroke="none" font-family="ui-sans-serif, system-ui, sans-serif">5</text></svg>
+        </button>
+      </div>
+      <button type="button" class="play-btn" id="playPauseBtn" aria-label="Play" aria-disabled="true" aria-describedby="soundStatus" style="--p:0">
+        <svg id="playIcon" width="20" height="20" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M6 3.8v12.4a.8.8 0 0 0 1.2.7l10-6.2a.8.8 0 0 0 0-1.4l-10-6.2A.8.8 0 0 0 6 3.8Z"/></svg>
+      </button>
+      <div class="cluster-side cluster-right">
+        <button type="button" class="tp-btn" id="fwdBtn" aria-label="Forward 5 seconds" title="Forward 5 s (→)">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M18.5 8.5A8 8 0 1 0 20 13"/><path d="M19 3.5v5h-5"/><text x="12" y="16.2" text-anchor="middle" font-size="8.5" font-weight="700" fill="currentColor" stroke="none" font-family="ui-sans-serif, system-ui, sans-serif">5</text></svg>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <div class="transport-right">
+    <div class="speed-control">
+      <label for="speedSlider">Speed</label>
+      <input type="range" id="speedSlider" min="25" max="125" step="5" value="100" list="speedTicks" aria-valuetext="100%">
+      <datalist id="speedTicks"><option value="100"></option></datalist>
+      <output class="mono speed-value" id="speedValue" for="speedSlider">100%</output>
+    </div>
+    <span class="tp-divider" aria-hidden="true"></span>
+    <button type="button" class="tb-btn lamp-toggle" id="countInToggleBtn" aria-pressed="false" aria-label="Count-in" title="One bar of clicks before playback"><span class="lamp" aria-hidden="true"></span><span class="tb-text">Count-in</span><span class="tb-glyph mono" aria-hidden="true">1234</span></button>
+    <button type="button" class="tb-btn lamp-toggle" id="clickToggleBtn" aria-pressed="false" aria-label="Metronome click" title="Metronome click (M)"><span class="lamp" aria-hidden="true"></span><span class="tb-text">Click</span><span class="tb-glyph" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M5.5 1.5h5l3 13h-11l3-13ZM8 12l4-8.5M3.5 11h9"/></svg></span></button>
+  </div>
+</footer>
+<p class="sr-only" id="soundStatus" role="status"></p>
+
+<dialog class="studio-dialog" id="shortcutsDialog" aria-labelledby="shortcutsTitle">
+  <div class="dialog-inner">
+    <div class="dialog-head">
+      <h2 id="shortcutsTitle">Shortcuts and tips</h2>
+      <button type="button" class="btn-ghost btn-icon" id="closeShortcutsBtn" aria-label="Close">✕</button>
+    </div>
+    <div class="dialog-body">
+      <div class="kbd-grid">
+        <div class="kbd-row"><span>Play / pause</span><kbd>Space</kbd></div>
+        <div class="kbd-row"><span>Back / forward 5 s</span><kbd>← / →</kbd></div>
+        <div class="kbd-row"><span>Previous / next section</span><kbd>Shift + ← / →</kbd></div>
+        <div class="kbd-row"><span>Speed −5% / +5%</span><kbd>[ / ]</kbd></div>
+        <div class="kbd-row"><span>Metronome click</span><kbd>M</kbd></div>
+        <div class="kbd-row"><span>Clear loop, then stop</span><kbd>Esc</kbd></div>
+        <div class="kbd-row"><span>Previous / next song</span><kbd>↑ / ↓</kbd></div>
+        <div class="kbd-row"><span>Loop a focused section</span><kbd>Shift + Enter</kbd></div>
+      </div>
+      <ul class="tips-list">
+        <li>Click a note in the tab to jump there.</li>
+        <li>Drag across notes to loop that part. Double-click a section name to loop the whole section.</li>
+        <li>Open <strong>Instruments</strong> and click a name to show that instrument’s tab. <strong>M</strong> mutes it, <strong>S</strong> plays it alone.</li>
+      </ul>
+      <details>
+        <summary>Licenses and source</summary>
+        <p>The Guitar Puuro application code, build script, and original Puuro Warm-up exercise are licensed under the GNU General Public License version 3 only (GPL-3.0-only), without warranty.</p>
+        <p>Download <code>guitar-puuro-source.zip</code> alongside this HTML file on the same release page for the matching source and build instructions.</p>
+        <p><a href="https://github.com/akaraoglu/guitar_puuro">Guitar Puuro project repository</a></p>
+        <pre style="white-space: pre-wrap">{{LICENSES}}</pre>
+      </details>
+    </div>
+    <div class="dialog-foot">
+      <span style="font-size:var(--t-xs);color:var(--muted);">Shortcuts pause while a text field, slider or menu has focus.</span>
+      <button type="button" class="btn-primary" id="okShortcutsBtn">Done</button>
+    </div>
+  </div>
+</dialog>
+
+<script id="demoAsset" type="application/octet-stream">{{DEMO_GP}}</script>
+<script id="soundFontAsset" type="application/octet-stream">{{DEFAULT_SF3}}</script>
+<script id="alphaTabBundle">{{ALPHATAB_JS}}</script>
+<script>
+const DEMO = {
+  title: 'Puuro Warm-up',
+  artist: 'Guitar Puuro',
+  genre: 'Original exercise',
+  focus: ['Alternate picking', 'Power chords'],
+  file: 'puuro-warm-up.gp',
+  defaultTrack: 0,
+  tuning: 'E Standard',
+  tempo: 108
+};
+
+(() => {
+  'use strict';
+
+  const STORAGE_KEY = 'guitar_puuro_public_v1';
+  const DEFAULT_SOUND_FONT_NAME = 'MuseScore General Lite';
+  const NOTE_NAMES = ['C', 'C#', 'D', 'Eb', 'E', 'F', 'F#', 'G', 'Ab', 'A', 'Bb', 'B'];
+  const shortTuning = t => (t || '').replace(' Standard', ' Std');
+  const plural = (n, word) => `${n} ${word}${n === 1 ? '' : 's'}`;
+  const TUNING_ORDER = ['E Standard', 'Eb Standard', 'D Standard', 'Drop D', 'C# Standard', 'Drop C#', 'C Standard', 'Drop C', 'B Standard', 'Drop B'];
+  const LEAD_RE = /lead|solo/i;
+  const GP_EXT = /\.(gp|gpx|gp5|gp4|gp3)$/i;
+  const STEP_MS = 5000;
+  const mobileQuery = window.matchMedia('(max-width: 980px)');
+
+  const saved = (() => { try { return JSON.parse(localStorage.getItem(STORAGE_KEY)) || {}; } catch { return {}; } })();
+  const state = {
+    song: DEMO,
+    library: [],
+    demoTrack: saved.trackChoice?.[1] ?? DEMO.defaultTrack,
+    themeMode: saved.themeMode || 'dark',
+    speedPct: saved.speedPct || 100,
+    metronome: Boolean(saved.metronome),
+    countIn: Boolean(saved.countIn),
+    follow: saved.follow !== false,
+    view: saved.view || 'Tab',
+    sidebarRail: saved.sidebarRail === true,
+    instrumentsOpen: false,
+    tuningFilter: 'ALL',
+    searchQuery: '',
+    shownTrack: 0,
+    trackMuted: new Set(),
+    trackSolo: new Set(),
+    sections: [],
+    activeSection: -1,
+    loop: null,
+    scoreReady: false,
+    playerReady: false,
+    soundState: 'idle',
+    isPlaying: false,
+    endTime: 0
+  };
+
+  function persist() {
+    try {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify({
+        trackChoice: { 1: state.demoTrack }, themeMode: state.themeMode, speedPct: state.speedPct,
+        metronome: state.metronome, countIn: state.countIn, follow: state.follow, view: state.view,
+        sidebarRail: state.sidebarRail
+      }));
+    } catch { /* storage unavailable */ }
+  }
+
+  const $ = id => document.getElementById(id);
+
+  function readEmbeddedAsset(id) {
+    const asset = $(id);
+    const encoded = asset.textContent;
+    if (Uint8Array.fromBase64) return Uint8Array.fromBase64(encoded);
+    const binary = atob(encoded);
+    const bytes = new Uint8Array(binary.length);
+    for (let i = 0; i < bytes.length; i++) bytes[i] = binary.charCodeAt(i);
+    return bytes;
+  }
+
+  const demoBytes = readEmbeddedAsset('demoAsset');
+  const demoUrl = URL.createObjectURL(new Blob([demoBytes], { type: 'application/octet-stream' }));
+  const el = {
+    appShell: $('appShell'), sidebar: $('sidebar'), sidebarBody: $('sidebarBody'), sidebarToggle: $('sidebarToggle'),
+    drawerBackdrop: $('drawerBackdrop'), openDrawerBtn: $('openDrawerBtn'),
+    openFolderBtn: $('openFolderBtn'), folderInput: $('folderInput'),
+    loadFileBtn: $('loadFileBtn'), fileInput: $('fileInput'), loadStatus: $('loadStatus'), selectionStatus: $('selectionStatus'),
+    songList: $('songList'), searchInput: $('searchInput'),
+    songTitle: $('songTitle'), songArtist: $('songArtist'), songMeta: $('songMeta'),
+    exportMidiBtn: $('exportMidiBtn'), downloadGpLink: $('downloadGpLink'),
+    loadSoundFontBtn: $('loadSoundFontBtn'), defaultSoundFontBtn: $('defaultSoundFontBtn'),
+    soundFontInput: $('soundFontInput'), soundFontStatus: $('soundFontStatus'),
+    tuningChips: $('tuningChips'),
+    lessonLink: $('lessonLink'), backingTrackLink: $('backingTrackLink'),
+    instrumentsFoldBtn: $('instrumentsFoldBtn'), instrumentsBody: $('instrumentsBody'), instrumentsSummary: $('instrumentsSummary'),
+    trackList: $('trackList'),
+    scorePanel: $('scorePanel'), shownTrackLabel: $('shownTrackLabel'), loopStatus: $('loopStatus'), loopText: $('loopText'),
+    clearLoopBtn: $('clearLoopBtn'), viewSelect: $('viewSelect'), followBtn: $('followBtn'),
+    sectionTabs: $('sectionTabs'), fretTuningBadge: $('fretTuningBadge'), fretboardSvg: $('fretboardSvg'),
+    scoreScroll: $('scoreScroll'), scoreHost: $('scoreHost'), scoreOverlay: $('scoreOverlay'),
+    progressFill: $('progressFill'), readoutPos: $('readoutPos'), readoutStatus: $('readoutStatus'),
+    barReadout: $('barReadout'), timeReadout: $('timeReadout'), soundStatus: $('soundStatus'),
+    stopBtn: $('stopBtn'), backBtn: $('backBtn'), playPauseBtn: $('playPauseBtn'), playIcon: $('playIcon'), fwdBtn: $('fwdBtn'),
+    speedSlider: $('speedSlider'), speedValue: $('speedValue'),
+    countInToggleBtn: $('countInToggleBtn'), clickToggleBtn: $('clickToggleBtn'),
+    liveAnnouncer: $('liveAnnouncer'), shortcutsDialog: $('shortcutsDialog')
+  };
+
+  const announce = msg => { el.liveAnnouncer.textContent = msg; };
+  const escapeHtml = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const fmtTime = ms => { const s = Math.max(0, Math.floor(ms / 1000)); return `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`; };
+  const midiName = m => NOTE_NAMES[((m % 12) + 12) % 12];
+  const trackName = (t, i) => fixMojibake((t.name || `Track ${i + 1}`).trim());
+
+  // Some Guitar Pro files store Cyrillic names as Windows-1251 bytes that read back as Latin-1 ("Ñêîòò" → "Скотт").
+  function fixMojibake(s) {
+    if (!/[\u00c0-\u00ff]{3,}/.test(s) || /[\u0100-\uffff]/.test(s)) return s;
+    try {
+      const out = new TextDecoder('windows-1251').decode(Uint8Array.from([...s].map(c => c.charCodeAt(0) & 0xff)));
+      return /[\u0400-\u04ff]{3,}/.test(out) ? out : s;
+    } catch { return s; }
+  }
+  const librarySongs = () => [DEMO, ...state.library];
+
+  // ---------- Theme ----------
+  function themeColors() {
+    const css = getComputedStyle(document.documentElement);
+    const v = name => css.getPropertyValue(name).trim();
+    return { main: v('--text'), secondary: v('--muted'), staff: v('--border'), bar: v('--muted') };
+  }
+
+  function applyScoreColors() {
+    if (!api) return;
+    const c = themeColors();
+    const r = api.settings.display.resources;
+    const col = alphaTab.model.Color.fromJson;
+    r.mainGlyphColor = col(c.main);
+    r.secondaryGlyphColor = col(c.secondary);
+    r.staffLineColor = col(c.staff);
+    r.barSeparatorColor = col(c.bar);
+    r.barNumberColor = col(c.secondary);
+    r.scoreInfoColor = col(c.main);
+    api.updateSettings();
+    if (api.score) api.render();
+  }
+
+  function applyTheme(mode) {
+    document.documentElement.classList.add('theme-switching');
+    state.themeMode = mode;
+    document.documentElement.dataset.mode = mode;
+    void document.documentElement.offsetWidth;
+    document.documentElement.classList.remove('theme-switching');
+    persist();
+    applyScoreColors();
+  }
+
+  // ---------- Score overlay ----------
+  function showOverlay(html, sticky) {
+    el.scoreOverlay.innerHTML = html;
+    el.scoreOverlay.classList.add('is-visible');
+    if (sticky) el.scoreOverlay.dataset.sticky = '1'; else delete el.scoreOverlay.dataset.sticky;
+  }
+  function hideOverlay() { el.scoreOverlay.classList.remove('is-visible'); delete el.scoreOverlay.dataset.sticky; }
+
+  // ---------- Sound status (shown on Play and in the readout well) ----------
+  function setSound(kind) {
+    const prev = state.soundState;
+    state.soundState = kind;
+    el.loadSoundFontBtn.disabled = !api || kind === 'loading';
+    el.defaultSoundFontBtn.disabled = !api || kind === 'loading' || (kind === 'ready' && usingDefaultSounds);
+    if (kind !== prev) {
+      el.soundStatus.textContent = kind === 'loading' ? 'Loading sounds…' : kind === 'ready' ? 'Sounds ready' : kind === 'error' ? 'Sounds failed to load. Reload the page to try again.' : '';
+    }
+    updateTransport();
+  }
+
+  // ---------- alphaTab ----------
+  let api = null;
+  let soundFontRequest = null;
+  let defaultSoundFont = null;
+  let usingDefaultSounds = true;
+
+  function setSoundFontStatus(message, isError = false) {
+    el.soundFontStatus.textContent = message;
+    el.soundFontStatus.classList.toggle('is-error', isError);
+  }
+
+  function soundFontFailed() {
+    if (!soundFontRequest) return;
+    if (!soundFontRequest.useDefault) {
+      loadSoundFont(null, true);
+      return;
+    }
+    soundFontRequest = null;
+    setSound('error');
+    setSoundFontStatus('Default sounds could not load. Try again or choose a local SoundFont.', true);
+  }
+
+  async function loadSoundFont(file = null, recovering = false) {
+    api.pause();
+    soundFontRequest = { name: file ? file.name : DEFAULT_SOUND_FONT_NAME, useDefault: !file, recovering };
+    setSound('loading');
+    setSoundFontStatus(recovering ? 'That SoundFont could not load. Restoring default sounds…' : 'Loading sounds…', recovering);
+    try {
+      if (!file && !defaultSoundFont) {
+        defaultSoundFont = readEmbeddedAsset('soundFontAsset');
+        $('soundFontAsset').remove();
+      }
+      const source = file ? await file.arrayBuffer() : defaultSoundFont;
+      if (!api.loadSoundFont(source)) soundFontFailed();
+    } catch {
+      soundFontFailed();
+    }
+  }
+
+  el.loadSoundFontBtn.addEventListener('click', () => el.soundFontInput.click());
+  el.soundFontInput.addEventListener('change', () => {
+    const file = el.soundFontInput.files[0];
+    el.soundFontInput.value = '';
+    if (!api || !file || state.soundState === 'loading') return;
+    if (!/\.sf[23]$/i.test(file.name)) {
+      setSoundFontStatus('Choose an .sf2 or .sf3 SoundFont.', true);
+      return;
+    }
+    loadSoundFont(file);
+  });
+  el.defaultSoundFontBtn.addEventListener('click', () => loadSoundFont());
+
+  function initAlphaTab() {
+    const c = themeColors();
+    const bundle = $('alphaTabBundle').textContent;
+    const scriptFile = URL.createObjectURL(new Blob([bundle], { type: 'application/javascript' }));
+    alphaTab.Environment.initializeMain(
+      settings => new Worker(settings.core.scriptFile),
+      context => context.audioWorklet.addModule(`data:text/javascript,${encodeURIComponent(bundle)}`)
+    );
+    api = new alphaTab.AlphaTabApi(el.scoreHost, {
+      core: {
+        scriptFile, logLevel: 'warning',
+        smuflFontSources: new Map([[alphaTab.FontFileFormat.Woff2, 'data:font/woff2;base64,{{BRAVURA_WOFF2}}']])
+      },
+      display: {
+        staveProfile: state.view, layoutMode: 'Page', scale: 1,
+        resources: { mainGlyphColor: c.main, secondaryGlyphColor: c.secondary, staffLineColor: c.staff, barSeparatorColor: c.bar, barNumberColor: c.secondary, scoreInfoColor: c.main }
+      },
+      notation: {
+        elements: new Map([
+          ['scoreTitle', false], ['scoreSubTitle', false], ['scoreArtist', false], ['scoreAlbum', false],
+          ['scoreWords', false], ['scoreMusic', false], ['scoreWordsAndMusic', false], ['scoreCopyright', false]
+        ])
+      },
+      player: {
+        playerMode: 'EnabledSynthesizer',
+        scrollElement: el.scoreScroll, scrollOffsetY: -30,
+        scrollMode: state.follow ? 'Continuous' : 'Off',
+        enableCursor: true, enableAnimatedBeatCursor: true, enableElementHighlighting: true
+      }
+    });
+
+    api.soundFontLoaded.on(() => {
+      if (!soundFontRequest) return;
+      const { name, useDefault, recovering } = soundFontRequest;
+      soundFontRequest = null;
+      usingDefaultSounds = useDefault;
+      setSound('ready');
+      setSoundFontStatus(recovering ? 'That SoundFont could not load. Default sounds restored.' : name, recovering);
+    });
+    if (api.player) {
+      setSound('loading');
+      api.player.soundFontLoadFailed.on(soundFontFailed);
+      api.player.ready.on(() => loadSoundFont());
+    } else {
+      setSound('error');
+      setSoundFontStatus('Playback is unavailable in this browser.', true);
+    }
+    api.scoreLoaded.on(score => onScoreLoaded(score));
+    api.renderStarted.on(() => { if (!el.scoreOverlay.dataset.sticky && !state.scoreReady) showOverlay('<p>Drawing tab…</p>'); });
+    api.renderFinished.on(() => { if (!el.scoreOverlay.dataset.sticky) hideOverlay(); });
+    api.playerReady.on(() => { state.playerReady = true; applyPlayerSettings(); updateTransport(); });
+    api.playerStateChanged.on(e => {
+      const started = e.state === 1 && !state.isPlaying;
+      state.isPlaying = e.state === 1;
+      if (started) bringScoreIntoView();
+      updateTransport();
+    });
+    api.playerPositionChanged.on(e => {
+      state.endTime = e.endTime;
+      el.timeReadout.textContent = `${fmtTime(e.currentTime)} / ${fmtTime(e.endTime)}`;
+      el.progressFill.style.width = e.endTime ? `${Math.min(100, (e.currentTime / e.endTime) * 100).toFixed(2)}%` : '0';
+      fb.lastTick = e.currentTick;
+      updateBarReadout(e.currentTick);
+      scheduleFretboard();
+    });
+    api.midiLoaded.on(() => { invalidateTimeline(); scheduleFretboard(); });
+    api.playbackRangeChanged.on(e => onRangeChanged(e.playbackRange));
+    api.error.on(err => {
+      const msg = err && err.message ? err.message : String(err);
+      if (!state.scoreReady) showOverlay(`<h3>The tab could not be opened</h3><p>${escapeHtml(msg)}</p>`, true);
+    });
+  }
+
+  function applyPlayerSettings() {
+    if (!api) return;
+    api.playbackSpeed = state.speedPct / 100;
+    api.metronomeVolume = state.metronome ? 1 : 0;
+    api.countInVolume = state.countIn ? 1 : 0;
+  }
+
+  function parseScore(bytes) {
+    return alphaTab.importer.ScoreLoader.loadScoreFromBytes(bytes, api ? api.settings : new alphaTab.Settings());
+  }
+
+  function guessLeadTrack(score) {
+    const guitars = score.tracks.map((t, i) => ({ t, i })).filter(({ t }) => !t.staves[0].isPercussion && t.staves[0].tuning.length >= 6);
+    const lead = guitars.find(({ t }) => LEAD_RE.test(t.name || ''));
+    return (lead || guitars[0] || { i: 0 }).i;
+  }
+
+  function resetForNewScore() {
+    state.scoreReady = false;
+    state.playerReady = false;
+    state.sections = [];
+    state.activeSection = -1;
+    state.loop = null;
+    state.trackMuted = new Set();
+    state.trackSolo = new Set();
+    el.sectionTabs.innerHTML = '';
+    el.sectionTabs.hidden = true;
+    el.trackList.innerHTML = '';
+    el.shownTrackLabel.textContent = '';
+    el.barReadout.textContent = '–';
+    el.timeReadout.textContent = '0:00 / 0:00';
+    el.progressFill.style.width = '0';
+    renderLoop();
+    invalidateTimeline();
+    fb.lastTick = 0;
+    renderFretboardBoard(null);
+    if (api) { api.stop(); api.playbackRange = null; api.isLooping = false; api.clearPlaybackRangeHighlight(); }
+    updateTransport();
+  }
+
+  let scoreRequest = 0;
+
+  async function selectSong(song) {
+    const request = ++scoreRequest;
+    setLoadStatus(el.selectionStatus, song.source ? `Opening ${song.path}…` : '');
+    let score;
+    try {
+      const bytes = song.source ? new Uint8Array(await song.source.arrayBuffer()) : demoBytes;
+      if (request !== scoreRequest) return false;
+      score = parseScore(bytes);
+      if (!score.tracks.length || !score.masterBars.length || score.tracks.some(track => !track.staves.length)) {
+        throw new Error('The score has no playable tracks or bars.');
+      }
+    } catch {
+      if (request !== scoreRequest) return false;
+      if (song.source) setLoadStatus(el.selectionStatus, `Couldn’t open “${song.path}”. The file may be damaged or in an unsupported format.`, true);
+      else showOverlay('<h3>Could not open the warm-up</h3><p>Reload the page to try again.</p>', true);
+      return false;
+    }
+    const choice = song.source ? guessLeadTrack(score) : state.demoTrack;
+    state.song = song;
+    resetForNewScore();
+    showOverlay('<p>Drawing tab…</p>');
+    renderHeader();
+    renderSongList();
+    showScore(score, Number.isInteger(choice) && choice >= 0 ? choice : 0);
+    setLoadStatus(el.selectionStatus, '');
+    if (song.source) announce(`Opened ${song.title}`);
+    return true;
+  }
+
+  function showScore(score, trackIdx) {
+    state.shownTrack = trackIdx < score.tracks.length ? trackIdx : 0;
+    api.load(score, [state.shownTrack]);
+  }
+
+  function onScoreLoaded(score) {
+    state.scoreReady = true;
+    renderTrackMixer(score);
+    buildSections(score);
+    renderMeta();
+    renderInstrumentsSummary();
+    invalidateTimeline();
+    renderFretboardBoard(shownStaff() && shownStaff().tuning);
+    updateTransport();
+  }
+
+  // ---------- Header ----------
+  function renderHeader() {
+    const song = state.song;
+    el.songTitle.textContent = song.title;
+    el.songArtist.textContent = song.artist || '';
+    document.title = `${song.title} — Guitar Puuro`;
+    el.downloadGpLink.hidden = !song.file;
+    if (song.file) { el.downloadGpLink.href = demoUrl; el.downloadGpLink.download = song.file; }
+    for (const [link, url] of [[el.lessonLink, song.lesson], [el.backingTrackLink, song.backingTrack]]) {
+      link.hidden = !url;
+      if (url) link.href = url;
+      else link.removeAttribute('href');
+    }
+    renderMeta();
+  }
+
+  function renderMeta() {
+    const song = state.song;
+    const score = api && state.scoreReady ? api.score : null;
+    const parts = [];
+    const tuning = shortTuning(song.tuning) || (score ? trackTuningText() : '');
+    if (tuning) parts.push(`<strong>${escapeHtml(tuning)}</strong>`);
+    if (score) {
+      parts.push(`<strong>${Math.round(score.tempo)}</strong> BPM`);
+      parts.push(`<strong>${score.masterBars.length}</strong> bars`);
+      parts.push(`<strong>${score.tracks.length}</strong> tracks`);
+    }
+    if (song.focus && song.focus.length) parts.push(`Focus: ${escapeHtml(song.focus.join(', '))}`);
+    if (song.source) parts.push(`Local file · ${escapeHtml(song.path)}`);
+    else parts.push('Original exercise');
+    el.songMeta.innerHTML = parts.join(' · ');
+    el.songMeta.title = el.songMeta.textContent + (song.file ? ` · ${song.file}` : '');
+  }
+
+  function trackTuningText() {
+    const t = api && api.score ? api.score.tracks[state.shownTrack] : null;
+    const staff = t ? t.staves[0] : null;
+    if (!staff || staff.isPercussion || !staff.tuning.length) return '';
+    return [...staff.tuning].reverse().map(midiName).join(' ');
+  }
+
+  // ---------- Instruments ----------
+  function renderTrackMixer(score) {
+    el.trackList.innerHTML = '';
+    score.tracks.forEach((t, i) => {
+      const row = document.createElement('div');
+      row.className = 'track-row' + (i === state.shownTrack ? ' is-shown' : '');
+      const name = trackName(t, i);
+      const kind = t.staves[0].isPercussion ? 'drums' : `${t.staves[0].tuning.length}-string`;
+      row.innerHTML = `
+        <button type="button" class="track-pick" aria-pressed="${i === state.shownTrack}" title="Show the tab for ${escapeHtml(name)}">
+          <span class="track-label">${escapeHtml(name)}</span><small>${kind}</small>
+        </button>
+        <button type="button" class="mini-toggle is-mute" aria-pressed="false" aria-label="Mute ${escapeHtml(name)}">M</button>
+        <button type="button" class="mini-toggle is-solo" aria-pressed="false" aria-label="Solo ${escapeHtml(name)}">S</button>
+        <input type="range" min="0" max="150" value="100" aria-label="Volume of ${escapeHtml(name)}">`;
+      const [pickBtn, muteBtn, soloBtn] = row.querySelectorAll('button');
+      const vol = row.querySelector('input');
+      pickBtn.addEventListener('click', () => selectTrack(i));
+      muteBtn.addEventListener('click', () => {
+        const on = !state.trackMuted.has(i);
+        on ? state.trackMuted.add(i) : state.trackMuted.delete(i);
+        muteBtn.setAttribute('aria-pressed', String(on));
+        api.changeTrackMute([t], on);
+        renderInstrumentsSummary();
+      });
+      soloBtn.addEventListener('click', () => {
+        const on = !state.trackSolo.has(i);
+        on ? state.trackSolo.add(i) : state.trackSolo.delete(i);
+        soloBtn.setAttribute('aria-pressed', String(on));
+        api.changeTrackSolo([t], on);
+        renderInstrumentsSummary();
+      });
+      vol.addEventListener('input', () => api.changeTrackVolume([t], Number(vol.value) / 100));
+      el.trackList.appendChild(row);
+    });
+  }
+
+  function selectTrack(i) {
+    if (!api || !api.score || i === state.shownTrack || !api.score.tracks[i]) return;
+    state.shownTrack = i;
+    if (!state.song.source) { state.demoTrack = i; persist(); }
+    api.renderTracks([api.score.tracks[i]]);
+    [...el.trackList.children].forEach((row, j) => {
+      row.classList.toggle('is-shown', j === i);
+      row.querySelector('.track-pick').setAttribute('aria-pressed', String(j === i));
+    });
+    invalidateTimeline();
+    renderFretboardBoard(shownStaff() && shownStaff().tuning);
+    renderMeta();
+    renderInstrumentsSummary();
+    announce(`Showing ${trackName(api.score.tracks[i], i)}`);
+  }
+
+  function renderInstrumentsSummary() {
+    const score = api && state.scoreReady ? api.score : null;
+    if (!score) { el.instrumentsSummary.textContent = 'Loading…'; return; }
+    const shown = trackName(score.tracks[state.shownTrack], state.shownTrack);
+    const bits = [`${shown} shown`, `${score.tracks.length} tracks`];
+    if (state.trackMuted.size) bits.push(`${state.trackMuted.size} muted`);
+    if (state.trackSolo.size) bits.push(`solo: ${[...state.trackSolo].map(i => trackName(score.tracks[i], i)).join(', ')}`);
+    el.instrumentsSummary.textContent = bits.join(' · ');
+    el.shownTrackLabel.textContent = `· ${shown}`;
+    el.fretTuningBadge.textContent = trackTuningText() || '—';
+  }
+
+  // ---------- Fold panels ----------
+  function setFold(btn, body, open) {
+    btn.setAttribute('aria-expanded', String(open));
+    body.hidden = !open;
+  }
+
+  el.instrumentsFoldBtn.addEventListener('click', () => {
+    state.instrumentsOpen = !state.instrumentsOpen;
+    setFold(el.instrumentsFoldBtn, el.instrumentsBody, state.instrumentsOpen);
+  });
+
+  // ---------- Sections and loops ----------
+  function barStartTick(index) {
+    const mb = api.score.masterBars[index];
+    return api.tickCache ? api.tickCache.getMasterBarStart(mb) : mb.start;
+  }
+  function barEndTick(index) { return barStartTick(index) + api.score.masterBars[index].calculateDuration(); }
+
+  function buildSections(score) {
+    const bars = score.masterBars;
+    const marks = bars.filter(mb => mb.section).map(mb => ({ name: (mb.section.text || mb.section.marker || 'Section').trim(), index: mb.index }));
+    state.sections = marks.map((m, i) => ({ ...m, endIndex: i + 1 < marks.length ? marks[i + 1].index - 1 : bars.length - 1 }));
+    el.sectionTabs.innerHTML = '';
+    el.sectionTabs.hidden = state.sections.length === 0;
+    state.sections.forEach((sec, i) => {
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'section-tab';
+      b.setAttribute('aria-pressed', 'false');
+      b.innerHTML = `${escapeHtml(sec.name)}<span class="mono">${sec.index + 1}</span>`;
+      b.title = `Bars ${sec.index + 1}–${sec.endIndex + 1}. Click to jump, double-click or Shift+Enter to loop.`;
+      b.addEventListener('click', () => jumpToSection(i));
+      b.addEventListener('dblclick', () => loopSection(i));
+      b.addEventListener('keydown', e => { if (e.key === 'Enter' && e.shiftKey) { e.preventDefault(); loopSection(i); } });
+      el.sectionTabs.appendChild(b);
+    });
+  }
+
+  function jumpToSection(i) {
+    if (!api || !state.scoreReady || !state.sections[i]) return;
+    api.tickPosition = barStartTick(state.sections[i].index);
+    markActiveSection(i);
+  }
+
+  function loopSection(i) {
+    const sec = state.sections[i];
+    if (!api || !state.scoreReady || !sec) return;
+    const startTick = barStartTick(sec.index);
+    api.clearPlaybackRangeHighlight();
+    api.playbackRange = { startTick, endTick: barEndTick(sec.endIndex) };
+    api.isLooping = true;
+    api.tickPosition = startTick;
+    state.loop = { name: sec.name, from: sec.index + 1, to: sec.endIndex + 1, section: i };
+    markActiveSection(i);
+    renderLoop();
+    announce(`Looping ${sec.name}, bars ${sec.index + 1} to ${sec.endIndex + 1}`);
+  }
+
+  function barIndexAtTick(tick) {
+    const bars = api.score.masterBars;
+    let found = 0;
+    for (let i = 0; i < bars.length; i++) { if (barStartTick(i) <= tick) found = i; else break; }
+    return found;
+  }
+
+  function onRangeChanged(range) {
+    if (!api || !state.scoreReady) return;
+    if (!range) {
+      if (state.loop) { api.isLooping = false; state.loop = null; renderLoop(); }
+      return;
+    }
+    const from = barIndexAtTick(range.startTick);
+    const to = barIndexAtTick(Math.max(range.startTick, range.endTick - 1));
+    const sectionIdx = state.sections.findIndex(s => s.index === from && s.endIndex === to);
+    if (state.loop && state.loop.from === from + 1 && state.loop.to === to + 1) return;
+    api.isLooping = true;
+    state.loop = sectionIdx !== -1
+      ? { name: state.sections[sectionIdx].name, from: from + 1, to: to + 1, section: sectionIdx }
+      : { name: '', from: from + 1, to: to + 1, section: -1 };
+    renderLoop();
+  }
+
+  function clearLoop() {
+    if (!api) return;
+    api.playbackRange = null;
+    api.isLooping = false;
+    api.clearPlaybackRangeHighlight();
+    state.loop = null;
+    renderLoop();
+    announce('Loop cleared');
+  }
+
+  function renderLoop() {
+    const l = state.loop;
+    el.loopStatus.hidden = !l;
+    if (l) el.loopText.textContent = `Loop · ${l.name ? `${l.name} · ` : ''}bars ${l.from}–${l.to}`;
+    [...el.sectionTabs.children].forEach((b, i) => {
+      const mark = b.querySelector('.loop-mark');
+      const looping = l && l.section === i;
+      if (looping && !mark) b.insertAdjacentHTML('beforeend', '<span class="loop-mark" aria-hidden="true">⟳</span>');
+      if (!looping && mark) mark.remove();
+    });
+  }
+
+  function markActiveSection(i) {
+    state.activeSection = i;
+    [...el.sectionTabs.children].forEach((b, j) => b.setAttribute('aria-pressed', String(j === i)));
+    const active = el.sectionTabs.children[i];
+    if (active) active.scrollIntoView({ block: 'nearest', inline: 'nearest' });
+  }
+
+  // ---------- Playhead tick → bar readout and active section ----------
+  function updateBarReadout(tick) {
+    const played = api.tickCache && api.tickCache.masterBars;
+    if (!api.score || !played || !played.length) return;
+    const last = played[played.length - 1];
+    const current = played.find(m => tick >= m.start && tick < m.end) || (tick >= last.end ? last : played[0]);
+    const mbIndex = current.masterBar.index;
+    const total = api.score.masterBars.length;
+    el.barReadout.textContent = `${String(mbIndex + 1).padStart(String(total).length, '\u2007')} / ${total}`;
+    const secIdx = state.sections.findIndex(s => mbIndex >= s.index && mbIndex <= s.endIndex);
+    if (secIdx !== -1 && secIdx !== state.activeSection) markActiveSection(secIdx);
+  }
+
+  function noteTech(n) {
+    if (n.hasBend) return 'bend';
+    if (n.isHammerPullOrigin) return 'h/p';
+    if (n.slideOutType) return 'slide';
+    if (n.vibrato) return 'vib';
+    if (n.isPalmMute) return 'PM';
+    if (n.harmonicType) return 'harm';
+    return '';
+  }
+
+  // ---------- Fretboard: now = filled green, next = orange rings, past = gray rings, faded by time distance ----------
+  const TICKS_PER_QUARTER = 960;
+  const FB = { frets: 24, nutX: 48, boardW: 976, topY: 26, aheadMs: 2000, behindMs: 1200, maxAhead: 10, maxBehind: 6, maxPath: 7 };
+  const fb = { tuning: [64, 59, 55, 50, 45, 40], strGap: 16, fretX: [], notesLayer: null, pathLayer: null, timeline: null, timelineTrack: -1, segments: [], lastTick: 0, frame: 0 };
+
+  const fbX = fret => fret === 0 ? FB.nutX - 13 : (fb.fretX[fret - 1] + fb.fretX[fret]) / 2;
+  const fbY = string => FB.topY + (string - 1) * fb.strGap;
+
+  function renderFretboardBoard(tuning) {
+    const t = tuning && tuning.length ? tuning : [64, 59, 55, 50, 45, 40];
+    const nStr = t.length;
+    fb.tuning = t;
+    fb.strGap = nStr > 1 ? Math.min(25.7, 128.5 / (nStr - 1)) : 25.7;
+    const { frets, nutX, boardW, topY } = FB;
+    const botY = topY + fb.strGap * (nStr - 1);
+    const weights = Array.from({ length: frets }, (_, f) => Math.pow(0.968, f));
+    const total = weights.reduce((a, b) => a + b, 0);
+    fb.fretX = [nutX];
+    weights.reduce((x, w) => { const nx = x + (w / total) * boardW; fb.fretX.push(nx); return nx; }, nutX);
+
+    const parts = [];
+    parts.push(`<rect x="${nutX}" y="${topY - 8}" width="${boardW}" height="${botY - topY + 16}" rx="3" fill="var(--fretboard-wood)" stroke="var(--border)"/>`);
+    parts.push(`<rect x="${nutX - 4}" y="${topY - 8}" width="4" height="${botY - topY + 16}" fill="var(--muted)" rx="1"/>`);
+    const inlays = [3, 5, 7, 9, 12, 15, 17, 19, 21, 24];
+    for (let f = 1; f <= frets; f++) {
+      const x = fb.fretX[f].toFixed(1);
+      parts.push(`<line x1="${x}" y1="${topY - 8}" x2="${x}" y2="${botY + 8}" stroke="var(--fret-wire)" stroke-width="1.3"/>`);
+      if (inlays.includes(f)) {
+        const mid = fbX(f).toFixed(1);
+        const ys = f % 12 === 0 ? [topY + (botY - topY) * 0.3, topY + (botY - topY) * 0.7] : [(topY + botY) / 2];
+        ys.forEach(y => parts.push(`<circle cx="${mid}" cy="${y.toFixed(1)}" r="4" fill="var(--inlay)"/>`));
+        parts.push(`<text x="${mid}" y="${botY + 23}" text-anchor="middle" font-family="var(--font-mono)" font-size="11" fill="var(--muted)">${f}</text>`);
+      }
+    }
+    for (let s = 1; s <= nStr; s++) {
+      const y = fbY(s);
+      parts.push(`<line x1="${nutX}" y1="${y}" x2="${nutX + boardW}" y2="${y}" stroke="var(--string-wire)" stroke-width="${(0.8 + (s - 1) * (1.8 / nStr)).toFixed(2)}"/>`);
+      parts.push(`<text x="14" y="${y + 4}" text-anchor="middle" font-family="var(--font-mono)" font-size="11" font-weight="700" fill="var(--muted)">${midiName(t[s - 1])}</text>`);
+    }
+    parts.push('<g id="fbPath" fill="none" stroke="var(--note-next)" stroke-width="1.9" stroke-linecap="round"></g><g id="fbNotes"></g>');
+    el.fretboardSvg.setAttribute('viewBox', `0 0 1040 ${Math.round(botY + 30)}`);
+    el.fretboardSvg.innerHTML = parts.join('');
+    fb.pathLayer = el.fretboardSvg.querySelector('#fbPath');
+    fb.notesLayer = el.fretboardSvg.querySelector('#fbNotes');
+    renderFretboardNotes();
+  }
+
+  function shownStaff() {
+    const t = api && api.score ? api.score.tracks[state.shownTrack] : null;
+    return t ? t.staves[0] : null;
+  }
+
+  function invalidateTimeline() { fb.timeline = null; fb.timelineTrack = -1; }
+
+  // Notes of the shown track in playback order (repeats included), with song-time in ms.
+  function ensureTimeline() {
+    if (fb.timeline && fb.timelineTrack === state.shownTrack) return fb.timeline;
+    const staff = shownStaff();
+    const cache = api && api.tickCache;
+    if (!staff || !cache || staff.isPercussion || !staff.tuning.length || !cache.masterBars.length) return null;
+    const segments = [];
+    const events = [];
+    let tempo = api.score.tempo || 120;
+    for (const mbl of cache.masterBars) {
+      if (mbl.tempoChanges.length) mbl.tempoChanges.forEach(c => { segments.push({ tick: c.tick, tempo: c.tempo }); tempo = c.tempo; });
+      else segments.push({ tick: mbl.start, tempo });
+      const bar = staff.bars[mbl.masterBar.index];
+      if (!bar) continue;
+      for (const voice of bar.voices) {
+        for (const beat of voice.beats) {
+          if (beat.isRest) continue;
+          const notes = beat.notes
+            .filter(n => !n.isDead && !n.isTieDestination)
+            .map(n => ({ string: staff.tuning.length - n.string + 1, fret: n.fret, tech: noteTech(n) }));
+          if (!notes.length) continue;
+          const start = mbl.start + beat.playbackStart;
+          events.push({ start, end: start + Math.max(1, beat.playbackDuration), notes });
+        }
+      }
+    }
+    segments.sort((a, b) => a.tick - b.tick);
+    let ms = 0;
+    segments.forEach((seg, i) => {
+      seg.ms = ms;
+      const next = segments[i + 1];
+      if (next) ms += (next.tick - seg.tick) * 60000 / (seg.tempo * TICKS_PER_QUARTER);
+    });
+    fb.segments = segments;
+    events.sort((a, b) => a.start - b.start);
+    events.forEach(e => { e.ms = tickToMs(e.start); e.endMs = tickToMs(e.end); });
+    fb.timeline = events;
+    fb.timelineTrack = state.shownTrack;
+    return events;
+  }
+
+  function tickToMs(tick) {
+    const segs = fb.segments;
+    if (!segs.length) return 0;
+    let lo = 0, hi = segs.length - 1;
+    while (lo < hi) { const mid = (lo + hi + 1) >> 1; if (segs[mid].tick <= tick) lo = mid; else hi = mid - 1; }
+    const s = segs[lo];
+    return s.ms + (tick - s.tick) * 60000 / (s.tempo * TICKS_PER_QUARTER);
+  }
+
+  function scheduleFretboard() {
+    if (fb.frame) return;
+    fb.frame = requestAnimationFrame(() => { fb.frame = 0; renderFretboardNotes(); });
+  }
+
+  function renderFretboardNotes() {
+    if (!fb.notesLayer) return;
+    const events = ensureTimeline();
+    if (!events || !events.length) { fb.notesLayer.innerHTML = ''; fb.pathLayer.innerHTML = ''; return; }
+    const tick = fb.lastTick;
+    const nowMs = tickToMs(tick);
+
+    let lo = 0, hi = events.length;
+    while (lo < hi) { const mid = (lo + hi) >> 1; if (events[mid].start <= tick) lo = mid + 1; else hi = mid; }
+    const nextIdx = lo;
+
+    const marks = new Map();
+    const put = (n, kind, dt) => {
+      const key = `${n.string}:${n.fret}`;
+      const rank = kind === 'now' ? 0 : 1;
+      const prev = marks.get(key);
+      if (!prev || rank < prev.rank || (rank === prev.rank && dt < prev.dt)) marks.set(key, { ...n, kind, dt, rank });
+    };
+
+    const nowNotes = [];
+    for (let i = nextIdx - 1, scanned = 0; i >= 0 && scanned < 24; i--, scanned++) {
+      const e = events[i];
+      if (e.end > tick) { e.notes.forEach(n => { put(n, 'now', 0); nowNotes.push(n); }); }
+    }
+    for (let i = nextIdx - 1, count = 0; i >= 0 && count < FB.maxBehind; i--) {
+      const e = events[i];
+      if (e.end > tick) continue;
+      const dt = nowMs - e.endMs;
+      if (dt > FB.behindMs) break;
+      e.notes.forEach(n => put(n, 'past', dt));
+      count++;
+    }
+    const upcoming = [];
+    for (let i = nextIdx; i < events.length && upcoming.length < FB.maxAhead; i++) {
+      const e = events[i];
+      const dt = e.ms - nowMs;
+      if (dt > FB.aheadMs) break;
+      upcoming.push({ e, dt });
+      e.notes.forEach(n => put(n, 'next', dt));
+    }
+
+    const nextOpacity = dt => 0.22 + 0.78 * Math.pow(Math.max(0, 1 - dt / FB.aheadMs), 1.6);
+    const pastOpacity = dt => 0.1 + 0.55 * Math.max(0, 1 - dt / FB.behindMs);
+    const nStr = fb.tuning.length;
+
+    // Path through the coming single notes, in playing order.
+    const path = [];
+    if (nowNotes.length === 1) path.push({ ...nowNotes[0], dt: 0 });
+    for (const { e, dt } of upcoming) {
+      if (path.length >= FB.maxPath) break;
+      if (e.notes.length !== 1) break;
+      const n = e.notes[0];
+      const last = path[path.length - 1];
+      if (!last || last.string !== n.string || last.fret !== n.fret) path.push({ ...n, dt });
+    }
+    let pathSvg = '';
+    for (let i = 1; i < path.length; i++) {
+      const a = path[i - 1], b = path[i];
+      const x1 = fbX(a.fret), y1 = fbY(a.string), x2 = fbX(b.fret), y2 = fbY(b.string);
+      const lift = Math.min(12, 5 + Math.hypot(x2 - x1, y2 - y1) * 0.07);
+      const cx = (x1 + x2) / 2, cy = Math.min(y1, y2) - lift;
+      pathSvg += `<path d="M${x1.toFixed(1)} ${y1} Q${cx.toFixed(1)} ${cy.toFixed(1)} ${x2.toFixed(1)} ${y2}" opacity="${(nextOpacity(b.dt) * 0.6).toFixed(2)}"/>`;
+    }
+    fb.pathLayer.innerHTML = pathSvg;
+
+    const ordered = [...marks.values()]
+      .filter(m => m.string >= 1 && m.string <= nStr)
+      .sort((a, b) => ({ past: 0, next: 1, now: 2 }[a.kind] - { past: 0, next: 1, now: 2 }[b.kind]) || b.dt - a.dt);
+    let svg = '';
+    for (const m of ordered) {
+      const x = fbX(m.fret).toFixed(1);
+      const y = fbY(m.string);
+      if (m.kind === 'past') {
+        svg += `<circle cx="${x}" cy="${y}" r="8" fill="var(--fretboard-wood)" stroke="var(--note-past)" stroke-width="1.8" opacity="${pastOpacity(m.dt).toFixed(2)}"/>`;
+      } else if (m.kind === 'next') {
+        const o = nextOpacity(m.dt).toFixed(2);
+        svg += `<g opacity="${o}"><circle cx="${x}" cy="${y}" r="9" fill="var(--fretboard-wood)" stroke="var(--note-next)" stroke-width="2.4"/>`
+          + `<text x="${x}" y="${y + 3.8}" text-anchor="middle" font-family="var(--font-mono)" font-size="10.5" font-weight="700" fill="var(--note-next)">${m.fret}</text></g>`;
+      } else {
+        svg += `<circle cx="${x}" cy="${y}" r="10.5" fill="var(--note-now)" stroke="var(--fretboard-wood)" stroke-width="1.8"/>`
+          + `<text x="${x}" y="${y + 4}" text-anchor="middle" font-family="var(--font-mono)" font-size="11.5" font-weight="700" fill="var(--note-now-ink)">${m.fret}</text>`
+          + `<text x="${x}" y="${FB.topY - 13}" text-anchor="middle" font-family="var(--font-mono)" font-size="10.5" font-weight="700" fill="var(--note-now)">${midiName(fb.tuning[m.string - 1] + m.fret)}${m.tech ? ' ' + m.tech : ''}</text>`;
+      }
+    }
+    fb.notesLayer.innerHTML = svg;
+  }
+
+  // ---------- Song list ----------
+  function filteredSongs() {
+    const q = state.searchQuery.trim().toLowerCase();
+    let list = librarySongs();
+    if (state.tuningFilter === 'OTHER') list = list.filter(s => !TUNING_ORDER.includes(s.tuning));
+    else if (state.tuningFilter !== 'ALL') list = list.filter(s => s.tuning === state.tuningFilter);
+    if (q) list = list.filter(s => [s.title, s.artist, s.path, s.genre, ...(s.focus || [])].some(x => x?.toLowerCase().includes(q)));
+    return list;
+  }
+
+  function renderSongList() {
+    const songs = filteredSongs();
+    el.songList.innerHTML = '';
+    if (!songs.length) {
+      el.songList.innerHTML = '<li class="empty-list">No songs match your search or tuning.</li>';
+      return;
+    }
+    for (const song of songs) {
+      const li = document.createElement('li');
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'song-item-btn';
+      if (song.path === state.song.path) btn.setAttribute('aria-current', 'true');
+      if (song.path) btn.title = song.path;
+      btn.innerHTML = `
+        <span class="song-item-main">
+          <span class="song-item-title">${escapeHtml(song.title)}</span>
+          <span class="song-item-meta"><span>${escapeHtml(song.artist || song.path)}</span>${song.tempo ? `<span class="mono">${song.tempo} BPM</span>` : ''}</span>
+        </span>
+        ${song.tuning ? `<span class="song-item-badges"><span class="tuning-tag">${escapeHtml(shortTuning(song.tuning))}</span></span>` : ''}`;
+      btn.addEventListener('click', async () => { if (await selectSong(song)) closeDrawer(); });
+      li.appendChild(btn);
+      el.songList.appendChild(li);
+    }
+  }
+
+  function setLoadStatus(element, text, isError = false) {
+    element.textContent = text;
+    element.classList.toggle('is-error', isError);
+  }
+
+  function youtubeLink(value) {
+    if (typeof value !== 'string' || !value.trim()) return '';
+    try {
+      const url = new URL(value);
+      if (url.protocol !== 'https:') return '';
+      let id;
+      if (url.hostname === 'youtu.be') id = url.pathname.slice(1);
+      else if (['www.youtube.com', 'youtube.com', 'm.youtube.com'].includes(url.hostname)) {
+        if (url.pathname === '/watch') id = url.searchParams.get('v');
+        else if (url.pathname.startsWith('/shorts/')) id = url.pathname.slice('/shorts/'.length);
+      }
+      return id && /^[\w-]{11}$/.test(id) ? `https://www.youtube.com/watch?v=${id}` : '';
+    } catch { return ''; }
+  }
+
+  function localSong(path, source, details = {}) {
+    const text = key => typeof details[key] === 'string' ? details[key].trim() : '';
+    return {
+      path, source,
+      title: text('title') || source.name.replace(GP_EXT, '') || source.name,
+      artist: text('artist'),
+      tuning: text('tuning'),
+      tempo: Number.isFinite(details.tempo) && details.tempo > 0 ? details.tempo : null,
+      lesson: youtubeLink(details.lesson),
+      backingTrack: youtubeLink(details.backingTrack)
+    };
+  }
+
+  function isRecord(value) {
+    return value !== null && typeof value === 'object' && !Array.isArray(value);
+  }
+
+  async function importSongs(input) {
+    const files = [...input.files];
+    input.value = '';
+    if (!files.length) return;
+    const fromFolder = input === el.folderInput;
+    const pathOf = file => fromFolder ? file.webkitRelativePath.slice(file.webkitRelativePath.indexOf('/') + 1) : file.name;
+    const tabs = new Map(files.filter(file => GP_EXT.test(file.name)).map(file => [pathOf(file), file]));
+    if (!tabs.size) {
+      setLoadStatus(el.loadStatus, 'No Guitar Pro files found. Choose .gp, .gpx, .gp5, .gp4 or .gp3 files.', true);
+      return;
+    }
+    const songs = [];
+    const warnings = [];
+    const manifest = files.find(file => pathOf(file) === 'songlist.json');
+    if (manifest) {
+      el.openFolderBtn.disabled = el.loadFileBtn.disabled = true;
+      try {
+        const entries = JSON.parse(await manifest.text());
+        if (!isRecord(entries)) throw new Error('Expected an object keyed by tab path.');
+        let missing = 0;
+        let invalid = 0;
+        for (const [path, details] of Object.entries(entries)) {
+          const tab = tabs.get(path);
+          if (!tab) { missing++; continue; }
+          if (!isRecord(details)) { invalid++; continue; }
+          const song = localSong(path, tab, details);
+          const invalidText = ['title', 'artist', 'tuning'].some(key => key in details && typeof details[key] !== 'string');
+          const invalidTempo = 'tempo' in details && song.tempo === null;
+          const invalidLink = (details.lesson && !song.lesson) || (details.backingTrack && !song.backingTrack);
+          if (invalidText || invalidTempo || invalidLink) invalid++;
+          songs.push(song);
+          tabs.delete(path);
+        }
+        if (missing) warnings.push(`${plural(missing, 'missing tab')} in songlist.json.`);
+        if (invalid) warnings.push(`Invalid metadata for ${plural(invalid, 'tab')} in songlist.json.`);
+      } catch {
+        warnings.push('Couldn’t read songlist.json. Showing filenames.');
+      } finally {
+        el.openFolderBtn.disabled = el.loadFileBtn.disabled = false;
+      }
+    }
+    const remaining = [...tabs].sort(([a], [b]) => a.localeCompare(b));
+    songs.push(...remaining.map(([path, file]) => localSong(path, file)));
+
+    const merged = new Map((fromFolder ? [] : state.library).map(song => [song.path, song]));
+    for (const song of songs) merged.set(song.path, song);
+    state.library = [...merged.values()];
+    state.tuningFilter = 'ALL';
+    state.searchQuery = el.searchInput.value = '';
+    renderTuningChips();
+    setLoadStatus(el.loadStatus, [`${plural(state.library.length, 'song')} in your library.`, ...warnings].join(' '), warnings.length > 0);
+    if (fromFolder) {
+      scoreRequest++;
+      setLoadStatus(el.selectionStatus, '');
+      if (state.song.source) { selectSong(DEMO); return; }
+    }
+    renderSongList();
+    if (!fromFolder && songs.length === 1 && await selectSong(songs[0])) closeDrawer();
+  }
+
+  el.openFolderBtn.hidden = !('webkitdirectory' in el.folderInput);
+  el.openFolderBtn.addEventListener('click', () => el.folderInput.click());
+  el.loadFileBtn.addEventListener('click', () => el.fileInput.click());
+  el.folderInput.addEventListener('change', () => importSongs(el.folderInput));
+  el.fileInput.addEventListener('change', () => importSongs(el.fileInput));
+
+  // ---------- Transport ----------
+  function updateTransport() {
+    const ready = state.scoreReady && state.playerReady && state.soundState === 'ready';
+    const p = el.playPauseBtn;
+    p.setAttribute('aria-disabled', String(!ready));
+    p.setAttribute('aria-label', state.isPlaying ? 'Pause' : 'Play');
+    p.title = state.isPlaying ? 'Pause (Space)' : 'Play (Space)';
+    p.classList.toggle('is-loading', state.soundState === 'loading');
+    p.classList.toggle('is-error', state.soundState === 'error');
+    el.playIcon.innerHTML = state.isPlaying
+      ? '<rect x="4.5" y="3.5" width="3.8" height="13" rx="1"/><rect x="11.7" y="3.5" width="3.8" height="13" rx="1"/>'
+      : '<path d="M6 3.8v12.4a.8.8 0 0 0 1.2.7l10-6.2a.8.8 0 0 0 0-1.4l-10-6.2A.8.8 0 0 0 6 3.8Z"/>';
+    [el.stopBtn, el.backBtn, el.fwdBtn].forEach(b => b.setAttribute('aria-disabled', String(!state.scoreReady)));
+
+    const status = state.soundState === 'loading' ? 'Loading sounds…'
+      : state.soundState === 'error' ? 'Sounds failed to load. Reload the page.' : '';
+    el.readoutStatus.hidden = !status;
+    el.readoutStatus.textContent = status;
+    el.readoutStatus.classList.toggle('is-error', state.soundState === 'error');
+    el.readoutPos.hidden = Boolean(status);
+
+    el.speedSlider.value = String(state.speedPct);
+    el.speedSlider.setAttribute('aria-valuetext', `${state.speedPct}%`);
+    el.speedValue.textContent = `${state.speedPct}%`;
+    el.countInToggleBtn.setAttribute('aria-pressed', String(state.countIn));
+    el.clickToggleBtn.setAttribute('aria-pressed', String(state.metronome));
+    el.followBtn.setAttribute('aria-pressed', String(state.follow));
+    el.exportMidiBtn.disabled = !state.scoreReady;
+  }
+
+  const isDisabled = b => b.getAttribute('aria-disabled') === 'true';
+
+  function togglePlay() {
+    if (isDisabled(el.playPauseBtn)) {
+      if (state.soundState === 'loading') announce('Sounds are still loading');
+      return;
+    }
+    api.playPause();
+  }
+
+  function step(deltaMs) {
+    if (!api || !state.scoreReady) return;
+    const end = state.endTime || api.endTime || 0;
+    api.timePosition = Math.max(0, Math.min(end, api.timePosition + deltaMs));
+  }
+
+  function setSpeed(pct) {
+    state.speedPct = Math.max(25, Math.min(125, pct));
+    if (api) api.playbackSpeed = state.speedPct / 100;
+    persist();
+    updateTransport();
+  }
+
+  el.playPauseBtn.addEventListener('click', togglePlay);
+  el.stopBtn.addEventListener('click', () => { if (!isDisabled(el.stopBtn)) api.stop(); });
+  el.backBtn.addEventListener('click', () => { if (!isDisabled(el.backBtn)) step(-STEP_MS); });
+  el.fwdBtn.addEventListener('click', () => { if (!isDisabled(el.fwdBtn)) step(STEP_MS); });
+  el.speedSlider.addEventListener('input', e => setSpeed(Number(e.target.value)));
+  el.countInToggleBtn.addEventListener('click', () => { state.countIn = !state.countIn; applyPlayerSettings(); persist(); updateTransport(); });
+  el.clickToggleBtn.addEventListener('click', () => { state.metronome = !state.metronome; applyPlayerSettings(); persist(); updateTransport(); });
+  el.clearLoopBtn.addEventListener('click', clearLoop);
+  el.exportMidiBtn.addEventListener('click', () => { if (api && state.scoreReady) { api.downloadMidi(); announce('MIDI file downloaded'); } });
+
+  el.followBtn.addEventListener('click', () => {
+    state.follow = !state.follow;
+    if (api) { api.settings.player.scrollMode = state.follow ? alphaTab.ScrollMode.Continuous : alphaTab.ScrollMode.Off; api.updateSettings(); }
+    if (state.follow && state.isPlaying) bringScoreIntoView();
+    persist();
+    updateTransport();
+  });
+
+  // The tab scrolls inside its own box; keep that box and the fretboard on screen while following.
+  function bringScoreIntoView() {
+    if (!state.follow) return;
+    const main = $('main-workspace');
+    const r = el.scorePanel.getBoundingClientRect();
+    const m = main.getBoundingClientRect();
+    if (r.top >= m.top - 1 && r.bottom <= m.bottom + 1) return;
+    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    el.scorePanel.scrollIntoView({ block: 'start', behavior: reduce ? 'auto' : 'smooth' });
+  }
+
+  el.viewSelect.value = state.view;
+  el.viewSelect.addEventListener('change', () => {
+    state.view = el.viewSelect.value;
+    persist();
+    if (!api) return;
+    api.settings.display.staveProfile = alphaTab.StaveProfile[state.view];
+    api.updateSettings();
+    if (api.score) api.render();
+  });
+
+  // ---------- Sidebar: rail on desktop, drawer on mobile ----------
+  function applySidebarRail() {
+    const rail = state.sidebarRail && !mobileQuery.matches;
+    el.appShell.classList.toggle('is-rail', rail);
+    el.sidebar.classList.toggle('is-rail', rail);
+    el.sidebarBody.hidden = rail;
+    el.sidebarToggle.setAttribute('aria-expanded', String(!rail));
+    el.sidebarToggle.setAttribute('aria-label', rail ? 'Show song list' : 'Hide song list');
+    el.sidebarToggle.title = rail ? 'Show song list' : 'Hide song list';
+  }
+  el.sidebarToggle.addEventListener('click', () => {
+    state.sidebarRail = !state.sidebarRail;
+    applySidebarRail();
+    persist();
+    window.dispatchEvent(new Event('resize'));
+  });
+
+  function drawerOpen() { return el.sidebar.classList.contains('is-open'); }
+  function syncDrawerInert() {
+    const mobile = mobileQuery.matches;
+    el.sidebar.inert = mobile && !drawerOpen();
+    if (!mobile) { el.sidebar.classList.remove('is-open'); el.drawerBackdrop.classList.remove('is-open'); }
+    applySidebarRail();
+  }
+  function openDrawer() {
+    el.sidebar.classList.add('is-open');
+    el.drawerBackdrop.classList.add('is-open');
+    el.openDrawerBtn.setAttribute('aria-expanded', 'true');
+    el.sidebar.inert = false;
+    el.loadFileBtn.focus();
+  }
+  function closeDrawer() {
+    if (!drawerOpen()) return;
+    el.sidebar.classList.remove('is-open');
+    el.drawerBackdrop.classList.remove('is-open');
+    el.openDrawerBtn.setAttribute('aria-expanded', 'false');
+    syncDrawerInert();
+    el.openDrawerBtn.focus();
+  }
+  el.openDrawerBtn.addEventListener('click', openDrawer);
+  el.drawerBackdrop.addEventListener('click', closeDrawer);
+  mobileQuery.addEventListener('change', syncDrawerInert);
+
+  // ---------- Library filters ----------
+  el.searchInput.addEventListener('input', e => { state.searchQuery = e.target.value; renderSongList(); });
+  function renderTuningChips() {
+    const counts = new Map();
+    const songs = librarySongs();
+    songs.forEach(s => {
+      const key = TUNING_ORDER.includes(s.tuning) ? s.tuning : 'OTHER';
+      counts.set(key, (counts.get(key) || 0) + 1);
+    });
+    const rank = t => { const i = TUNING_ORDER.indexOf(t); return i === -1 ? 99 : i; };
+    const tunings = [...counts.keys()].sort((a, b) => rank(a) - rank(b));
+    const label = t => t === 'ALL' ? 'All tunings' : t === 'OTHER' ? 'Other' : shortTuning(t);
+    el.tuningChips.innerHTML = ['ALL', ...tunings].map(t =>
+      `<button type="button" class="chip-btn" data-tuning="${escapeHtml(t)}" aria-pressed="${t === state.tuningFilter}" title="${plural(t === 'ALL' ? songs.length : counts.get(t), 'song')}">${escapeHtml(label(t))}</button>`).join('');
+  }
+  el.tuningChips.addEventListener('click', e => {
+    const btn = e.target.closest('.chip-btn[data-tuning]');
+    if (!btn) return;
+    state.tuningFilter = btn.dataset.tuning;
+    el.tuningChips.querySelectorAll('.chip-btn').forEach(b => b.setAttribute('aria-pressed', String(b === btn)));
+    renderSongList();
+  });
+
+  // ---------- Dialog, theme ----------
+  $('shortcutsBtn').addEventListener('click', () => el.shortcutsDialog.showModal());
+  $('closeShortcutsBtn').addEventListener('click', () => el.shortcutsDialog.close());
+  $('okShortcutsBtn').addEventListener('click', () => el.shortcutsDialog.close());
+  $('themeToggleBtn').addEventListener('click', () => applyTheme(state.themeMode === 'dark' ? 'light' : 'dark'));
+
+  // ---------- Keyboard ----------
+  document.addEventListener('keydown', e => {
+    if (el.shortcutsDialog.open) return;
+    const a = document.activeElement;
+    const tag = a ? a.tagName : '';
+    if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT') return;
+    if (e.key === 'Escape') {
+      if (drawerOpen()) closeDrawer();
+      else if (state.loop) clearLoop();
+      else if (api && state.scoreReady) api.stop();
+      return;
+    }
+    const onControl = tag === 'BUTTON' || tag === 'A';
+    if (e.code === 'Space') { if (onControl) return; e.preventDefault(); togglePlay(); }
+    else if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') {
+      const dir = e.key === 'ArrowRight' ? 1 : -1;
+      e.preventDefault();
+      if (e.shiftKey) {
+        if (!state.sections.length) return;
+        jumpToSection(Math.max(0, Math.min(state.sections.length - 1, Math.max(0, state.activeSection) + dir)));
+      } else step(dir * STEP_MS);
+    } else if (e.key === '[') setSpeed(state.speedPct - 5);
+    else if (e.key === ']') setSpeed(state.speedPct + 5);
+    else if (e.key.toLowerCase() === 'm' && !e.ctrlKey && !e.metaKey) el.clickToggleBtn.click();
+    else if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
+      if (onControl && a.closest('.track-list, .section-tabs')) return;
+      const list = filteredSongs();
+      const i = list.findIndex(s => s.path === state.song.path);
+      const j = e.key === 'ArrowDown' ? Math.min(list.length - 1, i + 1) : Math.max(0, i - 1);
+      if (j !== i && list[j]) { e.preventDefault(); selectSong(list[j]); }
+    } else if (e.key === '?') el.shortcutsDialog.showModal();
+  });
+
+  // ---------- Boot ----------
+  document.documentElement.dataset.mode = state.themeMode;
+  initAlphaTab();
+  syncDrawerInert();
+  setFold(el.instrumentsFoldBtn, el.instrumentsBody, false);
+  renderTuningChips();
+  renderInstrumentsSummary();
+  selectSong(DEMO);
+})();
+
+</script>
+</body>
+</html>
