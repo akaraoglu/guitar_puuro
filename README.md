@@ -4,9 +4,7 @@ Guitar Puuro is a browser-based guitar practice player. It opens with an origina
 
 ## Run locally
 
-If you downloaded `guitar-puuro.html`, open it directly in your browser. The single file includes the player, demo, and sounds. You can move it to another folder or device and open it offline.
-
-If you cloned the repository or extracted `guitar-puuro-source.zip`, run `python3 build.py` in the project folder first. Then open the generated `guitar-puuro.html`.
+[Download guitar-puuro.html](https://github.com/akaraoglu/guitar_puuro/releases/latest/download/guitar-puuro.html) and open it directly in your browser. The single file includes the player, demo, and sounds. You can move it to another folder or device and open it offline.
 
 Tap or click **Play** when the sounds finish loading.
 
@@ -32,11 +30,15 @@ Put a plain-text `songlist.json` at the top of your song folder. Use the exact p
 
 All fields are optional. Add a `lesson` or `backingTrack` string with an HTTPS YouTube video URL to show a link for that tab. The videos open in a new browser tab when you click a link and require internet access. Keep personal tabs and their manifest in `tabs/` for a local checkout. Git ignores that folder, and the HTML build includes the original demo.
 
+## Build from source
+
+Open the [GitHub release](https://github.com/akaraoglu/guitar_puuro/releases) for your version and download **Source code (zip)** or **Source code (tar.gz)** under **Assets**. Extract the archive and run `python3 build.py` in the folder containing `app.html`. The build uses the Python standard library and bundled assets to produce `guitar-puuro.html`.
+
 ## Prepare a release
 
-1. From the release commit, run `git archive --format=zip --prefix=guitar-puuro/ -o guitar-puuro-source.zip HEAD`.
-2. Extract the archive into an empty directory and run `python3 build.py` inside the extracted `guitar-puuro/` folder. The build uses the Python standard library and the assets in the archive.
-3. Offer the resulting `guitar-puuro.html` and its matching `guitar-puuro-source.zip` together on the same release page.
+1. Update the release link in the **Licenses and source** section of `app.html` to match the new tag.
+2. Build and test `guitar-puuro.html` from the tagged source.
+3. Upload only `guitar-puuro.html` to the GitHub release. Verify that GitHub’s automatic source archive builds the same file.
 
 ## License
 
