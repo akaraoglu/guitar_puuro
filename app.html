@@ -721,9 +721,82 @@ a.hdr-btn { transition: background-color 120ms ease; }
 .play-btn.is-error { background: var(--error-bg); color: var(--error); box-shadow: 0 0 0 2px var(--error); }
 
 .transport-right { display: flex; align-items: center; justify-content: flex-end; gap: 0.45rem; min-width: 0; }
-.speed-control { display: inline-flex; align-items: center; gap: 0.5rem; font-size: var(--t-xs); color: var(--muted); }
-.speed-control input[type="range"] { width: clamp(88px, 10vw, 160px); accent-color: var(--accent-fill); }
-.speed-value { color: var(--text); font-weight: 600; min-width: 4ch; text-align: right; }
+.speed-control {
+  display: flex; position: relative; flex: none; align-items: center; border-radius: var(--knob-radius);
+  background: var(--surface-alt); border: 1px solid color-mix(in srgb, var(--muted) 48%, var(--surface));
+  box-shadow: inset 0 1px 0 #ffffff24, 0 2px 2px #0002;
+}
+.speed-control button { height: 44px; padding: 0; touch-action: manipulation; }
+.speed-step { width: 44px; font-size: 1.45rem; line-height: 1; }
+.speed-control button:hover:not(:disabled, [aria-pressed="true"]) { background: color-mix(in srgb, var(--accent) 12%, transparent); }
+#speedToggle {
+  width: 84px; gap: .4rem; border-block: 0; border-inline: 1px solid var(--border); border-radius: 0;
+  background: var(--bg); color: var(--accent); box-shadow: inset 0 2px 4px #0003;
+}
+#speedToggle[aria-expanded="true"] { box-shadow: inset 0 -2px var(--accent); }
+#speedToggle[aria-expanded="true"] svg { transform: rotate(180deg); }
+#speedValue { font-weight: 700; font-size: 1.05rem; line-height: 1.1; }
+#speedTempo { display: none; color: var(--muted); font: 600 .66rem/1.25 var(--font-mono); }
+#speedPanel {
+  position: absolute; z-index: 1; bottom: calc(50% + var(--transport-h) / 2 + 10px); right: -92px;
+  width: min(354px, calc(100vw - 20px)); max-height: calc(100dvh - var(--transport-h) - 18px);
+  overflow-y: auto; padding: 14px 16px 16px; border: 1px solid var(--border);
+  background: linear-gradient(#ffffff06, transparent), var(--surface);
+  box-shadow: var(--shadow-float), inset 0 1px 0 #ffffff1a; border-radius: 12px;
+}
+.speed-head { display: flex; align-items: center; gap: .55rem; }
+.speed-head > div { flex: 1; }
+.speed-head strong { font-size: var(--t-base); }
+#speedBpm { display: block; font: 600 var(--t-xs)/1.4 var(--font-mono); color: var(--muted); }
+.speed-entry {
+  display: flex; align-items: center; height: 44px; gap: .15rem; padding: 0 .6rem;
+  background: var(--bg); border: 1px solid var(--border); border-radius: var(--knob-radius);
+  font-size: 1.15rem; color: var(--accent); font-weight: 700;
+}
+.speed-entry:focus-within { outline: 2px solid var(--accent); outline-offset: 2px; }
+#speedEntry {
+  appearance: textfield; width: 3.2ch; min-width: 0; text-align: right; font: inherit;
+  background: transparent; padding: 0; border: 0; outline: 0; height: 100%;
+}
+#speedEntry::-webkit-inner-spin-button, #speedEntry::-webkit-outer-spin-button { appearance: none; margin: 0; }
+#speedClose { width: 44px; color: var(--muted); margin-right: -9px; }
+.speed-scale { margin: 8px 0 14px; }
+#speedSlider {
+  display: block; width: 100%; height: 44px; margin: 0; padding: 0; cursor: pointer;
+  appearance: none; background: transparent; accent-color: var(--accent); touch-action: pan-y;
+}
+#speedSlider::-webkit-slider-runnable-track {
+  height: 6px; border-radius: 4px; background: linear-gradient(to right, var(--accent) var(--fill), var(--border) var(--fill));
+}
+#speedSlider::-moz-range-track { height: 6px; border-radius: 4px; background: var(--border); }
+#speedSlider::-moz-range-progress { height: 6px; border-radius: 4px; background: var(--accent); }
+#speedSlider::-webkit-slider-thumb {
+  appearance: none; width: 21px; height: 21px; margin-top: -7.5px; border-radius: 50%;
+  background: var(--accent); border: 2px solid var(--surface);
+  box-shadow: 0 0 0 1px var(--hardware), 0 2px 5px #0006;
+}
+#speedSlider::-moz-range-thumb {
+  width: 17px; height: 17px; border-radius: 50%; border: 2px solid var(--surface);
+  background: var(--accent); box-shadow: 0 0 0 1px var(--hardware), 0 2px 5px #0006;
+}
+.speed-ticks {
+  display: flex; justify-content: space-between; margin: -7px 10px 0;
+  color: var(--muted); font-size: .69rem; pointer-events: none;
+}
+.speed-ticks span { display: grid; width: 0; justify-content: center; gap: 3px; }
+.speed-ticks span::before { content: ""; width: 1px; height: 5px; background: var(--muted); justify-self: center; }
+.speed-ticks span:nth-child(4) { color: var(--accent); font-weight: 700; }
+.speed-ticks span:nth-child(4)::before { background: var(--accent); width: 2px; }
+.speed-presets { display: grid; grid-template-columns: repeat(4, 1fr); gap: .4rem; }
+.speed-presets button {
+  background: var(--surface-alt); border: 1px solid var(--border); border-radius: var(--knob-radius);
+  font: 600 var(--t-sm) var(--font-mono);
+}
+.speed-presets button[aria-pressed="true"] { color: var(--on-accent); background: var(--accent); border-color: var(--accent); }
+@media (prefers-reduced-motion: no-preference) {
+  #speedPanel:not([hidden]) { animation: speed-open 155ms var(--ease-out); }
+}
+@keyframes speed-open { from { opacity: 0; transform: translateY(7px); } }
 .tb-glyph { display: none; }
 
 /* Press feedback and focus */
@@ -758,14 +831,13 @@ a.hdr-btn { transition: background-color 120ms ease; }
 
   .transport-bar {
     grid-template-columns: 1fr auto 1fr;
-    grid-template-rows: 40px 58px;
+    grid-template-rows: 46px 52px;
     gap: 0 0.5rem; padding: 5px 0.6rem calc(1px + env(safe-area-inset-bottom));
   }
   .transport-left { grid-column: 1 / 3; grid-row: 1; }
   .transport-right { display: contents; }
   .speed-control { grid-column: 3; grid-row: 1; justify-self: end; }
-  .speed-control input[type="range"] { width: 110px; }
-  .speed-control label { display: none; }
+  #speedPanel { right: 0; bottom: calc(100% + 10px); }
   .transport-center { grid-column: 1 / -1; grid-row: 2; justify-self: center; }
   .transport-cluster { gap: 0.35rem; grid-template-columns: 1fr 46px 1fr; }
   .cluster-side { gap: 0.35rem; }
@@ -856,10 +928,6 @@ a.hdr-btn { transition: background-color 120ms ease; }
   border: 2px solid #0004;
   box-shadow: inset 0 2px 1px #ffffff8a, inset 0 -3px 2px #0003, 0 0 0 3px #141715, 0 0 0 4px var(--hardware), 0 5px 6px #0005;
 }
-.speed-control input { cursor: pointer; }
-.speed-control input::-webkit-slider-thumb { box-shadow: 0 0 0 2px var(--hardware), 0 2px 4px #0006; border-radius: 50%; }
-.speed-value { color: var(--accent); }
-
 .app-shell.is-focused { grid-template-columns: minmax(0, 1fr); }
 .is-focused .sidebar, .is-focused .song-header, .is-focused .panels-row, .is-focused .panel-title,
 .is-focused .fb-legend, .is-focused .fretboard-tuning, .is-focused .toolbar-label, .is-focused #viewSelect { display: none; }
@@ -870,7 +938,8 @@ a.hdr-btn { transition: background-color 120ms ease; }
 .is-focused .score-toolbar-left:has(.loop-status[hidden]) { display: none; }
 @media (max-width: 1230px) {
   .fb-legend, .tempo { display: none; }
-  .speed-control label { display: none; }
+  #speedTempo { display: block; }
+  .transport-bar .tp-divider { display: none; }
   .transport-right { gap: .35rem; }
 }
 @media (max-width: 640px) {
@@ -884,7 +953,7 @@ a.hdr-btn { transition: background-color 120ms ease; }
   #loopText { max-width: 30vw; }
   .readout-well { padding-inline: .4rem; }
   .readout-pos { gap: .3rem; }
-  .speed-control input[type="range"] { width: 24vw; }
+  #speedPanel { right: 4px; }
   .score-panel { min-height: 410px; }
   #fingerCue { font-size: 11px; padding-left: 0; gap: .5rem; }
   .transport-bar { column-gap: .25rem; padding-inline: .35rem; }
@@ -893,6 +962,17 @@ a.hdr-btn { transition: background-color 120ms ease; }
   .tp-btn { width: 34px; }
   .transport-bar .tb-btn { padding-inline: .3rem; }
 }
+@media (min-width: 981px) and (max-width: 1080px) {
+  .transport-bar .tb-btn { padding-inline: .4rem; }
+}
+@media (max-width: 420px), (max-height: 550px) and (max-width: 620px) and (orientation: landscape) {
+  #speedToggle { width: 74px; }
+  .readout-well { font-size: var(--t-xs); }
+  #barReadout { overflow: hidden; text-overflow: ellipsis; }
+}
+@media (max-width: 395px), (max-height: 550px) and (max-width: 620px) and (orientation: landscape) {
+  #totalTime { display: none; }
+}
 @media (max-width: 380px) {
   .is-focused .score-toolbar-left { display: none; }
 }
@@ -900,9 +980,17 @@ a.hdr-btn { transition: background-color 120ms ease; }
   :root { --transport-h: calc(56px + env(safe-area-inset-bottom)); }
   .transport-bar { display: flex; justify-content: space-between; gap: .4rem; padding: 0 .75rem env(safe-area-inset-bottom); }
   .transport-right { display: flex; }
-  .transport-bar .tb-btn, .transport-bar .tp-divider, .tempo, .speed-control label { display: none; }
+  .transport-bar .tb-btn, .transport-bar .tp-divider, .tempo { display: none; }
   .transport-bar .play-btn { width: 40px; height: 40px; }
-  .speed-control input[type="range"] { width: 15vw; }
+  #speedPanel:not([hidden]) {
+    right: 0; bottom: calc(100% + 14px); display: grid; padding: 8px 12px 12px;
+    grid-template-columns: auto 1fr 36px; gap: 8px 14px; width: min(376px, calc(100vw - 24px));
+  }
+  .speed-head { display: contents; }
+  .speed-head > div, .speed-ticks { display: none; }
+  #speedClose { grid-area: 1 / 3; }
+  .speed-scale { grid-area: 1 / 2; margin: 0; }
+  .speed-presets { grid-column: 1 / -1; }
   .app-shell:not(.is-focused) .workspace:has(#instrumentsBody[hidden]) {
     display: grid; grid-template-columns: minmax(0, 1fr) auto; grid-template-rows: auto 1fr;
     align-items: center; gap: .35rem; padding-block: .25rem;
@@ -917,6 +1005,14 @@ a.hdr-btn { transition: background-color 120ms ease; }
   .fretboard-bar, .score-scroll { grid-column: 1 / -1; min-width: 0; }
   .fretboard-svg, .is-focused .fretboard-svg { min-width: 840px; width: 840px; }
   .score-scroll, .is-focused .score-scroll { min-height: 84px; }
+}
+@media (max-height: 550px) and (orientation: landscape) and (max-width: 520px) {
+  #barReadout, .readout-sep { display: none; }
+  .transport-bar { padding-inline: .4rem; }
+}
+@media (max-width: 405px) and (orientation: landscape) {
+  .speed-step { display: none; }
+  #speedToggle { border: 0; border-radius: var(--knob-radius); }
 }
 @media (max-height: 350px) and (orientation: landscape) {
   .fretboard-svg, .is-focused .fretboard-svg { min-width: 760px; width: 760px; }
@@ -1108,7 +1204,7 @@ a.hdr-btn { transition: background-color 120ms ease; }
         <span class="readout-label">Bar</span>
         <span class="mono readout-value" id="barReadout">–</span>
         <span class="readout-sep" aria-hidden="true"></span>
-        <span class="mono readout-value" id="timeReadout">0:00 / 0:00</span>
+        <span class="mono readout-value" id="timeReadout"><span id="elapsedTime">0:00</span><span id="totalTime"> / 0:00</span></span>
       </span>
       <span class="readout-status" id="readoutStatus" hidden></span>
     </div>
@@ -1136,11 +1232,32 @@ a.hdr-btn { transition: background-color 120ms ease; }
   </div>
 
   <div class="transport-right">
-    <div class="speed-control">
-      <label for="speedSlider">Speed</label>
-      <input type="range" id="speedSlider" min="25" max="125" step="5" value="100" list="speedTicks" aria-valuetext="100%">
-      <datalist id="speedTicks"><option value="100"></option></datalist>
-      <output class="mono speed-value" id="speedValue" for="speedSlider">100%</output>
+    <div class="speed-control" id="speedControl" role="group" aria-label="Playback speed">
+      <button type="button" class="speed-step" id="speedDown" aria-label="Decrease speed by 5 percentage points" title="Slower (−5%)">−</button>
+      <button type="button" id="speedToggle" aria-controls="speedPanel" aria-expanded="false" title="Adjust playback speed">
+        <span><span class="mono" id="speedValue">100%</span><small id="speedTempo"></small></span>
+        <svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M1 8 6 3l5 5"/></svg>
+      </button>
+      <button type="button" class="speed-step" id="speedUp" aria-label="Increase speed by 5 percentage points" title="Faster (+5%)">+</button>
+      <section id="speedPanel" aria-label="Playback speed" hidden>
+        <div class="speed-head">
+          <div><strong>Playback speed</strong><span id="speedBpm"></span></div>
+          <label class="speed-entry mono"><input type="number" inputmode="numeric" enterkeyhint="done" id="speedEntry" aria-label="Exact speed in percent" min="25" max="125" step="1" value="100">%</label>
+          <button type="button" id="speedClose" aria-label="Close speed controls">
+            <svg width="16" height="16" viewBox="0 0 16 16" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><path d="m3 3 10 10M13 3 3 13"/></svg>
+          </button>
+        </div>
+        <div class="speed-scale">
+          <input type="range" id="speedSlider" min="25" max="125" step="1" value="100" aria-label="Playback speed in percent">
+          <div class="speed-ticks mono" aria-hidden="true"><span>25</span><span>50</span><span>75</span><span>100</span><span>125</span></div>
+        </div>
+        <div class="speed-presets" role="group" aria-label="Speed presets">
+          <button type="button" value="50">50%</button>
+          <button type="button" value="75">75%</button>
+          <button type="button" value="90">90%</button>
+          <button type="button" value="100" title="Original speed" aria-label="100%, original speed">100%</button>
+        </div>
+      </section>
     </div>
     <span class="tp-divider" aria-hidden="true"></span>
     <button type="button" class="tb-btn lamp-toggle" id="countInToggleBtn" aria-pressed="false" aria-label="Count-in" title="One bar of clicks before playback"><span class="lamp" aria-hidden="true"></span><span class="tb-text">Count-in</span><span class="tb-glyph mono" aria-hidden="true">1234</span></button>
@@ -1213,6 +1330,7 @@ a.hdr-btn { transition: background-color 120ms ease; }
       <ul class="tips-list">
         <li>Filled circles light up on the beat. Upcoming frets fade in as rings and past notes fade away. Follow the moving light to your next fret. A double ring means hold.</li>
         <li>Numbers on the neck are frets. Match their colors to the fingers above the neck. “Suggested” marks estimated fingering. Pause for movement details.</li>
+        <li>Use − and + to change speed by five percentage points. Select the percentage for presets, a precise slider, or a typed value from 25% to 125%. Choose 100% to restore the original speed.</li>
         <li>Choose Focus to expand the neck and score. Follow keeps the current frets in sight.</li>
         <li>Click Loop to repeat the current section, or the song if it has no sections.</li>
         <li>Click a note in the tab to jump there.</li>
@@ -1273,7 +1391,8 @@ const DEMO = {
     themeMode: saved.themeMode === 'light' ? 'light' : 'dark',
     finish: finishes.some(b => b.dataset.theme === saved.finish) ? saved.finish : 'vintage',
     focus: false,
-    speedPct: saved.speedPct || 100,
+    speedPct: Number.isInteger(saved.speedPct) && saved.speedPct >= 25 && saved.speedPct <= 125 ? saved.speedPct : 100,
+    tempo: null,
     metronome: Boolean(saved.metronome),
     countIn: Boolean(saved.countIn),
     follow: saved.follow !== false,
@@ -1338,9 +1457,9 @@ const DEMO = {
     sectionTabs: $('sectionTabs'), fretTuningBadge: $('fretTuningBadge'), fretboardSvg: $('fretboardSvg'),
     scoreScroll: $('scoreScroll'), scoreHost: $('scoreHost'), scoreOverlay: $('scoreOverlay'),
     progressFill: $('progressFill'), readoutPos: $('readoutPos'), readoutStatus: $('readoutStatus'),
-    barReadout: $('barReadout'), timeReadout: $('timeReadout'), soundStatus: $('soundStatus'),
+    barReadout: $('barReadout'), elapsedTime: $('elapsedTime'), totalTime: $('totalTime'), soundStatus: $('soundStatus'),
     stopBtn: $('stopBtn'), backBtn: $('backBtn'), playPauseBtn: $('playPauseBtn'), playIcon: $('playIcon'), fwdBtn: $('fwdBtn'),
-    speedSlider: $('speedSlider'), speedValue: $('speedValue'),
+    speedSlider: $('speedSlider'), speedValue: $('speedValue'), speedEntry: $('speedEntry'), speedPanel: $('speedPanel'),
     countInToggleBtn: $('countInToggleBtn'), clickToggleBtn: $('clickToggleBtn'),
     liveAnnouncer: $('liveAnnouncer'), shortcutsDialog: $('shortcutsDialog')
   };
@@ -1563,8 +1682,13 @@ const DEMO = {
     });
     api.playerPositionChanged.on(e => {
       state.endTime = e.endTime;
-      el.timeReadout.textContent = `${fmtTime(e.currentTime)} / ${fmtTime(e.endTime)}`;
+      el.elapsedTime.textContent = fmtTime(e.currentTime);
+      el.totalTime.textContent = ' / ' + fmtTime(e.endTime);
       el.progressFill.style.width = e.endTime ? `${Math.min(100, (e.currentTime / e.endTime) * 100).toFixed(2)}%` : '0';
+      if (e.originalTempo > 0 && state.tempo !== e.originalTempo) {
+        state.tempo = e.originalTempo;
+        updateSpeed();
+      }
       fb.lastTick = e.currentTick;
       updateBarReadout(e.currentTick);
       scheduleFretboard();
@@ -1607,7 +1731,8 @@ const DEMO = {
     el.trackList.innerHTML = '';
     el.shownTrackLabel.textContent = '';
     el.barReadout.textContent = '–';
-    el.timeReadout.textContent = '0:00 / 0:00';
+    el.elapsedTime.textContent = '0:00';
+    el.totalTime.textContent = ' / 0:00';
     el.progressFill.style.width = '0';
     renderLoop();
     invalidateTimeline();
@@ -1668,6 +1793,7 @@ const DEMO = {
 
   function onScoreLoaded(score) {
     state.scoreReady = true;
+    state.tempo = score.tempo;
     renderTrackMixer(score);
     buildSections(score);
     renderMeta();
@@ -2540,10 +2666,7 @@ const DEMO = {
     el.readoutStatus.classList.toggle('is-error', state.soundState === 'error');
     el.readoutPos.hidden = Boolean(status);
 
-    $('tempoReadout').textContent = state.scoreReady ? Math.round(api.score.tempo * state.speedPct / 100) : '–';
-    el.speedSlider.value = String(state.speedPct);
-    el.speedSlider.setAttribute('aria-valuetext', `${state.speedPct}%`);
-    el.speedValue.textContent = `${state.speedPct}%`;
+    updateSpeed();
     el.countInToggleBtn.setAttribute('aria-pressed', String(state.countIn));
     el.clickToggleBtn.setAttribute('aria-pressed', String(state.metronome));
     el.followBtn.setAttribute('aria-pressed', String(state.follow));
@@ -2566,18 +2689,76 @@ const DEMO = {
     api.timePosition = Math.max(0, Math.min(end, api.timePosition + deltaMs));
   }
 
-  function setSpeed(pct) {
-    state.speedPct = Math.max(25, Math.min(125, pct));
-    if (api) api.playbackSpeed = state.speedPct / 100;
-    persist();
-    updateTransport();
+  function updateSpeed() {
+    const pct = state.speedPct;
+    const bpm = state.scoreReady ? Math.round((state.tempo || api.score.tempo) * pct / 100) : '–';
+    const tempo = bpm + ' BPM';
+    $('tempoReadout').textContent = bpm;
+    $('speedTempo').textContent = tempo;
+    $('speedBpm').textContent = tempo;
+    $('speedToggle').setAttribute('aria-label', `Playback speed, ${pct}%, ${tempo}`);
+    el.speedSlider.value = pct;
+    const { min, max } = el.speedSlider;
+    el.speedSlider.style.setProperty('--fill', (pct - min) * 100 / (max - min) + '%');
+    el.speedSlider.setAttribute('aria-valuetext', `${pct}%, ${tempo}`);
+    el.speedValue.textContent = pct + '%';
+    if (document.activeElement !== el.speedEntry) el.speedEntry.value = pct;
+    $('speedDown').disabled = pct <= min;
+    $('speedUp').disabled = pct >= max;
+    for (const preset of el.speedPanel.querySelectorAll('button[value]')) {
+      preset.setAttribute('aria-pressed', String(Number(preset.value) === pct));
+    }
   }
+
+  function setSpeed(pct) {
+    const { min, max } = el.speedSlider;
+    const speed = Math.max(min, Math.min(max, Math.round(pct)));
+    if (!Number.isFinite(speed) || speed === state.speedPct) return;
+    state.speedPct = speed;
+    if (api) api.playbackSpeed = speed / 100;
+    updateSpeed();
+    persist();
+    scheduleFretboard();
+  }
+
+  function showSpeedPanel(open) {
+    el.speedPanel.hidden = !open;
+    $('speedToggle').setAttribute('aria-expanded', String(open));
+    if (open) el.speedSlider.focus({ preventScroll: true });
+    else if (el.speedPanel.contains(document.activeElement)) $('speedToggle').focus({ preventScroll: true });
+  }
+
+  $('speedToggle').addEventListener('click', () => showSpeedPanel(el.speedPanel.hidden));
+  $('speedClose').addEventListener('click', () => showSpeedPanel(false));
+  $('speedDown').addEventListener('click', () => setSpeed(state.speedPct - 5));
+  $('speedUp').addEventListener('click', () => setSpeed(state.speedPct + 5));
+  el.speedSlider.addEventListener('input', () => setSpeed(el.speedSlider.valueAsNumber));
+  el.speedPanel.addEventListener('click', e => {
+    const preset = e.target.closest('button[value]');
+    if (preset) setSpeed(Number(preset.value));
+  });
+  el.speedEntry.addEventListener('focus', () => el.speedEntry.select());
+  el.speedEntry.addEventListener('blur', () => {
+    setSpeed(el.speedEntry.valueAsNumber);
+    el.speedEntry.value = state.speedPct;
+  });
+  el.speedEntry.addEventListener('keydown', e => {
+    if (e.key === 'Enter') {
+      e.preventDefault();
+      el.speedSlider.focus({ preventScroll: true });
+    }
+  });
+
+  function dismissSpeedPanel(e) {
+    if (!el.speedPanel.hidden && !$('speedControl').contains(e.target)) showSpeedPanel(false);
+  }
+  document.addEventListener('pointerdown', dismissSpeedPanel);
+  document.addEventListener('focusin', dismissSpeedPanel);
 
   el.playPauseBtn.addEventListener('click', togglePlay);
   el.stopBtn.addEventListener('click', () => { if (!isDisabled(el.stopBtn)) api.stop(); });
   el.backBtn.addEventListener('click', () => { if (!isDisabled(el.backBtn)) step(-STEP_MS); });
   el.fwdBtn.addEventListener('click', () => { if (!isDisabled(el.fwdBtn)) step(STEP_MS); });
-  el.speedSlider.addEventListener('input', e => setSpeed(Number(e.target.value)));
   el.countInToggleBtn.addEventListener('click', () => { state.countIn = !state.countIn; applyPlayerSettings(); persist(); updateTransport(); });
   el.clickToggleBtn.addEventListener('click', () => { state.metronome = !state.metronome; applyPlayerSettings(); persist(); updateTransport(); });
   el.clearLoopBtn.addEventListener('click', clearLoop);
@@ -2706,6 +2887,12 @@ const DEMO = {
     if (document.querySelector('dialog[open]') || e.defaultPrevented) return;
     const a = document.activeElement;
     const tag = a ? a.tagName : '';
+    if (e.key === 'Escape' && !el.speedPanel.hidden) {
+      e.preventDefault();
+      el.speedEntry.value = state.speedPct;
+      showSpeedPanel(false);
+      return;
+    }
     if ((tag === 'INPUT' && a.type !== 'range') || tag === 'TEXTAREA' || tag === 'SELECT') return;
     if (e.key.toLowerCase() === 'f' && !e.altKey && !e.ctrlKey && !e.metaKey) {
       if (!e.repeat) toggleFocus();
@@ -2718,7 +2905,22 @@ const DEMO = {
       else if (api && state.scoreReady) api.stop();
       return;
     }
+    if (!e.altKey && !e.ctrlKey && !e.metaKey && (e.key === '[' || e.key === ']')) {
+      e.preventDefault();
+      setSpeed(state.speedPct + (e.key === '[' ? -5 : 5));
+      return;
+    }
+    if (a === el.speedSlider && e.code === 'Space') {
+      e.preventDefault();
+      if (!e.repeat) togglePlay();
+      return;
+    }
     if (tag === 'INPUT') return;
+    if (a?.closest('#speedControl') && e.key.startsWith('Arrow') && !e.altKey && !e.ctrlKey && !e.metaKey) {
+      e.preventDefault();
+      setSpeed(state.speedPct + (e.key === 'ArrowRight' || e.key === 'ArrowUp' ? 1 : -1));
+      return;
+    }
     const onControl = tag === 'BUTTON' || tag === 'A';
     if (e.code === 'Space') { if (onControl) return; e.preventDefault(); togglePlay(); }
     else if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') {
@@ -2728,9 +2930,7 @@ const DEMO = {
         if (!state.sections.length) return;
         jumpToSection(Math.max(0, Math.min(state.sections.length - 1, Math.max(0, state.activeSection) + dir)));
       } else step(dir * STEP_MS);
-    } else if (e.key === '[') setSpeed(state.speedPct - 5);
-    else if (e.key === ']') setSpeed(state.speedPct + 5);
-    else if (e.key.toLowerCase() === 'm' && !e.ctrlKey && !e.metaKey) el.clickToggleBtn.click();
+    } else if (e.key.toLowerCase() === 'm' && !e.ctrlKey && !e.metaKey) el.clickToggleBtn.click();
     else if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
       if (onControl && a.closest('.track-list, .section-tabs')) return;
       const list = filteredSongs();
