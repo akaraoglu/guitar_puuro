@@ -448,17 +448,33 @@ kbd { font-family: var(--font-mono); font-size: var(--t-xs); padding: 0.15rem 0.
 
 
 :root {
-  --note-now: #86e8ab;
-  --note-now-ink: #0b2419;
-  --note-next: #ffd186;
-  --note-past: #c7cbc5;
+  --finger-0: #ffb69b;
+  --finger-1: #80f0b6;
+  --finger-2: #8ed2ff;
+  --finger-3: #ffc56d;
+  --finger-4: #d0b6ff;
+  --plain-note: #fffaf0;
+  --neck-ink: #10191e;
 }
-
-:root[data-theme="pop"] {
-  --note-now: #124d42;
-  --note-now-ink: #ffffff;
-  --note-next: #78310a;
-  --note-past: #4d4844;
+#fbNotes { font: 700 12px var(--font-mono); text-anchor: middle; }
+#fingerCue {
+  position: absolute; inset: 0 0 auto; padding-left: .5rem; pointer-events: none;
+  display: flex; align-items: center; gap: .75rem; min-height: 1.35rem;
+  font-size: var(--t-xs); font-weight: 600; color: var(--muted);
+  white-space: nowrap; overflow: hidden;
+}
+#fingerCue b { color: var(--text); font-size: 1.1em; }
+#fingerCue span { display: inline-flex; align-items: center; gap: .32rem; flex-shrink: 0; }
+#fingerCue .fb-finger {
+  display: inline-grid; place-items: center; width: 1.35em; height: 1.35em;
+  border-radius: 50%; color: var(--neck-ink); font: bold 1em var(--font-mono);
+}
+#fingerCue :is(.fb-name, .fb-shift) { font: inherit; }
+#fingerCue small { letter-spacing: .04em; font-weight: 500; font-size: .95em; }
+@media (max-width: 500px) {
+  #fingerCue:has(span:nth-of-type(3)) :is(b, .fb-name) { position: absolute; clip-path: inset(50%); }
+  #fingerCue b { max-width: 23vw; text-overflow: ellipsis; overflow: hidden; }
+  #fingerCue:has(span:nth-of-type(4)) .fb-shift { position: absolute; clip-path: inset(50%); }
 }
 
 /* ---------- Shell: sidebar + scrolling main, fixed transport ---------- */
@@ -652,9 +668,9 @@ a.hdr-btn { transition: background-color 120ms ease; }
 .fb-legend { display: inline-flex; align-items: center; gap: 0.35rem; font-size: var(--t-xs); color: var(--muted); margin-right: 0.35rem; white-space: nowrap; }
 .fb-legend .lg { width: 10px; height: 10px; border-radius: 50%; flex-shrink: 0; }
 .fb-legend .lg + span { margin-right: 0.35rem; }
-.fb-legend .lg-now { background: var(--note-now); }
-.fb-legend .lg-next { border: 2px solid var(--note-next); }
-.fb-legend .lg-past { border: 1.5px solid var(--note-past); }
+.fb-legend .lg-now { background: var(--cursor); }
+.fb-legend .lg-next { border: 2px solid var(--accent); }
+.fb-legend .lg-hold { border: 3px double var(--muted); }
 
 /* ---------- Transport bar ---------- */
 .transport-bar {
@@ -815,6 +831,8 @@ a.hdr-btn { transition: background-color 120ms ease; }
 [data-theme="rock"] .block, [data-theme="pop"] .star { display: inline; }
 [data-theme="pop"] .inlay { fill: #493c34; }
 .fretboard-bar { margin: 0; }
+.is-notation :is(.fretboard-bar, .fb-legend, .fretboard-tuning, .toolbar-label, #viewSelect) { display: none; }
+.is-notation .score-scroll { grid-row: 2 / -1; }
 .fretboard-scroll { scrollbar-width: thin; }
 .fretboard-svg { margin-inline: auto; max-width: 1360px; }
 .score-toolbar-left { flex-wrap: wrap; }
@@ -824,9 +842,6 @@ a.hdr-btn { transition: background-color 120ms ease; }
 #loopBtn { margin-left: auto; flex: none; }
 .loop-status { height: auto; min-height: 30px; }
 #loopText { max-width: 26ch; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
-.fb-legend .lg-now { background: var(--cursor); }
-.fb-legend .lg-next { border-color: var(--accent); }
-.fb-legend .lg-past { border-color: var(--muted); }
 .readout-well {
   color: #ffdfa1; background: #111816; border: 1px solid #867960;
   box-shadow: inset 0 3px 6px #0009, 0 1px 0 #ffffff38;
@@ -871,6 +886,7 @@ a.hdr-btn { transition: background-color 120ms ease; }
   .readout-pos { gap: .3rem; }
   .speed-control input[type="range"] { width: 24vw; }
   .score-panel { min-height: 410px; }
+  #fingerCue { font-size: 11px; padding-left: 0; gap: .5rem; }
   .transport-bar { column-gap: .25rem; padding-inline: .35rem; }
   .transport-cluster { gap: .2rem; }
   .cluster-side { gap: .2rem; }
@@ -899,11 +915,11 @@ a.hdr-btn { transition: background-color 120ms ease; }
   .score-toolbar { grid-area: 1 / 2; margin-left: .45rem; }
   .phrase-bar { grid-area: 1 / 1; margin: 0; }
   .fretboard-bar, .score-scroll { grid-column: 1 / -1; min-width: 0; }
-  .fretboard-svg, .is-focused .fretboard-svg { min-width: 690px; width: 690px; }
+  .fretboard-svg, .is-focused .fretboard-svg { min-width: 840px; width: 840px; }
   .score-scroll, .is-focused .score-scroll { min-height: 84px; }
 }
 @media (max-height: 350px) and (orientation: landscape) {
-  .fretboard-svg, .is-focused .fretboard-svg { min-width: 600px; width: 600px; }
+  .fretboard-svg, .is-focused .fretboard-svg { min-width: 760px; width: 760px; }
 }
 
 </style>
@@ -1035,7 +1051,7 @@ a.hdr-btn { transition: background-color 120ms ease; }
     <section class="studio-panel score-panel" id="scorePanel" aria-labelledby="scoreHeading" tabindex="-1">
       <div class="score-toolbar">
         <div class="score-toolbar-left">
-          <h2 class="panel-title" id="scoreHeading">Tablature <span class="panel-meta" id="shownTrackLabel"></span></h2>
+          <h2 class="panel-title" id="scoreHeading"><span id="scoreType">Tablature</span> <span class="panel-meta" id="shownTrackLabel"></span></h2>
           <span class="loop-status" id="loopStatus" hidden>
             <svg width="13" height="13" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 7a5 5 0 0 1 9-3M13 9a5 5 0 0 1-9 3M12 1.5V4H9.5M4 14.5V12h2.5"/></svg>
             <span id="loopText"></span>
@@ -1044,7 +1060,7 @@ a.hdr-btn { transition: background-color 120ms ease; }
         </div>
         <div class="score-toolbar-right">
           <span class="tuning-tag fretboard-tuning" id="fretTuningBadge">E A D G B E</span>
-          <span class="fb-legend" aria-hidden="true"><span class="lg lg-now"></span><span>Now</span><span class="lg lg-next"></span><span>Next</span><span class="lg lg-past"></span><span>Past</span></span>
+          <span class="fb-legend" aria-hidden="true"><span class="lg lg-now"></span><span>Now</span><span class="lg lg-next"></span><span>Next</span><span class="lg lg-hold"></span><span>Hold</span></span>
           <label for="viewSelect" class="toolbar-label">View</label>
           <select id="viewSelect" class="select-input">
             <option value="Tab">Tab only</option>
@@ -1059,8 +1075,9 @@ a.hdr-btn { transition: background-color 120ms ease; }
       </div>
 
       <div class="fretboard-bar">
+        <span id="fingerCue"></span>
         <div class="fretboard-scroll">
-          <svg id="fretboardSvg" class="fretboard-svg" viewBox="0 0 1040 185" role="img" aria-label="Fretboard. Filled notes are playing, numbered rings come next and empty rings have just played."></svg>
+          <svg id="fretboardSvg" class="fretboard-svg" viewBox="0 0 1040 185" role="img" aria-label="Fretboard" aria-describedby="fingerCue"></svg>
         </div>
 
       </div>
@@ -1194,6 +1211,8 @@ a.hdr-btn { transition: background-color 120ms ease; }
         <div class="kbd-row"><span>Loop a focused section</span><kbd>Shift + Enter</kbd></div>
       </div>
       <ul class="tips-list">
+        <li>Filled circles light up on the beat. Upcoming frets fade in as rings and past notes fade away. Follow the moving light to your next fret. A double ring means hold.</li>
+        <li>Numbers on the neck are frets. Match their colors to the fingers above the neck. “Suggested” marks estimated fingering. Pause for movement details.</li>
         <li>Choose Focus to expand the neck and score. Follow keeps the current frets in sight.</li>
         <li>Click Loop to repeat the current section, or the song if it has no sections.</li>
         <li>Click a note in the tab to jump there.</li>
@@ -1539,6 +1558,7 @@ const DEMO = {
       const started = e.state === 1 && !state.isPlaying;
       state.isPlaying = e.state === 1;
       if (started) bringScoreIntoView();
+      scheduleFretboard();
       updateTransport();
     });
     api.playerPositionChanged.on(e => {
@@ -1628,8 +1648,21 @@ const DEMO = {
     return true;
   }
 
+  function setTrackView(track) {
+    const staff = track.staves[0];
+    const notationOnly = staff.isPercussion || !staff.tuning.length;
+    el.scorePanel.classList.toggle('is-notation', notationOnly);
+    $('scoreType').textContent = notationOnly ? 'Notation' : 'Tablature';
+    const profile = notationOnly ? alphaTab.StaveProfile.Score : alphaTab.StaveProfile[state.view];
+    if (api.settings.display.staveProfile !== profile) {
+      api.settings.display.staveProfile = profile;
+      api.updateSettings();
+    }
+  }
+
   function showScore(score, trackIdx) {
     state.shownTrack = trackIdx < score.tracks.length ? trackIdx : 0;
+    setTrackView(score.tracks[state.shownTrack]);
     api.load(score, [state.shownTrack]);
   }
 
@@ -1727,6 +1760,7 @@ const DEMO = {
     if (!api || !api.score || i === state.shownTrack || !api.score.tracks[i]) return;
     state.shownTrack = i;
     if (!state.song.source) { state.demoTrack = i; persist(); }
+    setTrackView(api.score.tracks[i]);
     api.renderTracks([api.score.tracks[i]]);
     [...el.trackList.children].forEach((row, j) => {
       row.classList.toggle('is-shown', j === i);
@@ -1844,6 +1878,7 @@ const DEMO = {
   }
 
   function renderLoop() {
+    scheduleFretboard();
     const l = state.loop;
     $('loopBtn').setAttribute('aria-pressed', String(Boolean(l)));
     $('loopBtn').title = l ? 'Clear loop' : 'Loop current section or song';
@@ -1892,10 +1927,12 @@ const DEMO = {
     return '';
   }
 
-  // ---------- Fretboard: now = filled green, next = orange rings, past = gray rings, faded by time distance ----------
   const TICKS_PER_QUARTER = 960;
-  const FB = { frets: 24, nutX: 48, boardW: 976, topY: 26, aheadMs: 2000, behindMs: 1200, maxAhead: 10, maxBehind: 6, maxPath: 7 };
-  const fb = { tuning: [64, 59, 55, 50, 45, 40], strGap: 16, fretX: [], notesLayer: null, pathLayer: null, timeline: null, timelineTrack: -1, segments: [], lastTick: 0, frame: 0 };
+  const FB = { frets: 24, nutX: 48, boardW: 976, topY: 44, aheadMs: 2000, behindMs: 1200, maxAhead: 10, maxBehind: 6 };
+  const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+  reducedMotion.addEventListener('change', scheduleFretboard);
+  const noNotes = [];
+  const fb = { tuning: [], strGap: 16, fretX: [], notesLayer: null, timeline: null, lastTick: 0, frame: 0 };
 
   const fbX = fret => fret === 0 ? FB.nutX - 13 : (fb.fretX[fret - 1] + fb.fretX[fret]) / 2;
   const fbY = string => FB.topY + (string - 1) * fb.strGap;
@@ -1915,7 +1952,23 @@ const DEMO = {
 
     const y0 = topY - 9;
     const height = botY - topY + 18;
-    const parts = [`<defs>
+    const glows = [null, 0, 1, 2, 3, 4].map(finger => {
+      const color = fingerColor({ finger });
+      const id = lightId({ finger });
+      return `<radialGradient id="glow-${id}">
+        <stop stop-color="${color}"/><stop offset=".42" stop-color="${color}" stop-opacity=".9"/>
+        <stop offset=".72" stop-color="${color}" stop-opacity=".21"/><stop offset="1" stop-color="${color}" stop-opacity="0"/>
+      </radialGradient>
+      <linearGradient id="string-${id}">
+        <stop stop-color="${color}"/><stop offset=".21" stop-color="${color}" stop-opacity=".9"/>
+        <stop offset="1" stop-color="${color}" stop-opacity=".1"/>
+      </linearGradient>`;
+    });
+    const parts = [`<defs>${glows.join('')}
+      <radialGradient id="polish" cx=".35" cy=".15" r=".85">
+        <stop stop-color="white" stop-opacity=".68"/><stop offset=".66" stop-color="white" stop-opacity="0"/>
+        <stop offset="1" stop-color="#101520" stop-opacity=".16"/>
+      </radialGradient>
       <linearGradient id="wire">
         <stop stop-color="#534c41"/><stop offset=".24" stop-color="#fff6df"/><stop offset=".55" stop-color="var(--hardware)"/><stop offset="1" stop-color="#776d60"/>
       </linearGradient>
@@ -1966,10 +2019,10 @@ const DEMO = {
         <path d="M${nutX} ${y}h${boardW}" stroke="${wound ? 'url(#winding)' : '#f6f1db'}" stroke-width="${weight}"/>`);
       parts.push(`<text x="14" y="${y + 4}" text-anchor="middle" font-family="var(--font-mono)" font-size="11" font-weight="700" fill="var(--muted)">${midiName(t[s - 1])}</text>`);
     }
-    parts.push('<g id="fbPath" fill="none" stroke="var(--note-next)" stroke-width="1.9" stroke-linecap="round"></g><g id="fbNotes"></g>');
+    parts.push('<g id="fbNotes"></g>');
     el.fretboardSvg.setAttribute('viewBox', `0 0 1040 ${Math.round(botY + 30)}`);
     el.fretboardSvg.innerHTML = parts.join('');
-    fb.pathLayer = el.fretboardSvg.querySelector('#fbPath');
+    fb.scene = null;
     fb.notesLayer = el.fretboardSvg.querySelector('#fbNotes');
     renderFretboardNotes();
   }
@@ -1979,52 +2032,100 @@ const DEMO = {
     return t ? t.staves[0] : null;
   }
 
-  function invalidateTimeline() { fb.timeline = null; fb.timelineTrack = -1; }
+  function invalidateTimeline() { fb.timeline = null; fb.scene = null; }
 
-  // Notes of the shown track in playback order (repeats included), with song-time in ms.
+  function assignFingers(notes, position, next) {
+    const pressed = notes.filter(n => n.fret > 0).sort((a, b) => a.fret - b.fret);
+    if (!pressed.length) return position;
+    const low = pressed[0].fret;
+    const high = pressed[pressed.length - 1].fret;
+    const fixed = pressed.filter(n => n.finger != null);
+    if (high - low > 3 || pressed.some((n, i) => n.fret === pressed[i - 1]?.fret)) return null;
+    let base = low;
+    if (fixed.length) base = fixed[0].fret - fixed[0].finger + 1;
+    else if (pressed.length === 1) {
+      if (position && low >= position && low <= position + 3) base = position;
+      else if (next?.length === 1 && next[0].fret > 0 && low - next[0].fret <= 3) {
+        base = Math.min(low, next[0].fret);
+      }
+    }
+    if (base < 1 || base > low || high > base + 3 ||
+        fixed.some(n => n.finger === 0 || n.fret - base + 1 !== n.finger)) return null;
+    for (const n of pressed) {
+      if (n.finger != null) continue;
+      n.finger = n.fret - base + 1;
+      n.suggested = true;
+    }
+    return base;
+  }
+
   function ensureTimeline() {
-    if (fb.timeline && fb.timelineTrack === state.shownTrack) return fb.timeline;
+    if (fb.timeline) return fb.timeline;
     const staff = shownStaff();
-    const cache = api && api.tickCache;
+    const cache = state.scoreReady && api && api.tickCache;
     if (!staff || !cache || staff.isPercussion || !staff.tuning.length || !cache.masterBars.length) return null;
-    const segments = [];
-    const events = [];
-    let tempo = api.score.tempo || 120;
-    for (const mbl of cache.masterBars) {
-      if (mbl.tempoChanges.length) mbl.tempoChanges.forEach(c => { segments.push({ tick: c.tick, tempo: c.tempo }); tempo = c.tempo; });
-      else segments.push({ tick: mbl.start, tempo });
-      const bar = staff.bars[mbl.masterBar.index];
-      if (!bar) continue;
-      for (const voice of bar.voices) {
+    const beats = [];
+    const segments = [{ tick: 0, tempo: api.score.tempo || 120, ms: 0 }];
+    for (const bar of cache.masterBars) {
+      for (const { tick, tempo } of bar.tempoChanges) {
+        const prev = segments[segments.length - 1];
+        const ms = prev.ms + (tick - prev.tick) * 60000 / (prev.tempo * TICKS_PER_QUARTER);
+        segments.push({ tick, tempo, ms });
+      }
+      for (const voice of staff.bars[bar.masterBar.index]?.voices || []) {
         for (const beat of voice.beats) {
           if (beat.isRest) continue;
-          const notes = beat.notes
-            .filter(n => !n.isDead && !n.isTieDestination)
-            .map(n => ({ string: staff.tuning.length - n.string + 1, fret: n.fret, tech: noteTech(n) }));
-          if (!notes.length) continue;
-          const start = mbl.start + beat.playbackStart;
-          events.push({ start, end: start + Math.max(1, beat.playbackDuration), notes });
+          const start = bar.start + beat.playbackStart;
+          beats.push({ start, end: start + Math.max(1, beat.playbackDuration), notes: beat.notes });
         }
       }
     }
-    segments.sort((a, b) => a.tick - b.tick);
-    let ms = 0;
-    segments.forEach((seg, i) => {
-      seg.ms = ms;
-      const next = segments[i + 1];
-      if (next) ms += (next.tick - seg.tick) * 60000 / (seg.tempo * TICKS_PER_QUARTER);
-    });
+    beats.sort((a, b) => a.start - b.start);
+    const changes = new Map();
+    const last = new Map();
+    for (const { start, end, notes } of beats) {
+      for (const n of notes) {
+        const string = staff.tuning.length - n.string + 1;
+        if (string < 1 || string > staff.tuning.length) continue;
+        const previous = last.get(string);
+        if (n.isTieDestination && previous && previous.end >= start && previous.fret === n.fret) {
+          previous.end = end;
+          continue;
+        }
+        if (previous && previous.end > start) previous.end = start;
+        if (n.isDead || !Number.isInteger(n.fret) || n.fret < 0 || n.fret > FB.frets) continue;
+        const finger = n.fret && Number.isInteger(n.leftHandFinger) && n.leftHandFinger >= 0 && n.leftHandFinger <= 4
+          ? n.leftHandFinger : null;
+        const note = { string, fret: n.fret, finger, start, end, tech: noteTech(n) };
+        if (!changes.has(start)) changes.set(start, []);
+        changes.get(start).push(note);
+        last.set(string, note);
+      }
+    }
+
+    for (const group of [...changes.values()]) {
+      for (const n of group) if (!changes.has(n.end)) changes.set(n.end, []);
+    }
     fb.segments = segments;
-    events.sort((a, b) => a.start - b.start);
-    events.forEach(e => { e.ms = tickToMs(e.start); e.endMs = tickToMs(e.end); });
-    fb.timeline = events;
-    fb.timelineTrack = state.shownTrack;
-    return events;
+    const frames = [];
+    let active = [];
+    let position = null;
+    const ticks = [...changes.keys()].sort((a, b) => a - b);
+    for (const [index, tick] of ticks.entries()) {
+      const attacks = changes.get(tick).filter(n => n.end > tick);
+      const releases = active.filter(n => n.end === tick);
+      active = active.filter(n => n.end > tick).concat(attacks);
+      if (attacks.length) position = assignFingers(active, position, changes.get(ticks[index + 1]));
+      if (!active.length) position = null;
+      frames.push({ tick, ms: tickToMs(tick), notes: active, attacks, releases });
+    }
+    fb.timeline = frames;
+    return frames;
   }
 
   function tickToMs(tick) {
     const segs = fb.segments;
-    if (!segs.length) return 0;
+    if (!segs) return 0;
     let lo = 0, hi = segs.length - 1;
     while (lo < hi) { const mid = (lo + hi + 1) >> 1; if (segs[mid].tick <= tick) lo = mid; else hi = mid - 1; }
     const s = segs[lo];
@@ -2036,104 +2137,242 @@ const DEMO = {
     fb.frame = requestAnimationFrame(() => { fb.frame = 0; renderFretboardNotes(); });
   }
 
-  function renderFretboardNotes() {
-    if (!fb.notesLayer) return;
-    const events = ensureTimeline();
-    if (!events || !events.length) { fb.notesLayer.innerHTML = ''; fb.pathLayer.innerHTML = ''; return; }
-    const tick = fb.lastTick;
-    const nowMs = tickToMs(tick);
+  const fingerNames = ['Thumb', 'Index', 'Middle', 'Ring', 'Pinky'];
+  const samePlace = (a, b) => a.string === b.string && a.fret === b.fret;
+  const fingerColor = n => n.finger == null ? 'var(--plain-note)' : `var(--finger-${n.finger})`;
 
-    let lo = 0, hi = events.length;
-    while (lo < hi) { const mid = (lo + hi) >> 1; if (events[mid].start <= tick) lo = mid + 1; else hi = mid; }
-    const nextIdx = lo;
-
-    const marks = new Map();
-    const put = (n, kind, dt) => {
-      const key = `${n.string}:${n.fret}`;
-      const rank = kind === 'now' ? 0 : 1;
-      const prev = marks.get(key);
-      if (!prev || rank < prev.rank || (rank === prev.rank && dt < prev.dt)) marks.set(key, { ...n, kind, dt, rank });
-    };
-
-    const nowNotes = [];
-    for (let i = nextIdx - 1, scanned = 0; i >= 0 && scanned < 24; i--, scanned++) {
-      const e = events[i];
-      if (e.end > tick) { e.notes.forEach(n => { put(n, 'now', 0); nowNotes.push(n); }); }
-    }
-    for (let i = nextIdx - 1, count = 0; i >= 0 && count < FB.maxBehind; i--) {
-      const e = events[i];
-      if (e.end > tick) continue;
-      const dt = nowMs - e.endMs;
-      if (dt > FB.behindMs) break;
-      e.notes.forEach(n => put(n, 'past', dt));
-      count++;
-    }
-    const upcoming = [];
-    for (let i = nextIdx; i < events.length && upcoming.length < FB.maxAhead; i++) {
-      const e = events[i];
-      const dt = e.ms - nowMs;
-      if (dt > FB.aheadMs) break;
-      upcoming.push({ e, dt });
-      e.notes.forEach(n => put(n, 'next', dt));
-    }
-
-    const nextOpacity = dt => 0.22 + 0.78 * Math.pow(Math.max(0, 1 - dt / FB.aheadMs), 1.6);
-    const pastOpacity = dt => 0.1 + 0.55 * Math.max(0, 1 - dt / FB.behindMs);
-    const nStr = fb.tuning.length;
-
-    // Path through the coming single notes, in playing order.
-    const path = [];
-    if (nowNotes.length === 1) path.push({ ...nowNotes[0], dt: 0 });
-    for (const { e, dt } of upcoming) {
-      if (path.length >= FB.maxPath) break;
-      if (e.notes.length !== 1) break;
-      const n = e.notes[0];
-      const last = path[path.length - 1];
-      if (!last || last.string !== n.string || last.fret !== n.fret) path.push({ ...n, dt });
-    }
-    let pathSvg = '';
-    for (let i = 1; i < path.length; i++) {
-      const a = path[i - 1], b = path[i];
-      const x1 = fbX(a.fret), y1 = fbY(a.string), x2 = fbX(b.fret), y2 = fbY(b.string);
-      const lift = Math.min(12, 5 + Math.hypot(x2 - x1, y2 - y1) * 0.07);
-      const cx = (x1 + x2) / 2, cy = Math.min(y1, y2) - lift;
-      pathSvg += `<path d="M${x1.toFixed(1)} ${y1} Q${cx.toFixed(1)} ${cy.toFixed(1)} ${x2.toFixed(1)} ${y2}" opacity="${(nextOpacity(b.dt) * 0.6).toFixed(2)}"/>`;
-    }
-    fb.pathLayer.innerHTML = pathSvg;
-
-    const ordered = [...marks.values()]
-      .filter(m => m.string >= 1 && m.string <= nStr)
-      .sort((a, b) => ({ past: 0, next: 1, now: 2 }[a.kind] - { past: 0, next: 1, now: 2 }[b.kind]) || b.dt - a.dt);
-    let svg = '';
-    for (const m of ordered) {
-      const x = fbX(m.fret).toFixed(1);
-      const y = fbY(m.string);
-      if (m.kind === 'past') {
-        svg += `<circle cx="${x}" cy="${y}" r="8" fill="var(--fretboard-wood)" stroke="var(--note-past)" stroke-width="1.8" opacity="${pastOpacity(m.dt).toFixed(2)}"/>`;
-      } else if (m.kind === 'next') {
-        const o = nextOpacity(m.dt).toFixed(2);
-        svg += `<g opacity="${o}"><circle cx="${x}" cy="${y}" r="10" fill="var(--fretboard-wood)" stroke="var(--note-next)" stroke-width="2.4"/>`
-          + `<text x="${x}" y="${y + 3.8}" text-anchor="middle" font-family="var(--font-mono)" font-size="12" font-weight="700" fill="var(--note-next)">${m.fret}</text></g>`;
-      } else {
-        svg += `<circle cx="${x}" cy="${y}" r="11.5" fill="var(--note-now)" stroke="var(--fretboard-wood)" stroke-width="1.8"/>`
-          + `<text x="${x}" y="${y + 4}" text-anchor="middle" font-family="var(--font-mono)" font-size="13" font-weight="700" fill="var(--note-now-ink)">${m.fret}</text>`
-          + `<text x="${x}" y="${FB.topY - 13}" text-anchor="middle" font-family="var(--font-mono)" font-size="12" font-weight="700" fill="var(--cursor)">${midiName(fb.tuning[m.string - 1] + m.fret)}${m.tech ? ' ' + m.tech : ''}</text>`;
+  function movementPlan(now, next) {
+    const held = new Set();
+    const moves = [];
+    const targets = next.filter(b => {
+      const a = now.find(n => samePlace(n, b));
+      if (!a) return true;
+      if (a.fret && a.finger != null && a.finger === b.finger) held.add(a);
+      return false;
+    });
+    for (const a of now) {
+      if (held.has(a) || a.finger == null) continue;
+      const matches = targets.filter(b => b.finger === a.finger);
+      if (matches.length === 1 && now.filter(n => n.finger === a.finger).length === 1) {
+        moves.push({ a, b: matches[0], sameFinger: true });
       }
     }
-    fb.notesLayer.innerHTML = svg;
-    followFrets(nowNotes.filter(n => n.fret >= 0 && n.fret <= FB.frets));
+    if (!moves.length && now.length === 1 && targets.length === 1 && next.length === 1) {
+      moves.push({ a: now[0], b: targets[0], sameFinger: false });
+    }
+    return { held, moves, targets };
+  }
+
+  const lightId = n => n.finger ?? 'open';
+
+  function drawString(n) {
+    const x = n.fret ? fbX(n.fret) : FB.nutX;
+    const y = fbY(n.string);
+    const width = FB.nutX + FB.boardW - x;
+    return `<g class="fb-string" fill="url(#string-${lightId(n)})">
+      <rect x="${x}" y="${y - 5}" width="${width * .47}" height="10" opacity=".09"/>
+      <rect x="${x}" y="${y - 2.6}" width="${width * .8}" height="5.2" opacity=".23"/>
+      <rect x="${x}" y="${y - 1.1}" width="${width}" height="2.2"/>
+      <text x="14" y="${y + 4}" fill="var(--cursor)" stroke="var(--surface)" stroke-width="3" paint-order="stroke">${midiName(fb.tuning[n.string - 1])}</text>
+    </g>`;
+  }
+
+  function drawMarker(n, kind, held = false) {
+    const current = kind === 'now', past = kind === 'past';
+    const color = fingerColor(n);
+    const r = Math.min(current ? 11.4 : past ? 9.5 : 10.3, fb.strGap * .44);
+    const lit = current || kind === 'next';
+    const filled = current || past;
+    return `<g class="fb-${kind}" transform="translate(${fbX(n.fret)} ${fbY(n.string)})">
+      ${lit || past ? `<circle class="fb-glow" r="${r * 2.35}" fill="url(#glow-${lightId(n)})"/>` : ''}
+      ${held ? `<circle class="fb-hold" r="${r + 3}" fill="var(--neck-ink)" stroke="${color}" stroke-width="1.8"/>` : ''}
+      <circle r="${r}" fill="${filled ? color : 'var(--neck-ink)'}" stroke="${filled ? 'var(--neck-ink)' : color}" stroke-width="${lit ? 2 : 1.55}"/>
+      ${current ? `<circle r="${r - 1}" fill="url(#polish)"/>` : ''}
+      <text y=".35em" font-size="${Math.min(r * 1.28, current ? 14 : 12)}" fill="${filled ? 'var(--neck-ink)' : color}">${n.fret}</text>
+    </g>`;
+  }
+
+  function drawTravel({ a, b, sameFinger }) {
+    const x = fbX(a.fret), y = fbY(a.string);
+    const dx = fbX(b.fret) - x, dy = fbY(b.string) - y;
+    const lift = Math.min(32, Math.abs(dx) * .28);
+    const bow = x > 1010 ? -30 : x < 50 || dy > 0 ? 30 : -30;
+    const cx = dx / 2 + (dx ? 0 : bow);
+    const cy = dy / 2 + (dy ? 0 : a.string > fb.tuning.length / 2 ? -lift : lift);
+    const path = `M0 0 Q${cx} ${cy} ${dx} ${dy}`;
+    const color = sameFinger ? fingerColor(a) : '#fff4d5';
+    return `<g class="fb-travel" transform="translate(${x} ${y})" stroke="${color}" fill="none" stroke-linecap="round">
+      <path d="${path}" stroke-width="1.65" opacity="${sameFinger ? .4 : .19}"/>
+      <g class="fb-spark" opacity="0">
+        <path d="${path}" stroke-width="7" opacity=".26"/>
+        <path d="${path}" stroke-width="3.2"/>
+        <g stroke="none">
+          <circle r="20" fill="url(#glow-${sameFinger ? lightId(a) : 'open'})"/>
+          <circle r="5.5" fill="${color}"/><circle r="3.3" fill="white"/>
+        </g>
+      </g>
+    </g>`;
+  }
+
+  function animateTravel(spark) {
+    const [glow, tail, head] = spark.children;
+    const length = tail.getTotalLength();
+    const rim = Math.min(10, length * .3);
+    return progress => {
+      if (progress <= 0) {
+        if (spark.getAttribute('opacity') !== '0') spark.setAttribute('opacity', 0);
+        return;
+      }
+      const t = progress * progress * (3 - 2 * progress);
+      const distance = rim + (length - rim * 2) * t;
+      const { x, y } = tail.getPointAtLength(distance);
+      head.setAttribute('transform', `translate(${x} ${y})`);
+      spark.setAttribute('opacity', Math.min(1, 7 * progress, 1.5 - t));
+      const trail = Math.min(48, length * .28, distance) * Math.min(1, 3 * (1 - progress));
+      const dash = `0 ${distance - trail} ${trail} ${length}`;
+      glow.setAttribute('stroke-dasharray', dash);
+      tail.setAttribute('stroke-dasharray', dash);
+    };
+  }
+
+  function fingerCue(now, next, held, moves) {
+    const fingers = [...new Set([...now, ...next].map(n => n.finger).filter(f => f != null))].sort();
+    const labels = fingers.map(f => {
+      const move = moves.find(m => m.sameFinger && m.a.finger === f);
+      let detail = '';
+      if (!state.isPlaying) {
+        if ([...held].some(n => n.finger === f)) detail = 'hold';
+        else if (move) {
+          const { a, b } = move;
+          detail = a.string === b.string ? `${a.fret} to ${b.fret}` : `S${a.string} to S${b.string}`;
+        }
+      }
+      return `<span><i class="fb-finger" style="background:var(--finger-${f})">${f || 'T'}</i><strong class="fb-name">${fingerNames[f]}</strong>${detail ? `<em class="fb-shift">${detail}</em>` : ''}</span>`;
+    });
+    const pitches = now.map(n => [midiName(fb.tuning[n.string - 1] + n.fret), n.tech].filter(Boolean).join(' '));
+    if (pitches.length) labels.unshift(`<b>${pitches.join(' ')}</b>`);
+    if ([...now, ...next].some(n => n.suggested)) labels.push('<small>Suggested</small>');
+    $('fingerCue').innerHTML = labels.join('');
+  }
+
+  const clampUnit = value => Math.max(0, Math.min(1, value));
+
+  function phraseMarks(frames, index, range, now) {
+    const marks = new Map();
+    const key = n => `${n.string}:${n.fret}`;
+    const used = new Set(now.map(key));
+    for (const ahead of [true, false]) {
+      let count = 0;
+      const step = ahead ? 1 : -1;
+      const limit = ahead ? FB.maxAhead : FB.maxBehind;
+      const edge = frames[ahead ? index : index - 1];
+      for (let i = ahead ? index : index - 1; frames[i] && count < limit; i += step) {
+        const frame = frames[i];
+        if (range && (frame.tick < range.startTick || frame.tick >= range.endTick)) break;
+        if (Math.abs(frame.ms - edge.ms) > (ahead ? FB.aheadMs : FB.behindMs)) break;
+        const notes = ahead ? frame.attacks : frame.releases;
+        if (!notes.length) continue;
+        for (const n of notes) {
+          if (used.has(key(n))) continue;
+          const id = (ahead ? 'ahead' : 'past') + key(n);
+          if (!marks.has(id)) marks.set(id, { n, ms: frame.ms, kind: ahead ? 'ahead' : 'past' });
+        }
+        count++;
+      }
+    }
+    return [...marks.values()].reverse();
+  }
+
+  function prepareScene(frames, index, range) {
+    const current = frames[index - 1];
+    const now = current?.notes || noNotes;
+    let future = frames[index];
+    let end = future?.ms;
+    if (range && (!future || future.tick >= range.endTick)) {
+      future = frames.find(f => f.tick >= range.startTick && f.tick < range.endTick);
+      if (future) end = tickToMs(range.endTick) + future.ms - tickToMs(range.startTick);
+    }
+    const next = future?.attacks.length ? future.notes : noNotes;
+    const { held, moves, targets } = movementPlan(now, next);
+    const marks = phraseMarks(frames, index, range, now);
+    for (const target of targets) {
+      const mark = marks.find(m => m.kind === 'ahead' && samePlace(m.n, target));
+      if (mark) mark.kind = 'next';
+      else marks.push({ n: target, ms: end, kind: 'next' });
+    }
+    fb.notesLayer.innerHTML = now.map(drawString).join('') +
+      marks.map(m => drawMarker(m.n, m.kind)).join('') +
+      moves.map(drawTravel).join('') + now.map(n => drawMarker(n, 'now', held.has(n))).join('');
+    fingerCue(now, next, held, moves);
+    const location = n => `string ${n.string}, fret ${n.fret}${n.finger != null ? ', ' + (n.suggested ? 'suggested ' : '') + fingerNames[n.finger] : ''}`;
+    el.fretboardSvg.setAttribute('aria-label', [
+      'Fretboard', now.length && 'Now ' + now.map(location).join(', '),
+      next.length && 'Next ' + next.map(location).join(', ')
+    ].filter(Boolean).join('. '));
+
+    const select = selector => [...fb.notesLayer.querySelectorAll(selector)];
+    const lights = select('.fb-now .fb-glow');
+    const sparks = select('.fb-spark').map(animateTravel);
+    select('.fb-next, .fb-ahead, .fb-past').forEach((el, i) => {
+      marks[i].el = el;
+      marks[i].glow = el.querySelector('.fb-glow');
+    });
+    return { current, now, next, end, marks, lights, sparks, range, playing: state.isPlaying };
+  }
+
+  function renderFretboardNotes() {
+    if (!fb.notesLayer) return;
+    const frames = ensureTimeline() || [];
+    const tick = fb.lastTick;
+    const loop = state.loop && api.playbackRange;
+    const range = loop && tick >= loop.startTick && tick < loop.endTick ? loop : null;
+    let lo = 0, hi = frames.length;
+    while (lo < hi) {
+      const mid = (lo + hi) >> 1;
+      if (frames[mid].tick <= tick) lo = mid + 1;
+      else hi = mid;
+    }
+    const scene = fb.scene;
+    if (!scene || scene.current !== frames[lo - 1] || scene.playing !== state.isPlaying ||
+        scene.range?.startTick !== range?.startTick || scene.range?.endTick !== range?.endTick) {
+      fb.scene = prepareScene(frames, lo, range);
+    }
+    const { current, now, next, end, marks, lights, sparks } = fb.scene;
+    const ms = tickToMs(tick);
+    const speed = state.speedPct / 100;
+    const duration = current && end > current.ms ? Math.min(380 * speed, (end - current.ms) * .68) : 0;
+    const travel = duration && !reducedMotion.matches ? clampUnit(1 - (end - ms) / duration) : 0;
+    for (const animate of sparks) animate(travel);
+    for (const mark of marks) {
+      const past = mark.kind === 'past';
+      const age = ms - mark.ms;
+      const rise = clampUnit(1 + age / FB.aheadMs);
+      const fade = clampUnit(1 - age / FB.behindMs);
+      const release = clampUnit(1 - age / (175 * speed));
+      const intensity = past ? .46 * fade ** 1.4 + .42 * release
+        : mark.kind === 'next' ? rise : .72 * rise ** 1.35;
+      mark.el.setAttribute('opacity', intensity.toFixed(3));
+      if (mark.glow) mark.glow.setAttribute('opacity', past ? .55 * release : .15 + travel ** 2 * .85);
+    }
+    lights.forEach((light, i) => {
+      const attack = reducedMotion.matches ? 0 : clampUnit(1 - (ms - tickToMs(now[i].start)) / (145 * speed));
+      light.setAttribute('opacity', .78 + .22 * attack);
+      light.setAttribute('r', 24 + 5 * attack);
+    });
+    followFrets(now, next);
   }
 
   const neckScroll = el.fretboardSvg.parentElement;
-  function followFrets(notes) {
-    if (!state.follow || !notes.length || neckScroll.scrollWidth <= neckScroll.clientWidth) return;
+  function followFrets(now, next) {
+    if (!state.follow || !now.length || neckScroll.scrollWidth <= neckScroll.clientWidth) return;
     const scale = el.fretboardSvg.clientWidth / 1040;
-    const positions = notes.map(n => fbX(n.fret) * scale);
-    const left = Math.min(...positions);
-    const right = Math.max(...positions);
     const width = neckScroll.clientWidth;
-    const start = right - left > width - 36 ? right : left;
-    if (start < neckScroll.scrollLeft + 18 || right > neckScroll.scrollLeft + width - 18) {
+    const positions = now.map(n => fbX(n.fret) * scale);
+    const both = positions.concat(next.map(n => fbX(n.fret) * scale));
+    const visible = Math.max(...both) - Math.min(...both) <= width - 48 ? both : positions;
+    const left = Math.min(...visible), right = Math.max(...visible);
+    const start = right - left > width - 48 ? right : left;
+    if (start < neckScroll.scrollLeft + 24 || right > neckScroll.scrollLeft + width - 24) {
       neckScroll.scrollLeft = (start + right - width) / 2;
     }
   }
@@ -2368,10 +2607,9 @@ const DEMO = {
   el.viewSelect.addEventListener('change', () => {
     state.view = el.viewSelect.value;
     persist();
-    if (!api) return;
-    api.settings.display.staveProfile = alphaTab.StaveProfile[state.view];
-    api.updateSettings();
-    if (api.score) api.render();
+    if (!api?.score) return;
+    setTrackView(api.score.tracks[state.shownTrack]);
+    api.render();
   });
 
   // ---------- Sidebar: rail on desktop, drawer on mobile ----------
