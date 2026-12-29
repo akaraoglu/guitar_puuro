@@ -15,6 +15,15 @@ Tap or click **Play** when the sounds finish loading.
 - **Instruments → Load SoundFont** opens an `.sf2` or `.sf3` file. **Use default sounds** restores MuseScore General Lite. Reloading starts with the default sounds.
 - The app reads local tabs and SoundFonts in your browser. It stores player preferences on your device.
 
+### Studio controls in the local preview
+
+Open **Appearance** using the theme name in the top right or the steaming bowl on a phone. The player starts in **Vintage** dark. Choose Vintage, Metal, Grunge, Rock or Pop and switch between light and dark. The finish changes the colors, wood, hardware and inlays while your sound stays the same. The browser remembers your choice when local storage is available.
+
+- Select **Focus** or press **F** to give the fretboard and score more room. Use **Exit focus**, **F** or **Esc** to return to your layout and keep your loop.
+- Turn on **Follow** to scroll the score and keep active frets in view. Turn it off to explore the neck manually.
+- Select **Loop** to repeat the current section or the whole song if there are no sections. Select it again to clear the loop.
+- Open **Song files** for GP and MIDI downloads and any lesson or backing track links.
+
 ### Add song names and YouTube links
 
 Put a plain-text `songlist.json` at the top of your song folder. Use the exact path relative to that folder as each key, with `/` between directories. The entries appear in the order you write them. Any other tabs appear alphabetically by path and use their filenames as titles. With **Add files**, you can select the manifest alongside its tabs and use filenames as keys.
@@ -38,7 +47,7 @@ Open the [GitHub release](https://github.com/akaraoglu/guitar_puuro/releases) fo
 
 ## Prepare a release
 
-1. Update the release link in the **Licenses and source** section of `app.html` to match the new tag.
+1. Replace the local preview note in **Licenses and source** in `app.html` with a link to the matching tagged release and remove the preview label from this README.
 2. Build and test `guitar-puuro.html` from the tagged source.
 3. Attach only `guitar-puuro.html` to the draft release before publishing. Verify that GitHub’s automatic source archive builds the same file.
 4. Publish the stable release and check **Actions → Publish player to GitHub Pages**. The workflow verifies the download against GitHub’s SHA-256 digest and publishes it as `index.html`. Branch pushes, drafts and prereleases leave the site unchanged.

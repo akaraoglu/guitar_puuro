@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="ember" data-mode="dark">
+<html lang="en" data-theme="vintage" data-mode="dark">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -7,7 +7,7 @@
 <link rel="icon" href="data:,">
 <style>
 /*
- * Color palette: Ember — adapted from Flexoki by Steph Ango (MIT License).
+ * Palette includes colors adapted from Flexoki by Steph Ango (MIT License).
  * Copyright (c) 2023 Steph Ango.
  * Permission is hereby granted, free of charge, to any person obtaining a copy
  * of this software and associated documentation files (the "Software"), to deal
@@ -27,50 +27,120 @@
  * SOFTWARE.
  */
 
-[data-theme="ember"] {
-  --bg: #fffcf0;
-  --surface: #ffffff;
-  --surface-alt: #f2f0e5;
-  --text: #100f0f;
-  --muted: #605f5a;
-  --border: #dad8ce;
-  --accent: #9d4310;
-  --accent-fill: #bc5215;
-  --on-accent: #fffcf0;
-  --success: #536907;
-  --success-bg: #edeecf;
-  --warning: #806000;
-  --warning-bg: #faeec6;
-  --error: #af3029;
-  --error-bg: #ffe1d5;
-  --fretboard-wood: #efeae0;
-  --fret-wire: #b9b5a8;
-  --string-wire: #858279;
-  --inlay: #c7c3b7;
-  --shadow-float: 0 12px 32px rgba(16, 15, 15, 0.14);
+[data-theme="vintage"] {
+  --bg: #E6F1EB;
+  --accent: #155858;
+  --fretboard-wood: #40271E;
+  --hardware: #E3C691;
+  --knob-radius: 6px;
 }
 
-[data-theme="ember"][data-mode="dark"] {
-  --bg: #100f0f;
-  --surface: #1c1b1a;
-  --surface-alt: #282726;
-  --text: #cecdc3;
-  --muted: #9f9d96;
-  --border: #403e3c;
-  --accent: #ec8b49;
-  --accent-fill: #da702c;
-  --on-accent: #100f0f;
-  --success: #879a39;
+[data-mode="dark"] [data-theme="vintage"], [data-mode="dark"][data-theme="vintage"] {
+  --bg: #0B2727;
+  --surface: #133737;
+  --surface-alt: #20524B;
+  --text: #F4EAD4;
+  --accent: #F5BC60;
+}
+
+[data-theme="metal"] {
+  --bg: #E9EDF2;
+  --accent: #A31028;
+  --fretboard-wood: #252322;
+  --hardware: #C4CBD5;
+  --knob-radius: 2px;
+}
+
+[data-mode="dark"] [data-theme="metal"], [data-mode="dark"][data-theme="metal"] {
+  --bg: #15181D;
+  --surface: #222730;
+  --surface-alt: #383D48;
+  --text: #F4F6FC;
+  --accent: #FF7575;
+}
+
+[data-theme="grunge"] {
+  --bg: #F2EFDD;
+  --accent: #695411;
+  --fretboard-wood: #48342D;
+  --hardware: #C2AF82;
+  --knob-radius: 3px;
+}
+
+[data-mode="dark"] [data-theme="grunge"], [data-mode="dark"][data-theme="grunge"] {
+  --bg: #242820;
+  --surface: #32392E;
+  --surface-alt: #414934;
+  --text: #EEEAD5;
+  --accent: #D9C36C;
+}
+
+[data-theme="rock"] {
+  --bg: #FFF0DF;
+  --accent: #933313;
+  --fretboard-wood: #4B291E;
+  --hardware: #E5DAC2;
+  --knob-radius: 9px;
+}
+
+[data-mode="dark"] [data-theme="rock"], [data-mode="dark"][data-theme="rock"] {
+  --bg: #30171A;
+  --surface: #422327;
+  --surface-alt: #642F28;
+  --text: #FFF0D7;
+  --accent: #FF9C59;
+}
+
+[data-theme="pop"] {
+  --bg: #F3F3FF;
+  --accent: #006962;
+  --fretboard-wood: #ECC790;
+  --hardware: #DDE9FF;
+  --knob-radius: 16px;
+}
+
+[data-mode="dark"] [data-theme="pop"], [data-mode="dark"][data-theme="pop"] {
+  --bg: #1B203B;
+  --surface: #2A3153;
+  --surface-alt: #38436B;
+  --text: #F7F6FF;
+  --accent: #65E0D5;
+}
+
+:root {
+  --surface: #fffdf7;
+  --surface-alt: #ede8dc;
+  --text: #202520;
+  --muted: #50584f;
+  --border: #b1aea4;
+  --score: #fff7e5;
+  --staff: #928978;
+  --success: #436306;
+  --success-bg: #edeecf;
+  --warning: #765600;
+  --warning-bg: #faeec6;
+  --error: #a52c23;
+  --error-bg: #ffe1d5;
+  --cursor: #216742;
+  --on-accent: #ffffff;
+  --accent-fill: var(--accent);
+  --shadow-float: 0 16px 40px #0004;
+}
+
+:root[data-mode="dark"] {
+  --muted: #c2c8c2;
+  --border: color-mix(in srgb, var(--text) 21%, var(--bg));
+  --score: color-mix(in srgb, var(--bg) 86%, black);
+  --staff: #828e87;
+  --success: #b9e583;
   --success-bg: #252d09;
-  --warning: #d0a215;
+  --warning: #ffce64;
   --warning-bg: #3a2d04;
-  --error: #e8705f;
+  --error: #ffa79e;
   --error-bg: #3e1715;
-  --fretboard-wood: #171514;
-  --fret-wire: #4a4743;
-  --string-wire: #6d6a63;
-  --inlay: #363431;
-  --shadow-float: 0 16px 40px rgba(0, 0, 0, 0.55);
+  --cursor: #86e8ab;
+  --on-accent: #101416;
+  --shadow-float: 0 16px 40px #0008;
 }
 
 html[data-mode="light"] { color-scheme: light; }
@@ -89,8 +159,9 @@ html[data-mode="dark"] { color-scheme: dark; }
   --radius-lg: 8px;
   --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
   --ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
-  --sidebar-w: 312px;
-  --transport-h: 78px;
+  --sidebar-w: 304px;
+  --transport-h: 80px;
+  --rail-w: 52px;
 }
 
 *, *::before, *::after { box-sizing: border-box; }
@@ -175,9 +246,12 @@ a { color: var(--accent); text-decoration: underline; text-underline-offset: 3px
   gap: 0.5rem;
 }
 
-.brand-mark { display: flex; align-items: center; gap: 0.55rem; min-width: 0; }
-.brand-title { font-size: var(--t-lg); font-weight: 700; letter-spacing: -0.02em; margin: 0; white-space: nowrap; }
-.brand-sub { font-size: var(--t-xs); color: var(--muted); display: block; }
+.brand-mark { display: flex; align-items: center; gap: 0.25rem; color: var(--text); min-width: 0; }
+.bowl { width: 65px; flex: none; }
+.wordmark { width: 160px; max-width: calc(100% - 69px); transform: rotate(-3deg); }
+@media (forced-colors: active) {
+  .bowl { --accent: CanvasText; --bg: Canvas; }
+}
 
 .sidebar-controls {
   padding: 0.75rem 0.9rem;
@@ -185,7 +259,7 @@ a { color: var(--accent); text-decoration: underline; text-underline-offset: 3px
   flex-direction: column;
   gap: 0.55rem;
   border-bottom: 1px solid var(--border);
-  background: var(--surface-alt);
+  background: var(--surface);
 }
 
 .search-wrap { position: relative; display: flex; align-items: center; }
@@ -244,14 +318,14 @@ a { color: var(--accent); text-decoration: underline; text-underline-offset: 3px
   text-align: left;
   justify-content: space-between;
   align-items: flex-start;
-  padding: 0.52rem 0.6rem;
+  padding: 0.85rem 0.75rem;
   border-radius: var(--radius-sm);
   border: 1px solid transparent;
   background: transparent;
   gap: 0.5rem;
 }
 .song-item-btn:hover { background: var(--surface-alt); }
-.song-item-btn[aria-current="true"] { background: var(--surface-alt); border-color: var(--accent); }
+.song-item-btn[aria-current="true"] { background: var(--surface-alt); border-left: 3px solid var(--accent); }
 
 .song-item-main { min-width: 0; flex: 1; }
 .song-item-title {
@@ -366,17 +440,26 @@ kbd { font-family: var(--font-mono); font-size: var(--t-xs); padding: 0.15rem 0.
 
 .drawer-backdrop { display: none; position: fixed; inset: 0; background: rgba(0, 0, 0, 0.55); z-index: 45; }
 .drawer-backdrop.is-open { display: block; }
-html.theme-switching *, html.theme-switching *::before, html.theme-switching *::after { transition: none !important; }
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
 }
 
-:root { --transport-h: 64px; --rail-w: 48px; }
 
-/* Note-timing colors shared by the fretboard and the tab cursor: green = now, orange = next, gray = past */
-[data-theme="ember"] { --note-now: #2f7a2a; --note-now-ink: #fffcf0; --note-next: #b4500f; --note-past: #7a7871; }
-[data-theme="ember"][data-mode="dark"] { --note-now: #7cc65a; --note-now-ink: #100f0f; --note-next: #ec8b49; --note-past: #8a8780; }
+
+:root {
+  --note-now: #86e8ab;
+  --note-now-ink: #0b2419;
+  --note-next: #ffd186;
+  --note-past: #c7cbc5;
+}
+
+:root[data-theme="pop"] {
+  --note-now: #124d42;
+  --note-now-ink: #ffffff;
+  --note-next: #78310a;
+  --note-past: #4d4844;
+}
 
 /* ---------- Shell: sidebar + scrolling main, fixed transport ---------- */
 html, body { height: 100%; }
@@ -392,9 +475,12 @@ body { overflow: hidden; }
 .app-shell.is-rail { grid-template-columns: var(--rail-w) minmax(0, 1fr); }
 
 .sidebar { position: relative; height: 100%; }
-.sidebar-brand { padding: 0.6rem 0.65rem; gap: 0.35rem; justify-content: flex-start; }
-.sidebar-brand .brand-title { flex: 1; font-size: var(--t-base); }
-.brand-actions { display: inline-flex; gap: 0.15rem; }
+.sidebar-brand { min-height: 88px; padding: 0.75rem; }
+#sidebarToggle { order: 1; }
+.library-help { gap: 0.5rem; padding: 1rem; justify-content: flex-start; border-top: 1px solid var(--border); }
+.library-help kbd { margin-left: auto; }
+.sidebar.is-rail .library-help { margin-top: auto; padding-inline: 0; justify-content: center; }
+.sidebar.is-rail .bowl { width: 40px; }
 .sidebar-body { display: flex; flex-direction: column; flex: 1; min-height: 0; }
 .sidebar-controls { padding: 0.6rem 0.75rem; gap: 0.45rem; }
 
@@ -411,7 +497,6 @@ body { overflow: hidden; }
 .sidebar.is-rail .sidebar-label,
 .sidebar.is-rail .sidebar-body { display: none; }
 .sidebar.is-rail .sidebar-brand { flex-direction: column; padding: 0.5rem 0; border-bottom: 0; }
-.sidebar.is-rail .brand-actions { position: absolute; left: 0; right: 0; bottom: 0.6rem; flex-direction: column; align-items: center; gap: 0.25rem; }
 .sidebar.is-rail .load-block { padding: 0.25rem 0.35rem; border-bottom: 0; align-items: center; }
 .sidebar.is-rail .load-btn { width: 36px; height: 36px; padding: 0; }
 .sidebar.is-rail .icon-fold { transform: scaleX(-1); }
@@ -440,8 +525,8 @@ body { overflow: hidden; }
 }
 .song-heading-group { flex: 1; min-width: 0; }
 .song-title-line { display: flex; align-items: baseline; gap: 0.55rem; min-width: 0; }
-.song-title { font-size: 1.25rem; line-height: 1.3; font-weight: 700; letter-spacing: -0.015em; margin: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.song-artist { font-size: var(--t-sm); color: var(--muted); white-space: nowrap; }
+.song-title { font-family: Georgia, "DejaVu Serif", serif; font-size: 1.85rem; line-height: 1.3; font-weight: 700; letter-spacing: -0.015em; margin: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.song-artist { max-width: 34%; overflow: hidden; text-overflow: ellipsis; font-size: var(--t-sm); color: var(--muted); white-space: nowrap; }
 .song-meta { margin: 0.15rem 0 0; font-size: 0.8125rem; line-height: 1.4; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .song-meta strong { color: var(--text); font-weight: 600; }
 .song-meta a { color: var(--accent); }
@@ -450,7 +535,7 @@ body { overflow: hidden; }
 .tp-divider { width: 1px; height: 22px; background: var(--border); margin: 0 0.2rem; }
 .hdr-btn, .tb-btn {
   display: inline-flex; align-items: center; gap: 0.4rem;
-  height: 32px; padding: 0 0.65rem;
+  height: 36px; padding: 0 0.65rem;
   font-size: var(--t-xs); font-weight: 600;
   color: var(--text); background: var(--surface-alt);
   border: 1px solid var(--border); border-radius: var(--radius-sm);
@@ -465,9 +550,12 @@ a.hdr-btn { transition: background-color 120ms ease; }
 .lamp-toggle[aria-pressed="true"] { background: var(--bg); }
 .lamp-toggle[aria-pressed="true"] .lamp { background: var(--accent); border-color: var(--accent); }
 
+.mobile-bowl { display: none; width: 32px; }
 @container (max-width: 760px) {
   .header-actions .hdr-label { display: none; }
-  .hdr-btn:not(.video-link) { width: 32px; padding: 0; justify-content: center; }
+  .header-actions .hdr-btn { width: 40px; height: 40px; padding: 0; justify-content: center; }
+  #themeToggleBtn svg:first-child, #themeToggleBtn svg:last-child, .song-extra { display: none; }
+  .mobile-bowl { display: block; }
 }
 
 .hint { font-size: var(--t-xs); color: var(--muted); }
@@ -475,7 +563,7 @@ a.hdr-btn { transition: background-color 120ms ease; }
 /* ---------- Instruments panel ---------- */
 .panels-row {
   display: grid;
-  grid-template-columns: minmax(0, 560px);
+  grid-template-columns: minmax(0, 1fr);
   gap: 0.75rem;
   align-items: start;
   flex-shrink: 0;
@@ -483,7 +571,7 @@ a.hdr-btn { transition: background-color 120ms ease; }
 .fold-panel { padding: 0; }
 .fold-head { margin: 0; font-size: inherit; }
 .fold-btn {
-  width: 100%; height: 36px; padding: 0 0.75rem;
+  width: 100%; height: 40px; padding: 0 0.75rem;
   justify-content: flex-start; gap: 0.5rem;
   border-radius: var(--radius-md);
   font-size: var(--t-sm); color: var(--text);
@@ -537,9 +625,9 @@ a.hdr-btn { transition: background-color 120ms ease; }
 .loop-clear { width: 24px; height: 24px; padding: 0; color: var(--muted); font-size: 0.8rem; }
 .loop-clear:hover { color: var(--text); background: var(--border); }
 
-.section-tabs { display: flex; flex-wrap: nowrap; gap: 0.3rem; overflow-x: auto; padding: 2px 2px 4px; margin-bottom: 0.25rem; flex-shrink: 0; scrollbar-width: thin; }
+.section-tabs { display: flex; flex-wrap: nowrap; gap: 0.3rem; overflow-x: auto; padding: 4px; min-width: 0; scrollbar-width: thin; }
 .section-tabs[hidden] { display: none; }
-.section-tab { flex-shrink: 0; height: 28px; font-size: var(--t-xs); padding: 0 0.55rem; background: var(--surface-alt); border: 1px solid var(--border); color: var(--text); font-weight: 500; }
+.section-tab { flex-shrink: 0; height: 32px; font-size: var(--t-xs); padding: 0 0.55rem; background: var(--surface-alt); border: 1px solid var(--border); color: var(--text); font-weight: 500; }
 .section-tab[aria-pressed="true"] { background: var(--accent-fill); color: var(--on-accent); border-color: var(--accent-fill); font-weight: 600; }
 .section-tab .mono { color: inherit; opacity: 0.75; margin-left: 0.3rem; }
 .section-tab .loop-mark { margin-left: 0.3rem; }
@@ -547,19 +635,19 @@ a.hdr-btn { transition: background-color 120ms ease; }
 .fretboard-bar { position: relative; flex-shrink: 0; margin-bottom: 0.4rem; }
 .fretboard-scroll { width: 100%; overflow-x: auto; }
 .fretboard-svg { display: block; width: 100%; min-width: 720px; height: auto; user-select: none; }
-.fretboard-tuning { position: absolute; top: 0; right: 2px; }
+.fretboard-tuning { letter-spacing: .05em; padding: .3rem .5rem; }
 
-.score-scroll { position: relative; isolation: isolate; flex: 1 1 0; min-height: 240px; overflow: auto; border-radius: var(--radius-sm); background: var(--surface); border: 1px solid var(--border); }
+.score-scroll { position: relative; isolation: isolate; flex: 1 1 0; min-height: 130px; overflow: auto; border-radius: var(--radius-sm); background: var(--score); border: 1px solid var(--border); }
 .score-host { min-height: 100%; }
 .score-overlay { position: absolute; inset: 0; z-index: 5; display: none; flex-direction: column; align-items: center; justify-content: center; gap: 0.6rem; background: var(--surface); color: var(--muted); font-size: var(--t-sm); text-align: center; padding: 1.5rem; }
 .score-overlay.is-visible { display: flex; }
 .score-overlay h3 { margin: 0; color: var(--text); font-size: var(--t-lg); }
 .score-overlay p { margin: 0; max-width: 54ch; }
 
-.at-cursor-bar { background: color-mix(in srgb, var(--note-now) 9%, transparent); }
-.at-cursor-beat { background: var(--note-now); width: 3px; }
-.at-selection div { background: rgba(218, 112, 44, 0.2); }
-.at-highlight * { fill: var(--note-now); stroke: var(--note-now); }
+.at-cursor-bar { background: color-mix(in srgb, var(--cursor) 12%, transparent); }
+.at-cursor-beat { background: var(--cursor); width: 3px; }
+.at-selection div { background: color-mix(in srgb, var(--accent) 25%, transparent); }
+.at-highlight * { fill: var(--cursor); stroke: var(--cursor); }
 
 .fb-legend { display: inline-flex; align-items: center; gap: 0.35rem; font-size: var(--t-xs); color: var(--muted); margin-right: 0.35rem; white-space: nowrap; }
 .fb-legend .lg { width: 10px; height: 10px; border-radius: 50%; flex-shrink: 0; }
@@ -573,14 +661,16 @@ a.hdr-btn { transition: background-color 120ms ease; }
   position: fixed; left: 0; right: 0; bottom: 0; z-index: 40;
   height: var(--transport-h);
   display: grid; grid-template-columns: 1fr auto 1fr; align-items: center;
-  gap: 1rem; padding: 0 1rem;
-  background: var(--surface);
+  gap: 1rem; padding: 0 1.2rem;
+  background: linear-gradient(#ffffff08, #0001), var(--surface);
+  border-top: 1px solid var(--hardware);
+  box-shadow: inset 0 4px 0 #0002;
 }
 .progress-line { position: absolute; left: 0; right: 0; top: 0; height: 3px; background: var(--border); pointer-events: none; }
 .progress-line span { display: block; height: 100%; width: 0; background: var(--accent); }
 
 .transport-left { display: flex; align-items: center; min-width: 0; }
-.readout-well { display: inline-flex; align-items: center; height: 40px; padding: 0 0.85rem; border-radius: var(--radius-md); background: var(--bg); font-size: 0.9375rem; min-width: 0; }
+.readout-well { display: inline-flex; align-items: center; height: 46px; padding: 0 0.85rem; border-radius: var(--radius-md); background: var(--bg); font-size: 0.9375rem; min-width: 0; }
 .readout-pos { display: inline-flex; align-items: center; gap: 0.45rem; white-space: nowrap; }
 .readout-pos[hidden] { display: none; }
 .readout-label { font-size: var(--t-xs); color: var(--muted); }
@@ -589,7 +679,7 @@ a.hdr-btn { transition: background-color 120ms ease; }
 .readout-status { font-size: var(--t-xs); color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .readout-status.is-error { color: var(--error); }
 
-.transport-cluster { display: grid; grid-template-columns: 1fr 48px 1fr; align-items: center; gap: 0.5rem; }
+.transport-cluster { display: grid; grid-template-columns: 1fr 56px 1fr; align-items: center; gap: 0.5rem; }
 .cluster-side { display: flex; gap: 0.4rem; }
 .cluster-left { justify-content: flex-end; }
 .cluster-right { justify-content: flex-start; }
@@ -600,7 +690,7 @@ a.hdr-btn { transition: background-color 120ms ease; }
 .tp-btn[aria-disabled="true"], .play-btn[aria-disabled="true"] { cursor: not-allowed; }
 .tp-btn[aria-disabled="true"] { color: var(--muted); opacity: 0.6; }
 
-.play-btn { position: relative; width: 48px; height: 48px; padding: 0; border-radius: 50%; background: var(--accent-fill); color: var(--on-accent); }
+.play-btn { position: relative; width: 56px; height: 56px; padding: 0; border-radius: 50%; background: var(--accent-fill); color: var(--on-accent); }
 .play-btn:hover:not([aria-disabled="true"]) { filter: brightness(1.08); }
 .play-btn:focus-visible { outline-offset: 3px; }
 .play-btn[aria-disabled="true"] { background: var(--surface-alt); color: var(--muted); }
@@ -616,7 +706,7 @@ a.hdr-btn { transition: background-color 120ms ease; }
 
 .transport-right { display: flex; align-items: center; justify-content: flex-end; gap: 0.45rem; min-width: 0; }
 .speed-control { display: inline-flex; align-items: center; gap: 0.5rem; font-size: var(--t-xs); color: var(--muted); }
-.speed-control input[type="range"] { width: 160px; accent-color: var(--accent-fill); }
+.speed-control input[type="range"] { width: clamp(88px, 10vw, 160px); accent-color: var(--accent-fill); }
 .speed-value { color: var(--text); font-weight: 600; min-width: 4ch; text-align: right; }
 .tb-glyph { display: none; }
 
@@ -626,12 +716,10 @@ a.hdr-btn { transition: background-color 120ms ease; }
 .tips-list { margin: 0.25rem 0 0; padding-left: 1.1rem; font-size: var(--t-sm); color: var(--text); display: grid; gap: 0.35rem; }
 
 /* ---------- Narrow screens ---------- */
-@media (max-width: 1180px) {
-  .panels-row { grid-template-columns: minmax(0, 1fr); }
-}
+
 
 @media (max-width: 980px) {
-  :root { --transport-h: calc(92px + env(safe-area-inset-bottom)); }
+  :root { --transport-h: calc(104px + env(safe-area-inset-bottom)); }
   .app-shell, .app-shell.is-rail { grid-template-columns: minmax(0, 1fr); }
   .sidebar, .sidebar.is-rail {
     position: fixed; top: 0; bottom: 0; left: 0; width: min(320px, 88vw); height: 100dvh;
@@ -642,18 +730,20 @@ a.hdr-btn { transition: background-color 120ms ease; }
   #sidebarToggle { display: none; }
   .mobile-only { display: inline-flex; }
   .workspace { padding: 0.6rem 0.65rem; gap: 0.6rem; }
-  .song-header { align-items: flex-start; flex-wrap: wrap; }
-  .song-heading-group { flex-basis: calc(100% - 52px); }
-  .header-actions { width: 100%; }
+  .song-header { gap: 0.4rem; }
+  .song-title { font-size: 1.28rem; }
+  .song-artist { display: none; }
+  .song-meta { font-size: var(--t-xs); }
+  #openDrawerBtn { width: 40px; height: 40px; }
   .fold-summary { display: none; }
-  .fb-legend { display: none; }
+  .fb-legend, .fretboard-tuning { display: none; }
   .score-panel { min-height: 480px; padding: 0.45rem 0.55rem 0.55rem; }
-  .fretboard-svg { min-width: 560px; }
+  .fretboard-svg { min-width: 840px; }
 
   .transport-bar {
     grid-template-columns: 1fr auto 1fr;
-    grid-template-rows: 36px 56px;
-    gap: 0 0.5rem; padding: 0 0.6rem env(safe-area-inset-bottom);
+    grid-template-rows: 40px 58px;
+    gap: 0 0.5rem; padding: 5px 0.6rem calc(1px + env(safe-area-inset-bottom));
   }
   .transport-left { grid-column: 1 / 3; grid-row: 1; }
   .transport-right { display: contents; }
@@ -661,8 +751,9 @@ a.hdr-btn { transition: background-color 120ms ease; }
   .speed-control input[type="range"] { width: 110px; }
   .speed-control label { display: none; }
   .transport-center { grid-column: 1 / -1; grid-row: 2; justify-self: center; }
-  .transport-cluster { gap: 0.35rem; }
+  .transport-cluster { gap: 0.35rem; grid-template-columns: 1fr 46px 1fr; }
   .cluster-side { gap: 0.35rem; }
+  .play-btn { width: 46px; height: 46px; }
   .tp-btn { width: 38px; height: 38px; }
   #countInToggleBtn { grid-column: 1; grid-row: 2; justify-self: start; }
   #clickToggleBtn { grid-column: 3; grid-row: 2; justify-self: end; }
@@ -670,12 +761,149 @@ a.hdr-btn { transition: background-color 120ms ease; }
   .transport-bar .tb-glyph { display: inline-flex; align-items: center; font-size: 0.6875rem; font-weight: 700; letter-spacing: 0.02em; }
   .transport-bar .tb-btn { height: 36px; padding: 0 0.5rem; gap: 0.3rem; }
   .tp-divider { display: none; }
-  .readout-well { height: 30px; padding: 0 0.6rem; font-size: var(--t-sm); }
+  .readout-well { height: 32px; padding: 0 0.6rem; font-size: var(--t-sm); }
   .cluster-left, .cluster-right { min-width: 0; }
 }
 
 @media (prefers-reduced-motion: reduce) {
   .tp-btn:active, .play-btn:active { transform: none; }
+}
+
+
+.sidebar { background: color-mix(in srgb, var(--surface) 62%, var(--bg)); }
+.load-block { padding: 1rem; gap: .5rem; }
+.sidebar-controls { padding: .75rem 1rem; }
+.load-btn { height: 40px; }
+#openFolderBtn { background: var(--accent); color: var(--on-accent); font-weight: 700; }
+#openFolderBtn:hover { filter: brightness(1.08); }
+#themeToggleBtn svg:first-child, .fold-btn svg:nth-child(2) { color: var(--accent); }
+.hdr-btn, .tb-btn, .tp-btn, .load-btn, .chip-btn, .section-tab {
+  border-radius: var(--knob-radius);
+  box-shadow: inset 0 1px 0 #ffffff21, 0 2px 1px #0002;
+}
+.tb-btn, .hdr-btn, .tp-btn { border: 1px solid color-mix(in srgb, var(--muted) 52%, var(--surface)); }
+.lamp-toggle[aria-pressed="true"], #focusBtn[aria-pressed="true"] { color: var(--accent); border-color: var(--accent); }
+.lamp-toggle[aria-pressed="true"] .lamp { box-shadow: 0 0 6px color-mix(in srgb, var(--accent) 65%, transparent); }
+#themeDialog, #filesDialog { width: min(410px, calc(100vw - 2rem)); }
+#filesDialog .hdr-btn { justify-content: center; min-height: 42px; font-size: var(--t-sm); }
+.mode-options { display: flex; gap: .4rem; }
+.mode-options button { flex: 1; gap: .4rem; color: var(--muted); }
+.mode-options button[aria-pressed="true"] { background: var(--accent); color: var(--on-accent); }
+.theme-options { display: grid; gap: .5rem; }
+.theme-options button {
+  display: grid; grid-template-columns: 6rem 1fr 1.2rem; gap: .15rem .75rem; text-align: left;
+  min-height: 60px; background: var(--bg); color: var(--text); font-size: var(--t-xs);
+  border: 1px solid var(--border); border-radius: var(--knob-radius); padding: .6rem;
+}
+.theme-options button strong { align-self: end; font-size: var(--t-base); }
+.theme-options button span { grid-area: 2 / 2; align-self: start; }
+.theme-options button::before {
+  content: ""; grid-row: 1 / 3; height: 36px;
+  background: repeating-linear-gradient(transparent 0 2px, #eeebd1 2px 3px, #100a0566 3px 4px, transparent 4px 6px),
+    radial-gradient(circle, var(--accent) 0 3px, transparent 4px),
+    repeating-linear-gradient(90deg, transparent 0 28px, #bdb8ab 28px 30px), var(--fretboard-wood);
+  border-block: 1px solid var(--hardware);
+}
+.theme-options button[aria-pressed="true"], .theme-options button:hover { border-color: var(--accent); }
+.theme-options button[aria-pressed="true"]::after {
+  content: "✓"; grid-column: 3; grid-row: 1 / 3; font-size: var(--t-lg); color: var(--accent);
+}
+.theme-options button:focus-visible { outline-offset: -4px; }
+.inlay { fill: url(#pearl); stroke: #33201188; stroke-width: .8; }
+.inlay > * { display: none; }
+[data-theme="vintage"] .dot, [data-theme="metal"] .shark, [data-theme="grunge"] .diamond,
+[data-theme="rock"] .block, [data-theme="pop"] .star { display: inline; }
+[data-theme="pop"] .inlay { fill: #493c34; }
+.fretboard-bar { margin: 0; }
+.fretboard-scroll { scrollbar-width: thin; }
+.fretboard-svg { margin-inline: auto; max-width: 1360px; }
+.score-toolbar-left { flex-wrap: wrap; }
+.score-toolbar-right { margin-left: auto; }
+.panel-title { font-size: var(--t-base); }
+.phrase-bar { display: flex; align-items: center; gap: .45rem; margin: .4rem 0 .6rem; }
+#loopBtn { margin-left: auto; flex: none; }
+.loop-status { height: auto; min-height: 30px; }
+#loopText { max-width: 26ch; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+.fb-legend .lg-now { background: var(--cursor); }
+.fb-legend .lg-next { border-color: var(--accent); }
+.fb-legend .lg-past { border-color: var(--muted); }
+.readout-well {
+  color: #ffdfa1; background: #111816; border: 1px solid #867960;
+  box-shadow: inset 0 3px 6px #0009, 0 1px 0 #ffffff38;
+}
+.readout-value { color: #fff1d2; }
+.readout-label, .readout-status { color: #cfc8b7; }
+.readout-status.is-error { color: #ffb5a3; }
+.tempo { font-size: var(--t-xs); margin-right: .5rem; }
+#tempoReadout { font-size: var(--t-lg); font-weight: 700; }
+.play-btn {
+  background-image: linear-gradient(#ffffff35, transparent 45%, #0002);
+  border: 2px solid #0004;
+  box-shadow: inset 0 2px 1px #ffffff8a, inset 0 -3px 2px #0003, 0 0 0 3px #141715, 0 0 0 4px var(--hardware), 0 5px 6px #0005;
+}
+.speed-control input { cursor: pointer; }
+.speed-control input::-webkit-slider-thumb { box-shadow: 0 0 0 2px var(--hardware), 0 2px 4px #0006; border-radius: 50%; }
+.speed-value { color: var(--accent); }
+
+.app-shell.is-focused { grid-template-columns: minmax(0, 1fr); }
+.is-focused .sidebar, .is-focused .song-header, .is-focused .panels-row, .is-focused .panel-title,
+.is-focused .fb-legend, .is-focused .fretboard-tuning, .is-focused .toolbar-label, .is-focused #viewSelect { display: none; }
+.is-focused .workspace { padding: 0; }
+.is-focused .score-panel { min-height: 0; border: 0; border-radius: 0; }
+.is-focused .fretboard-svg { min-width: 1040px; max-width: min(1600px, 152vh); }
+.is-focused .score-scroll { min-height: 110px; }
+.is-focused .score-toolbar-left:has(.loop-status[hidden]) { display: none; }
+@media (max-width: 1230px) {
+  .fb-legend, .tempo { display: none; }
+  .speed-control label { display: none; }
+  .transport-right { gap: .35rem; }
+}
+@media (max-width: 640px) {
+  .toolbar-label, .score-toolbar .panel-title, .readout-label { display: none; }
+  .score-toolbar-left:has(.loop-status[hidden]) { display: none; }
+  .score-toolbar-right { width: 100%; justify-content: space-between; gap: .3rem; }
+  .score-toolbar .select-input, .tb-btn { padding-inline: .45rem; height: 38px; }
+  .score-toolbar .select-input { min-width: 0; }
+  .is-focused .score-toolbar-right { width: auto; }
+  .is-focused .score-toolbar-left { flex: 1; }
+  #loopText { max-width: 30vw; }
+  .readout-well { padding-inline: .4rem; }
+  .readout-pos { gap: .3rem; }
+  .speed-control input[type="range"] { width: 24vw; }
+  .score-panel { min-height: 410px; }
+  .transport-bar { column-gap: .25rem; padding-inline: .35rem; }
+  .transport-cluster { gap: .2rem; }
+  .cluster-side { gap: .2rem; }
+  .tp-btn { width: 34px; }
+  .transport-bar .tb-btn { padding-inline: .3rem; }
+}
+@media (max-width: 380px) {
+  .is-focused .score-toolbar-left { display: none; }
+}
+@media (max-height: 550px) and (orientation: landscape) {
+  :root { --transport-h: calc(56px + env(safe-area-inset-bottom)); }
+  .transport-bar { display: flex; justify-content: space-between; gap: .4rem; padding: 0 .75rem env(safe-area-inset-bottom); }
+  .transport-right { display: flex; }
+  .transport-bar .tb-btn, .transport-bar .tp-divider, .tempo, .speed-control label { display: none; }
+  .transport-bar .play-btn { width: 40px; height: 40px; }
+  .speed-control input[type="range"] { width: 15vw; }
+  .app-shell:not(.is-focused) .workspace:has(#instrumentsBody[hidden]) {
+    display: grid; grid-template-columns: minmax(0, 1fr) auto; grid-template-rows: auto 1fr;
+    align-items: center; gap: .35rem; padding-block: .25rem;
+  }
+  .fold-summary, .score-toolbar-left, .toolbar-label, .fretboard-tuning, .fb-legend { display: none; }
+  .score-panel {
+    display: grid; grid-column: 1 / -1; grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-rows: 42px auto 1fr; align-self: stretch; min-height: 310px; padding-block: 2px;
+  }
+  .score-toolbar { grid-area: 1 / 2; margin-left: .45rem; }
+  .phrase-bar { grid-area: 1 / 1; margin: 0; }
+  .fretboard-bar, .score-scroll { grid-column: 1 / -1; min-width: 0; }
+  .fretboard-svg, .is-focused .fretboard-svg { min-width: 690px; width: 690px; }
+  .score-scroll, .is-focused .score-scroll { min-height: 84px; }
+}
+@media (max-height: 350px) and (orientation: landscape) {
+  .fretboard-svg, .is-focused .fretboard-svg { min-width: 600px; width: 600px; }
 }
 
 </style>
@@ -691,15 +919,33 @@ a.hdr-btn { transition: background-color 120ms ease; }
       <button type="button" class="btn-ghost btn-icon" id="sidebarToggle" aria-expanded="true" aria-controls="sidebarBody" aria-label="Hide song list" title="Hide song list">
         <svg class="icon-fold" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M9.5 3.5 5 8l4.5 4.5M13 3.5 8.5 8l4.5 4.5"/></svg>
       </button>
-      <span class="brand-title sidebar-label">Guitar Puuro</span>
-      <span class="brand-actions">
-        <button type="button" class="btn-ghost btn-icon" id="shortcutsBtn" aria-label="Keyboard shortcuts and tips" title="Shortcuts and tips (?)">
-          <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="1.5" y="3.5" width="13" height="9" rx="1.5"/><path d="M4 6.5h1M7 6.5h2M11 6.5h1M5 9.5h6"/></svg>
-        </button>
-        <button type="button" class="btn-ghost btn-icon" id="themeToggleBtn" aria-label="Switch light or dark mode" title="Light / dark">
-          <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M13.2 10.3A5.5 5.5 0 0 1 5.7 2.8a5.5 5.5 0 1 0 7.5 7.5Z"/></svg>
-        </button>
-      </span>
+      <div class="brand-mark" role="img" aria-label="Guitar Puuro">
+        <svg class="bowl" viewBox="0 0 100 88" fill="none" aria-hidden="true">
+          <g id="puuroBowl">
+            <g stroke="currentColor" stroke-width="3.3" stroke-linecap="round">
+              <path d="M29 26C37 18 16 17 32 6M47 24C57 13 36 15 51 2M63 22C70 15 58 13 67 8"/>
+            </g>
+            <path fill="var(--accent)" d="M5 38Q6 27 46 27T89 38Q88 66 61 76L62 81Q47 88 32 81L33 76Q9 67 5 38Z"/>
+            <path fill="var(--bg)" d="M9 38C10 27 84 27 85 38S9 49 9 38"/>
+            <path fill="currentColor" d="M13 38Q29 24 50 32Q65 28 81 38Q50 49 13 38"/>
+            <path fill="var(--bg)" d="M12 44Q48 56 85 44Q54 61 12 44M25 63Q43 74 68 66Q53 77 25 63"/>
+            <path fill="var(--accent)" stroke="var(--bg)" stroke-width="3.5" d="M64 28C65 20 91 13 96 19C101 26 91 47 85 50C78 52 64 34 64 28Z"/>
+            <path stroke="var(--bg)" stroke-width="2.5" stroke-linecap="round" d="M72 28Q78 23 89 23"/>
+            <path stroke="var(--bg)" stroke-width="1.2" d="M16 34.5L72 36M13 36L74 37.7M12 37.5L76 39.4M12 39L78 41.1M15 40.5L79 42.8M19 42L77 44.5"/>
+          </g>
+        </svg>
+        <svg class="wordmark sidebar-label" viewBox="0 0 259 60" fill="none" aria-hidden="true">
+          <g transform="translate(12 5) skewX(-15)" stroke="currentColor" stroke-width="5.7" stroke-linejoin="round" stroke-linecap="round">
+            <path d="M29 13C34 -4 4 1 4 26C4 45 26 37 27 21M18 22L30 21M28 22L26 37"/>
+            <path d="M38 19V31C38 42 50 35 51 21V19L51 34Q52 39 58 34M61 19V33Q61 40 70 33M61 10V9M74 10L73 32Q73 40 83 32M68 19L80 18"/>
+            <path d="M97 22C92 14 82 20 83 31C84 41 96 37 97 24M98 19V32Q98 39 105 34M108 19V36M108 31Q111 16 120 20"/>
+            <path d="M138 9L138 38M130 9C143 -1 165 1 160 15C158 22 149 25 138 24"/>
+            <path d="M166 19V32C166 41 178 37 179 22V19L179 33Q179 39 186 34M189 19V32C189 42 201 36 201 21V19L201 32Q201 39 208 33M210 19V36M210 29Q213 16 221 20"/>
+          </g>
+          <path transform="translate(19 0)" d="M220 24C205 23 201 43 213 42C224 42 229 20 218 24Q219 34 235 26" stroke="currentColor" stroke-width="5.7" stroke-linecap="round"/>
+          <path fill="var(--accent)" d="M6 54Q70 39 199 49Q105 47 20 58Z"/>
+        </svg>
+      </div>
     </div>
 
     <div class="load-block">
@@ -731,6 +977,10 @@ a.hdr-btn { transition: background-color 120ms ease; }
         <ul class="song-list" id="songList"></ul>
       </nav>
     </div>
+    <button type="button" class="btn-ghost library-help" id="shortcutsBtn" aria-label="Shortcuts and tips" title="Shortcuts and tips (?)">
+      <svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="10" cy="10" r="8"/><path d="M7.5 7.5a2.5 2.5 0 1 1 4 2L10 11v1M10 13.5V15"/></svg>
+      <span class="sidebar-label">Shortcuts and tips</span><kbd class="sidebar-label">?</kbd>
+    </button>
   </aside>
 
   <main class="workspace" id="main-workspace">
@@ -747,16 +997,16 @@ a.hdr-btn { transition: background-color 120ms ease; }
         <p class="song-meta" id="songMeta"></p>
       </div>
       <div class="header-actions">
-        <button type="button" class="hdr-btn" id="exportMidiBtn" aria-label="Export MIDI" title="Export MIDI">
-          <svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M8 2.5V11M4.5 7.5 8 11l3.5-3.5M2.5 10.5v3h11v-3"/></svg>
-          <span class="hdr-label">Export MIDI</span>
+        <button type="button" class="hdr-btn" id="filesBtn" aria-label="Song files and links" aria-haspopup="dialog" title="Song files and links">
+          <svg width="17" height="17" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg>
+          <span class="hdr-label">Song files</span>
         </button>
-        <a class="hdr-btn" id="downloadGpLink" href="#" download aria-label="Download GP file" title="Download GP file">
-          <svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M8 2.5V11M4.5 7.5 8 11l3.5-3.5M2.5 10.5v3h11v-3"/></svg>
-          <span class="hdr-label">Download GP</span>
-        </a>
-        <a class="hdr-btn video-link" id="lessonLink" target="_blank" rel="noopener noreferrer" aria-label="YouTube lesson (opens in a new tab)" hidden>YouTube lesson</a>
-        <a class="hdr-btn video-link" id="backingTrackLink" target="_blank" rel="noopener noreferrer" aria-label="YouTube backing track (opens in a new tab)" hidden>Backing track</a>
+        <button type="button" class="hdr-btn" id="themeToggleBtn" aria-label="Appearance" title="Appearance" aria-haspopup="dialog">
+          <svg width="20" height="20" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none" aria-hidden="true"><path d="M3 7C3 2 21 2 21 7S15 21 12 21 3 12 3 7ZM7 8Q12 6 17 8"/></svg>
+          <svg class="mobile-bowl" viewBox="0 0 100 88" fill="none" aria-hidden="true"><use href="#puuroBowl"/></svg>
+          <span class="hdr-label" id="themeName">Vintage</span>
+          <svg width="14" height="14" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+        </button>
       </div>
     </header>
 
@@ -765,6 +1015,7 @@ a.hdr-btn { transition: background-color 120ms ease; }
         <h2 class="fold-head">
           <button type="button" class="fold-btn" id="instrumentsFoldBtn" aria-expanded="false" aria-controls="instrumentsBody">
             <svg class="fold-chevron" width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4.5 2.5 8 6l-3.5 3.5"/></svg>
+            <svg width="17" height="17" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none" aria-hidden="true"><path d="M3 6h4m4 0h10M3 12h10m4 0h4M3 18h6m4 0h8M7 4h4v4H7zM13 10h4v4h-4zM9 16h4v4H9z"/></svg>
             <span class="fold-title">Instruments</span>
             <span class="fold-summary" id="instrumentsSummary"></span>
           </button>
@@ -792,25 +1043,34 @@ a.hdr-btn { transition: background-color 120ms ease; }
           </span>
         </div>
         <div class="score-toolbar-right">
+          <span class="tuning-tag fretboard-tuning" id="fretTuningBadge">E A D G B E</span>
           <span class="fb-legend" aria-hidden="true"><span class="lg lg-now"></span><span>Now</span><span class="lg lg-next"></span><span>Next</span><span class="lg lg-past"></span><span>Past</span></span>
           <label for="viewSelect" class="toolbar-label">View</label>
           <select id="viewSelect" class="select-input">
             <option value="Tab">Tab only</option>
             <option value="ScoreTab">Notes + tab</option>
           </select>
-          <button type="button" class="tb-btn lamp-toggle" id="followBtn" aria-pressed="true" title="Scroll the tab with playback"><span class="lamp" aria-hidden="true"></span>Follow</button>
+          <button type="button" class="tb-btn lamp-toggle" id="followBtn" aria-pressed="true" title="Follow the current bar and active frets"><span class="lamp" aria-hidden="true"></span>Follow</button>
+          <button type="button" class="tb-btn" id="focusBtn" aria-keyshortcuts="F" aria-pressed="false" title="Focus mode (F)">
+            <svg width="17" height="17" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none" aria-hidden="true"><path d="M9 4H4v5m11-5h5v5M4 15v5h5m6 0h5v-5"/></svg>
+            <span>Focus</span>
+          </button>
         </div>
       </div>
-
-      <div class="section-tabs" id="sectionTabs" role="toolbar" aria-label="Song sections: Enter jumps, Shift+Enter or double-click loops" hidden></div>
 
       <div class="fretboard-bar">
         <div class="fretboard-scroll">
-          <svg id="fretboardSvg" class="fretboard-svg" viewBox="0 0 1040 185" role="img" aria-label="Fretboard: the green note is playing now, orange rings are coming next and fade with distance, gray rings were just played"></svg>
+          <svg id="fretboardSvg" class="fretboard-svg" viewBox="0 0 1040 185" role="img" aria-label="Fretboard. Filled notes are playing, numbered rings come next and empty rings have just played."></svg>
         </div>
-        <span class="tuning-tag fretboard-tuning" id="fretTuningBadge">E A D G B E</span>
+
       </div>
 
+      <div class="phrase-bar">
+        <div class="section-tabs" id="sectionTabs" role="toolbar" aria-label="Song sections: Enter jumps, Shift+Enter or double-click loops" hidden></div>
+        <button type="button" class="tb-btn lamp-toggle" id="loopBtn" aria-pressed="false" title="Loop current section or song">
+          <span class="lamp" aria-hidden="true"></span><svg width="16" height="16" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none" aria-hidden="true"><path d="M18 3l3 3-3 3M3 11v-1a4 4 0 0 1 4-4h14M6 21l-3-3 3-3m15-2v1a4 4 0 0 1-4 4H3"/></svg> Loop
+        </button>
+      </div>
       <div class="score-scroll" id="scoreScroll">
         <div class="score-overlay" id="scoreOverlay" role="status"></div>
         <div class="score-host" id="scoreHost"></div>
@@ -827,6 +1087,7 @@ a.hdr-btn { transition: background-color 120ms ease; }
   <div class="transport-left">
     <div class="readout-well" id="readoutWell" aria-describedby="soundStatus">
       <span class="readout-pos" id="readoutPos">
+        <span class="tempo"><span class="mono" id="tempoReadout">–</span> BPM</span>
         <span class="readout-label">Bar</span>
         <span class="mono readout-value" id="barReadout">–</span>
         <span class="readout-sep" aria-hidden="true"></span>
@@ -871,6 +1132,49 @@ a.hdr-btn { transition: background-color 120ms ease; }
 </footer>
 <p class="sr-only" id="soundStatus" role="status"></p>
 
+<dialog class="studio-dialog" id="filesDialog" aria-labelledby="filesTitle">
+  <div class="dialog-inner">
+    <div class="dialog-head">
+      <h2 id="filesTitle">Song files and links</h2>
+      <form method="dialog"><button class="btn-ghost btn-icon" aria-label="Close"><svg width="17" height="17" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none" aria-hidden="true"><path d="M5 5l14 14M5 19 19 5"/></svg></button></form>
+    </div>
+    <div class="dialog-body">
+        <button type="button" class="hdr-btn" id="exportMidiBtn" aria-label="Export MIDI" title="Export MIDI">
+          <svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M8 2.5V11M4.5 7.5 8 11l3.5-3.5M2.5 10.5v3h11v-3"/></svg>
+          <span class="hdr-label">Export MIDI</span>
+        </button>
+        <a class="hdr-btn" id="downloadGpLink" href="#" download aria-label="Download GP file" title="Download GP file">
+          <svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M8 2.5V11M4.5 7.5 8 11l3.5-3.5M2.5 10.5v3h11v-3"/></svg>
+          <span class="hdr-label">Download GP</span>
+        </a>
+        <a class="hdr-btn video-link" id="lessonLink" target="_blank" rel="noopener noreferrer" aria-label="YouTube lesson (opens in a new tab)" hidden>YouTube lesson</a>
+        <a class="hdr-btn video-link" id="backingTrackLink" target="_blank" rel="noopener noreferrer" aria-label="YouTube backing track (opens in a new tab)" hidden>Backing track</a>
+    </div>
+  </div>
+</dialog>
+
+<dialog class="studio-dialog" id="themeDialog" aria-labelledby="themeTitle">
+  <div class="dialog-inner">
+    <div class="dialog-head">
+      <h2 id="themeTitle">Appearance</h2>
+      <form method="dialog"><button class="btn-ghost btn-icon" aria-label="Close"><svg width="17" height="17" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none" aria-hidden="true"><path d="M5 5l14 14M5 19 19 5"/></svg></button></form>
+    </div>
+    <div class="dialog-body">
+      <div class="mode-options" role="group" aria-label="Brightness">
+        <button type="button" value="dark" aria-pressed="true"><svg width="17" height="17" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none" aria-hidden="true"><path d="M21 13A9 9 0 0 1 11 3a9 9 0 1 0 10 10Z"/></svg> Dark</button>
+        <button type="button" value="light" aria-pressed="false"><svg width="17" height="17" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none" aria-hidden="true"><path d="M17 12a5 5 0 1 1-10 0 5 5 0 1 1 10 0M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1 1m12 12 1 1M5 19l1-1M18 6l1-1"/></svg> Light</button>
+      </div>
+      <div class="theme-options" role="group" aria-label="Guitar finish">
+        <button type="button" data-theme="vintage" aria-pressed="false"><strong>Vintage</strong><span>Rosewood</span></button>
+        <button type="button" data-theme="metal" aria-pressed="false"><strong>Metal</strong><span>Ebony</span></button>
+        <button type="button" data-theme="grunge" aria-pressed="false"><strong>Grunge</strong><span>Weathered walnut</span></button>
+        <button type="button" data-theme="rock" aria-pressed="false"><strong>Rock</strong><span>Mahogany</span></button>
+        <button type="button" data-theme="pop" aria-pressed="false"><strong>Pop</strong><span>Maple</span></button>
+      </div>
+    </div>
+  </div>
+</dialog>
+
 <dialog class="studio-dialog" id="shortcutsDialog" aria-labelledby="shortcutsTitle">
   <div class="dialog-inner">
     <div class="dialog-head">
@@ -884,11 +1188,14 @@ a.hdr-btn { transition: background-color 120ms ease; }
         <div class="kbd-row"><span>Previous / next section</span><kbd>Shift + ← / →</kbd></div>
         <div class="kbd-row"><span>Speed −5% / +5%</span><kbd>[ / ]</kbd></div>
         <div class="kbd-row"><span>Metronome click</span><kbd>M</kbd></div>
-        <div class="kbd-row"><span>Clear loop, then stop</span><kbd>Esc</kbd></div>
+        <div class="kbd-row"><span>Focus mode</span><kbd>F</kbd></div>
+        <div class="kbd-row"><span>Exit Focus, clear loop, then stop</span><kbd>Esc</kbd></div>
         <div class="kbd-row"><span>Previous / next song</span><kbd>↑ / ↓</kbd></div>
         <div class="kbd-row"><span>Loop a focused section</span><kbd>Shift + Enter</kbd></div>
       </div>
       <ul class="tips-list">
+        <li>Choose Focus to expand the neck and score. Follow keeps the current frets in sight.</li>
+        <li>Click Loop to repeat the current section, or the song if it has no sections.</li>
         <li>Click a note in the tab to jump there.</li>
         <li>Drag across notes to loop that part. Double-click a section name to loop the whole section.</li>
         <li>Open <strong>Instruments</strong> and click a name to show that instrument’s tab. <strong>M</strong> mutes it, <strong>S</strong> plays it alone.</li>
@@ -896,13 +1203,13 @@ a.hdr-btn { transition: background-color 120ms ease; }
       <details>
         <summary>Licenses and source</summary>
         <p>The Guitar Puuro application code, build script, and original Puuro Warm-up exercise are licensed under the GNU General Public License version 3 only (GPL-3.0-only), without warranty.</p>
-        <p>For the matching source and build instructions, open the <a href="https://github.com/akaraoglu/guitar_puuro/releases/tag/v1.0.0">Guitar Puuro v1.0.0 release</a> and choose <strong>Source code</strong> under Assets.</p>
+        <p>Local preview. The matching source is in the project folder with app.html and build.py.</p>
         <p><a href="https://github.com/akaraoglu/guitar_puuro">Guitar Puuro project repository</a></p>
         <pre style="white-space: pre-wrap">{{LICENSES}}</pre>
       </details>
     </div>
     <div class="dialog-foot">
-      <span style="font-size:var(--t-xs);color:var(--muted);">Shortcuts pause while a text field, slider or menu has focus.</span>
+      <span style="font-size:var(--t-xs);color:var(--muted);">Shortcuts pause in text fields and menus. F and Esc also work on sliders.</span>
       <button type="button" class="btn-primary" id="okShortcutsBtn">Done</button>
     </div>
   </div>
@@ -935,14 +1242,18 @@ const DEMO = {
   const LEAD_RE = /lead|solo/i;
   const GP_EXT = /\.(gp|gpx|gp5|gp4|gp3)$/i;
   const STEP_MS = 5000;
+  const shortLandscape = window.matchMedia('(max-height: 420px) and (orientation: landscape)');
   const mobileQuery = window.matchMedia('(max-width: 980px)');
 
   const saved = (() => { try { return JSON.parse(localStorage.getItem(STORAGE_KEY)) || {}; } catch { return {}; } })();
+  const finishes = [...document.querySelectorAll('.theme-options button')];
   const state = {
     song: DEMO,
     library: [],
     demoTrack: saved.trackChoice?.[1] ?? DEMO.defaultTrack,
-    themeMode: saved.themeMode || 'dark',
+    themeMode: saved.themeMode === 'light' ? 'light' : 'dark',
+    finish: finishes.some(b => b.dataset.theme === saved.finish) ? saved.finish : 'vintage',
+    focus: false,
     speedPct: saved.speedPct || 100,
     metronome: Boolean(saved.metronome),
     countIn: Boolean(saved.countIn),
@@ -968,7 +1279,7 @@ const DEMO = {
   function persist() {
     try {
       localStorage.setItem(STORAGE_KEY, JSON.stringify({
-        trackChoice: { 1: state.demoTrack }, themeMode: state.themeMode, speedPct: state.speedPct,
+        trackChoice: { 1: state.demoTrack }, themeMode: state.themeMode, finish: state.finish, speedPct: state.speedPct,
         metronome: state.metronome, countIn: state.countIn, follow: state.follow, view: state.view,
         sidebarRail: state.sidebarRail
       }));
@@ -1035,8 +1346,21 @@ const DEMO = {
   function themeColors() {
     const css = getComputedStyle(document.documentElement);
     const v = name => css.getPropertyValue(name).trim();
-    return { main: v('--text'), secondary: v('--muted'), staff: v('--border'), bar: v('--muted') };
+    return { main: v('--text'), secondary: v('--muted'), staff: v('--staff'), bar: v('--muted') };
   }
+
+  function scoreLayout() {
+    return shortLandscape.matches
+      ? { scale: 0.8, padding: [10, 4, 10, 4] }
+      : { scale: 1, padding: [35, 35, 35, 35] };
+  }
+
+  shortLandscape.addEventListener('change', () => {
+    if (!api) return;
+    Object.assign(api.settings.display, scoreLayout());
+    api.updateSettings();
+    if (api.score) api.render();
+  });
 
   function applyScoreColors() {
     if (!api) return;
@@ -1053,14 +1377,39 @@ const DEMO = {
     if (api.score) api.render();
   }
 
-  function applyTheme(mode) {
-    document.documentElement.classList.add('theme-switching');
-    state.themeMode = mode;
-    document.documentElement.dataset.mode = mode;
-    void document.documentElement.offsetWidth;
-    document.documentElement.classList.remove('theme-switching');
-    persist();
+  function applyTheme() {
+    const root = document.documentElement;
+    root.dataset.mode = state.themeMode;
+    root.dataset.theme = state.finish;
+    for (const b of finishes) {
+      const selected = b.dataset.theme === state.finish;
+      b.setAttribute('aria-pressed', String(selected));
+      if (selected) $('themeName').textContent = b.querySelector('strong').textContent;
+    }
+    for (const b of document.querySelectorAll('.mode-options button')) {
+      b.setAttribute('aria-pressed', String(b.value === state.themeMode));
+    }
+    const color = themeColors().main;
+    const icon = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48">
+      <rect width="48" height="48" rx="12" fill="${getComputedStyle(root).getPropertyValue('--bg').trim()}"/>
+      <path d="M14 18q4-3 0-6t1-6M23 17q4-3 0-6t1-6M32 18q4-3 0-6t1-6" fill="none" stroke="${color}" stroke-width="3"/>
+      <path fill="${color}" d="M5 22H43Q42 34 31 38V41H17V38Q6 34 5 22"/>
+    </svg>`;
+    document.querySelector('link[rel=icon]').href = 'data:image/svg+xml,' + encodeURIComponent(icon);
     applyScoreColors();
+  }
+
+  function toggleFocus() {
+    if (drawerOpen()) closeDrawer();
+    state.focus = !state.focus;
+    el.appShell.classList.toggle('is-focused', state.focus);
+    const button = $('focusBtn');
+    button.setAttribute('aria-pressed', String(state.focus));
+    button.querySelector('span').textContent = state.focus ? 'Exit focus' : 'Focus';
+    button.focus({ preventScroll: true });
+    if (state.focus) $('main-workspace').scrollTop = 0;
+    window.dispatchEvent(new Event('resize'));
+    scheduleFretboard();
   }
 
   // ---------- Score overlay ----------
@@ -1149,7 +1498,7 @@ const DEMO = {
         smuflFontSources: new Map([[alphaTab.FontFileFormat.Woff2, 'data:font/woff2;base64,{{BRAVURA_WOFF2}}']])
       },
       display: {
-        staveProfile: state.view, layoutMode: 'Page', scale: 1,
+        staveProfile: state.view, layoutMode: 'Page', ...scoreLayout(),
         resources: { mainGlyphColor: c.main, secondaryGlyphColor: c.secondary, staffLineColor: c.staff, barSeparatorColor: c.bar, barNumberColor: c.secondary, scoreInfoColor: c.main }
       },
       notation: {
@@ -1322,10 +1671,11 @@ const DEMO = {
       parts.push(`<strong>${score.masterBars.length}</strong> bars`);
       parts.push(`<strong>${score.tracks.length}</strong> tracks`);
     }
-    if (song.focus && song.focus.length) parts.push(`Focus: ${escapeHtml(song.focus.join(', '))}`);
-    if (song.source) parts.push(`Local file · ${escapeHtml(song.path)}`);
-    else parts.push('Original exercise');
-    el.songMeta.innerHTML = parts.join(' · ');
+    const extra = [];
+    if (song.focus && song.focus.length) extra.push(`Focus: ${escapeHtml(song.focus.join(', '))}`);
+    if (song.source) extra.push(`Local file · ${escapeHtml(song.path)}`);
+    else extra.push('Original exercise');
+    el.songMeta.innerHTML = parts.join(' · ') + `<span class="song-extra">${parts.length ? ' · ' : ''}${extra.join(' · ')}</span>`;
     el.songMeta.title = el.songMeta.textContent + (song.file ? ` · ${song.file}` : '');
   }
 
@@ -1446,8 +1796,8 @@ const DEMO = {
   }
 
   function loopSection(i) {
-    const sec = state.sections[i];
-    if (!api || !state.scoreReady || !sec) return;
+    if (!api || !state.scoreReady) return;
+    const sec = state.sections[i] || { name: 'Full song', index: 0, endIndex: api.score.masterBars.length - 1 };
     const startTick = barStartTick(sec.index);
     api.clearPlaybackRangeHighlight();
     api.playbackRange = { startTick, endTick: barEndTick(sec.endIndex) };
@@ -1495,6 +1845,9 @@ const DEMO = {
 
   function renderLoop() {
     const l = state.loop;
+    $('loopBtn').setAttribute('aria-pressed', String(Boolean(l)));
+    $('loopBtn').title = l ? 'Clear loop' : 'Loop current section or song';
+    $('loopBtn').setAttribute('aria-label', l ? `Loop, bars ${l.from}–${l.to}` : 'Loop');
     el.loopStatus.hidden = !l;
     if (l) el.loopText.textContent = `Loop · ${l.name ? `${l.name} · ` : ''}bars ${l.from}–${l.to}`;
     [...el.sectionTabs.children].forEach((b, i) => {
@@ -1509,7 +1862,11 @@ const DEMO = {
     state.activeSection = i;
     [...el.sectionTabs.children].forEach((b, j) => b.setAttribute('aria-pressed', String(j === i)));
     const active = el.sectionTabs.children[i];
-    if (active) active.scrollIntoView({ block: 'nearest', inline: 'nearest' });
+    if (!active) return;
+    const tab = active.getBoundingClientRect();
+    const strip = el.sectionTabs.getBoundingClientRect();
+    if (tab.left < strip.left) el.sectionTabs.scrollLeft += tab.left - strip.left;
+    else if (tab.right > strip.right) el.sectionTabs.scrollLeft += tab.right - strip.right;
   }
 
   // ---------- Playhead tick → bar readout and active section ----------
@@ -1522,7 +1879,7 @@ const DEMO = {
     const total = api.score.masterBars.length;
     el.barReadout.textContent = `${String(mbIndex + 1).padStart(String(total).length, '\u2007')} / ${total}`;
     const secIdx = state.sections.findIndex(s => mbIndex >= s.index && mbIndex <= s.endIndex);
-    if (secIdx !== -1 && secIdx !== state.activeSection) markActiveSection(secIdx);
+    if (secIdx !== state.activeSection) markActiveSection(secIdx);
   }
 
   function noteTech(n) {
@@ -1547,6 +1904,7 @@ const DEMO = {
     const t = tuning && tuning.length ? tuning : [64, 59, 55, 50, 45, 40];
     const nStr = t.length;
     fb.tuning = t;
+    neckScroll.scrollLeft = 0;
     fb.strGap = nStr > 1 ? Math.min(25.7, 128.5 / (nStr - 1)) : 25.7;
     const { frets, nutX, boardW, topY } = FB;
     const botY = topY + fb.strGap * (nStr - 1);
@@ -1555,23 +1913,57 @@ const DEMO = {
     fb.fretX = [nutX];
     weights.reduce((x, w) => { const nx = x + (w / total) * boardW; fb.fretX.push(nx); return nx; }, nutX);
 
-    const parts = [];
-    parts.push(`<rect x="${nutX}" y="${topY - 8}" width="${boardW}" height="${botY - topY + 16}" rx="3" fill="var(--fretboard-wood)" stroke="var(--border)"/>`);
-    parts.push(`<rect x="${nutX - 4}" y="${topY - 8}" width="4" height="${botY - topY + 16}" fill="var(--muted)" rx="1"/>`);
+    const y0 = topY - 9;
+    const height = botY - topY + 18;
+    const parts = [`<defs>
+      <linearGradient id="wire">
+        <stop stop-color="#534c41"/><stop offset=".24" stop-color="#fff6df"/><stop offset=".55" stop-color="var(--hardware)"/><stop offset="1" stop-color="#776d60"/>
+      </linearGradient>
+      <linearGradient id="neckShade" x2="0" y2="1">
+        <stop stop-opacity=".45"/><stop offset=".05" stop-opacity="0"/><stop offset=".45" stop-color="#ffdb9f" stop-opacity=".07"/>
+        <stop offset=".9" stop-opacity=".1"/><stop offset="1" stop-opacity=".42"/>
+      </linearGradient>
+      <pattern id="winding" width="2.4" height="5" patternUnits="userSpaceOnUse">
+        <rect width="2.4" height="5" fill="var(--hardware)"/><path d="M0 5 1 0" stroke="#372912" stroke-opacity=".58"/>
+      </pattern>
+      <radialGradient id="pearl" cx=".3" cy=".2" r=".95">
+        <stop stop-color="white"/><stop offset=".52" stop-color="var(--hardware)"/><stop offset="1" stop-color="#a0a498"/>
+      </radialGradient>
+      <filter id="grain" x="0" y="0" width="1" height="1" color-interpolation-filters="sRGB">
+        <feTurbulence type="fractalNoise" baseFrequency=".008 .39" numOctaves="3" seed="22"/>
+        <feColorMatrix type="saturate" values="0"/>
+        <feComponentTransfer><feFuncR type="linear" slope="3" intercept="-1"/><feFuncG type="linear" slope="3" intercept="-1"/><feFuncB type="linear" slope="3" intercept="-1"/></feComponentTransfer>
+      </filter>
+    </defs>
+    <g transform="translate(${nutX} ${y0})">
+      <rect width="${boardW}" height="${height}" fill="var(--fretboard-wood)"/>
+      <rect width="${boardW}" height="${height}" filter="url(#grain)" opacity=".29"/>
+      <rect width="${boardW}" height="${height}" fill="url(#neckShade)" stroke="var(--hardware)" stroke-width="2"/>
+      <rect x="-6" y="-1" width="7" height="${height + 2}" fill="url(#wire)" rx="1"/>
+    </g>`];
     const inlays = [3, 5, 7, 9, 12, 15, 17, 19, 21, 24];
     for (let f = 1; f <= frets; f++) {
       const x = fb.fretX[f].toFixed(1);
-      parts.push(`<line x1="${x}" y1="${topY - 8}" x2="${x}" y2="${botY + 8}" stroke="var(--fret-wire)" stroke-width="1.3"/>`);
+      parts.push(`<rect x="${x - 1.8}" y="${y0}" width="3.6" height="${height}" fill="url(#wire)"/>`);
       if (inlays.includes(f)) {
         const mid = fbX(f).toFixed(1);
         const ys = f % 12 === 0 ? [topY + (botY - topY) * 0.3, topY + (botY - topY) * 0.7] : [(topY + botY) / 2];
-        ys.forEach(y => parts.push(`<circle cx="${mid}" cy="${y.toFixed(1)}" r="4" fill="var(--inlay)"/>`));
+        for (const y of ys) {
+          parts.push(`<g class="inlay" transform="translate(${mid} ${y})">
+            <circle class="dot" r="5.3"/><path class="shark" d="M-9 6 9-7 4 6Z"/>
+            <path class="diamond" d="M-8 0 0-6 8 0 0 6Z"/><path class="block" d="M-7-5H7L5 5H-5Z"/>
+            <path class="star" d="M0-8Q1-1 8 0Q1 1 0 8Q-1 1-8 0Q-1-1 0-8"/>
+          </g>`);
+        }
         parts.push(`<text x="${mid}" y="${botY + 23}" text-anchor="middle" font-family="var(--font-mono)" font-size="11" fill="var(--muted)">${f}</text>`);
       }
     }
     for (let s = 1; s <= nStr; s++) {
       const y = fbY(s);
-      parts.push(`<line x1="${nutX}" y1="${y}" x2="${nutX + boardW}" y2="${y}" stroke="var(--string-wire)" stroke-width="${(0.8 + (s - 1) * (1.8 / nStr)).toFixed(2)}"/>`);
+      const weight = 1 + (s - 1) * 2 / nStr;
+      const wound = s > nStr / 2;
+      parts.push(`<path d="M${nutX} ${y + 1.4}h${boardW}" stroke="#120e09" stroke-width="${weight + 1}" opacity=".66"/>
+        <path d="M${nutX} ${y}h${boardW}" stroke="${wound ? 'url(#winding)' : '#f6f1db'}" stroke-width="${weight}"/>`);
       parts.push(`<text x="14" y="${y + 4}" text-anchor="middle" font-family="var(--font-mono)" font-size="11" font-weight="700" fill="var(--muted)">${midiName(t[s - 1])}</text>`);
     }
     parts.push('<g id="fbPath" fill="none" stroke="var(--note-next)" stroke-width="1.9" stroke-linecap="round"></g><g id="fbNotes"></g>');
@@ -1720,16 +2112,33 @@ const DEMO = {
         svg += `<circle cx="${x}" cy="${y}" r="8" fill="var(--fretboard-wood)" stroke="var(--note-past)" stroke-width="1.8" opacity="${pastOpacity(m.dt).toFixed(2)}"/>`;
       } else if (m.kind === 'next') {
         const o = nextOpacity(m.dt).toFixed(2);
-        svg += `<g opacity="${o}"><circle cx="${x}" cy="${y}" r="9" fill="var(--fretboard-wood)" stroke="var(--note-next)" stroke-width="2.4"/>`
-          + `<text x="${x}" y="${y + 3.8}" text-anchor="middle" font-family="var(--font-mono)" font-size="10.5" font-weight="700" fill="var(--note-next)">${m.fret}</text></g>`;
+        svg += `<g opacity="${o}"><circle cx="${x}" cy="${y}" r="10" fill="var(--fretboard-wood)" stroke="var(--note-next)" stroke-width="2.4"/>`
+          + `<text x="${x}" y="${y + 3.8}" text-anchor="middle" font-family="var(--font-mono)" font-size="12" font-weight="700" fill="var(--note-next)">${m.fret}</text></g>`;
       } else {
-        svg += `<circle cx="${x}" cy="${y}" r="10.5" fill="var(--note-now)" stroke="var(--fretboard-wood)" stroke-width="1.8"/>`
-          + `<text x="${x}" y="${y + 4}" text-anchor="middle" font-family="var(--font-mono)" font-size="11.5" font-weight="700" fill="var(--note-now-ink)">${m.fret}</text>`
-          + `<text x="${x}" y="${FB.topY - 13}" text-anchor="middle" font-family="var(--font-mono)" font-size="10.5" font-weight="700" fill="var(--note-now)">${midiName(fb.tuning[m.string - 1] + m.fret)}${m.tech ? ' ' + m.tech : ''}</text>`;
+        svg += `<circle cx="${x}" cy="${y}" r="11.5" fill="var(--note-now)" stroke="var(--fretboard-wood)" stroke-width="1.8"/>`
+          + `<text x="${x}" y="${y + 4}" text-anchor="middle" font-family="var(--font-mono)" font-size="13" font-weight="700" fill="var(--note-now-ink)">${m.fret}</text>`
+          + `<text x="${x}" y="${FB.topY - 13}" text-anchor="middle" font-family="var(--font-mono)" font-size="12" font-weight="700" fill="var(--cursor)">${midiName(fb.tuning[m.string - 1] + m.fret)}${m.tech ? ' ' + m.tech : ''}</text>`;
       }
     }
     fb.notesLayer.innerHTML = svg;
+    followFrets(nowNotes.filter(n => n.fret >= 0 && n.fret <= FB.frets));
   }
+
+  const neckScroll = el.fretboardSvg.parentElement;
+  function followFrets(notes) {
+    if (!state.follow || !notes.length || neckScroll.scrollWidth <= neckScroll.clientWidth) return;
+    const scale = el.fretboardSvg.clientWidth / 1040;
+    const positions = notes.map(n => fbX(n.fret) * scale);
+    const left = Math.min(...positions);
+    const right = Math.max(...positions);
+    const width = neckScroll.clientWidth;
+    const start = right - left > width - 36 ? right : left;
+    if (start < neckScroll.scrollLeft + 18 || right > neckScroll.scrollLeft + width - 18) {
+      neckScroll.scrollLeft = (start + right - width) / 2;
+    }
+  }
+
+  new ResizeObserver(scheduleFretboard).observe(neckScroll);
 
   // ---------- Song list ----------
   function filteredSongs() {
@@ -1882,6 +2291,7 @@ const DEMO = {
     el.playIcon.innerHTML = state.isPlaying
       ? '<rect x="4.5" y="3.5" width="3.8" height="13" rx="1"/><rect x="11.7" y="3.5" width="3.8" height="13" rx="1"/>'
       : '<path d="M6 3.8v12.4a.8.8 0 0 0 1.2.7l10-6.2a.8.8 0 0 0 0-1.4l-10-6.2A.8.8 0 0 0 6 3.8Z"/>';
+    $('loopBtn').disabled = !state.scoreReady;
     [el.stopBtn, el.backBtn, el.fwdBtn].forEach(b => b.setAttribute('aria-disabled', String(!state.scoreReady)));
 
     const status = state.soundState === 'loading' ? 'Loading sounds…'
@@ -1891,6 +2301,7 @@ const DEMO = {
     el.readoutStatus.classList.toggle('is-error', state.soundState === 'error');
     el.readoutPos.hidden = Boolean(status);
 
+    $('tempoReadout').textContent = state.scoreReady ? Math.round(api.score.tempo * state.speedPct / 100) : '–';
     el.speedSlider.value = String(state.speedPct);
     el.speedSlider.setAttribute('aria-valuetext', `${state.speedPct}%`);
     el.speedValue.textContent = `${state.speedPct}%`;
@@ -1937,6 +2348,7 @@ const DEMO = {
     state.follow = !state.follow;
     if (api) { api.settings.player.scrollMode = state.follow ? alphaTab.ScrollMode.Continuous : alphaTab.ScrollMode.Off; api.updateSettings(); }
     if (state.follow && state.isPlaying) bringScoreIntoView();
+    scheduleFretboard();
     persist();
     updateTransport();
   });
@@ -2032,20 +2444,43 @@ const DEMO = {
   $('shortcutsBtn').addEventListener('click', () => el.shortcutsDialog.showModal());
   $('closeShortcutsBtn').addEventListener('click', () => el.shortcutsDialog.close());
   $('okShortcutsBtn').addEventListener('click', () => el.shortcutsDialog.close());
-  $('themeToggleBtn').addEventListener('click', () => applyTheme(state.themeMode === 'dark' ? 'light' : 'dark'));
+  $('themeToggleBtn').addEventListener('click', () => $('themeDialog').showModal());
+  $('filesBtn').addEventListener('click', () => $('filesDialog').showModal());
+  $('filesDialog').addEventListener('click', e => {
+    if (e.target.closest('.hdr-btn')) $('filesDialog').close();
+  });
+  $('themeDialog').addEventListener('click', e => {
+    const button = e.target.closest('.theme-options button, .mode-options button');
+    if (!button || button.getAttribute('aria-pressed') === 'true') return;
+    if (button.dataset.theme) state.finish = button.dataset.theme;
+    else state.themeMode = button.value;
+    applyTheme();
+    persist();
+  });
+  $('focusBtn').addEventListener('click', toggleFocus);
+  $('loopBtn').addEventListener('click', () => {
+    if (state.loop) clearLoop();
+    else loopSection(state.activeSection);
+  });
 
   // ---------- Keyboard ----------
   document.addEventListener('keydown', e => {
-    if (el.shortcutsDialog.open) return;
+    if (document.querySelector('dialog[open]') || e.defaultPrevented) return;
     const a = document.activeElement;
     const tag = a ? a.tagName : '';
-    if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT') return;
+    if ((tag === 'INPUT' && a.type !== 'range') || tag === 'TEXTAREA' || tag === 'SELECT') return;
+    if (e.key.toLowerCase() === 'f' && !e.altKey && !e.ctrlKey && !e.metaKey) {
+      if (!e.repeat) toggleFocus();
+      return;
+    }
     if (e.key === 'Escape') {
       if (drawerOpen()) closeDrawer();
+      else if (state.focus) toggleFocus();
       else if (state.loop) clearLoop();
       else if (api && state.scoreReady) api.stop();
       return;
     }
+    if (tag === 'INPUT') return;
     const onControl = tag === 'BUTTON' || tag === 'A';
     if (e.code === 'Space') { if (onControl) return; e.preventDefault(); togglePlay(); }
     else if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') {
@@ -2068,7 +2503,7 @@ const DEMO = {
   });
 
   // ---------- Boot ----------
-  document.documentElement.dataset.mode = state.themeMode;
+  applyTheme();
   initAlphaTab();
   syncDrawerInert();
   setFold(el.instrumentsFoldBtn, el.instrumentsBody, false);

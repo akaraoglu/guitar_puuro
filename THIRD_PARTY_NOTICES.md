@@ -3,7 +3,7 @@
 - **alphaTab 1.9.0** is distributed under the [Mozilla Public License 2.0](vendor/alphatab/LICENSE-MPL-2.0.txt). The browser bundle comes from the [npm release](https://www.npmjs.com/package/@coderline/alphatab/v/1.9.0). Download the corresponding [source at npm's recorded commit](https://github.com/CoderLine/alphaTab/archive/9f1aa10460df1b326123d28a2222f7b20d081e61.tar.gz). Guitar Puuro removed only two lines addressed to AI agents from the opening comment. The bundle retains the upstream executable code, attribution, and license notices.
 - **Bravura** is copyright Steinberg Media Technologies GmbH and distributed under the [SIL Open Font License 1.1](vendor/alphatab/font/Bravura-OFL.txt). The unmodified WOFF2 font comes from the same alphaTab package.
 - **MuseScore General Lite** is distributed under MIT. Individual samples also include public-domain and CC0 material. The bank comes from the Ubuntu `musescore-general-soundfont-small_0.2.1-1_all.deb` package. The [copyright notice](vendor/musescore/COPYRIGHT.txt) and [sample sources](vendor/musescore/SAMPLE-SOURCES.csv) accompany the bank.
-- **Flexoki** by Steph Ango is distributed under MIT. Guitar Puuro's Ember palette retains the license in [app.html](app.html). [Upstream license](https://github.com/kepano/flexoki/blob/main/LICENSE).
+- **Flexoki** by Steph Ango is distributed under MIT. Guitar Puuro retains the palette license in [app.html](app.html). [Upstream license](https://github.com/kepano/flexoki/blob/main/LICENSE).
 
 ## TinySoundFont and SFZero
 
