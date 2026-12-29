@@ -449,32 +449,56 @@ kbd { font-family: var(--font-mono); font-size: var(--t-xs); padding: 0.15rem 0.
 
 :root {
   --finger-0: #ffb69b;
-  --finger-1: #80f0b6;
+  --finger-1: #5bf2bc;
   --finger-2: #8ed2ff;
-  --finger-3: #ffc56d;
+  --finger-3: #ffbd59;
   --finger-4: #d0b6ff;
   --plain-note: #fffaf0;
   --neck-ink: #10191e;
 }
-#fbNotes { font: 700 12px var(--font-mono); text-anchor: middle; }
+#fbNotes { font: 750 13px var(--font-sans); font-variant-numeric: tabular-nums; text-anchor: middle; }
+.neck-guide {
+  display: flex; align-items: center; gap: .6rem; justify-content: space-between;
+  min-height: 36px; padding: 3px 2px;
+}
+.neck-labels {
+  display: flex; gap: .6rem; align-items: center; color: var(--muted);
+  font-size: var(--t-xs); white-space: nowrap;
+}
+#markerMode {
+  height: 32px; padding-inline: .55rem; color: var(--text); font-weight: 600;
+  background-color: var(--bg); border: 1px solid var(--border); border-radius: var(--knob-radius);
+  cursor: pointer;
+}
 #fingerCue {
-  position: absolute; inset: 0 0 auto; padding-left: .5rem; pointer-events: none;
-  display: flex; align-items: center; gap: .75rem; min-height: 1.35rem;
-  font-size: var(--t-xs); font-weight: 600; color: var(--muted);
-  white-space: nowrap; overflow: hidden;
+  display: flex; align-items: center; gap: .8rem; min-width: 0; padding-left: .3rem;
+  color: var(--muted); font-size: var(--t-xs); font-weight: 600; white-space: nowrap;
 }
-#fingerCue b { color: var(--text); font-size: 1.1em; }
-#fingerCue span { display: inline-flex; align-items: center; gap: .32rem; flex-shrink: 0; }
+#fingerCue b { color: var(--text); font-size: 1.2em; }
+#fingerCue span { display: inline-flex; align-items: center; gap: .32rem; }
 #fingerCue .fb-finger {
-  display: inline-grid; place-items: center; width: 1.35em; height: 1.35em;
-  border-radius: 50%; color: var(--neck-ink); font: bold 1em var(--font-mono);
+  display: inline-grid; place-items: center; min-width: 1.65em; height: 1.5em;
+  clip-path: polygon(19% 0,81% 0,100% 24%,100% 76%,81% 100%,19% 100%,0 76%,0 24%);
+  color: var(--neck-ink); font: bold 1em var(--font-mono);
 }
-#fingerCue :is(.fb-name, .fb-shift) { font: inherit; }
-#fingerCue small { letter-spacing: .04em; font-weight: 500; font-size: .95em; }
+#fingerCue .fb-name { color: var(--text); }
+#fingerCue .fb-shift { font: inherit; }
+#fingerCue small { font-size: .95em; font-weight: 500; }
+@media (max-width: 900px) {
+  #fingerCue:has(span:nth-of-type(3)) .fb-shift, .neck-labels span { display: none; }
+}
+@media (max-width: 640px) {
+  #fingerCue:has(span:nth-of-type(3)) .fb-name,
+  #fingerCue:has(span:nth-of-type(3)) b { position: absolute; clip-path: inset(50%); }
+  #fingerCue b { min-width: 0; max-width: 18vw; overflow: hidden; text-overflow: ellipsis; }
+  #markerMode { padding-inline: .25rem; }
+}
 @media (max-width: 500px) {
-  #fingerCue:has(span:nth-of-type(3)) :is(b, .fb-name) { position: absolute; clip-path: inset(50%); }
-  #fingerCue b { max-width: 23vw; text-overflow: ellipsis; overflow: hidden; }
-  #fingerCue:has(span:nth-of-type(4)) .fb-shift { position: absolute; clip-path: inset(50%); }
+  #fingerCue:has(span:nth-of-type(2)) .fb-name { position: absolute; clip-path: inset(50%); }
+}
+@media (max-height: 550px) and (orientation: landscape) {
+  .neck-guide { min-height: 28px; padding-block: 0; }
+  #markerMode { height: 26px; }
 }
 
 /* ---------- Shell: sidebar + scrolling main, fixed transport ---------- */
@@ -666,11 +690,11 @@ a.hdr-btn { transition: background-color 120ms ease; }
 .at-highlight * { fill: var(--cursor); stroke: var(--cursor); }
 
 .fb-legend { display: inline-flex; align-items: center; gap: 0.35rem; font-size: var(--t-xs); color: var(--muted); margin-right: 0.35rem; white-space: nowrap; }
-.fb-legend .lg { width: 10px; height: 10px; border-radius: 50%; flex-shrink: 0; }
+.fb-legend .lg { width: 14px; height: 11px; border-radius: 3px; flex-shrink: 0; }
 .fb-legend .lg + span { margin-right: 0.35rem; }
 .fb-legend .lg-now { background: var(--cursor); }
 .fb-legend .lg-next { border: 2px solid var(--accent); }
-.fb-legend .lg-hold { border: 3px double var(--muted); }
+.fb-legend .lg-hold { background: var(--cursor); border-inline: 2px solid var(--surface); box-shadow: 2px 0 var(--cursor), -2px 0 var(--cursor); }
 
 /* ---------- Transport bar ---------- */
 .transport-bar {
@@ -897,7 +921,7 @@ a.hdr-btn { transition: background-color 120ms ease; }
   content: "✓"; grid-column: 3; grid-row: 1 / 3; font-size: var(--t-lg); color: var(--accent);
 }
 .theme-options button:focus-visible { outline-offset: -4px; }
-.inlay { fill: url(#pearl); stroke: #33201188; stroke-width: .8; }
+.inlay { fill: url(#pearl); stroke: #33201188; stroke-width: .8; opacity: .65; }
 .inlay > * { display: none; }
 [data-theme="vintage"] .dot, [data-theme="metal"] .shark, [data-theme="grunge"] .diamond,
 [data-theme="rock"] .block, [data-theme="pop"] .star { display: inline; }
@@ -1015,6 +1039,12 @@ a.hdr-btn { transition: background-color 120ms ease; }
   #speedToggle { border: 0; border-radius: var(--knob-radius); }
 }
 @media (max-height: 350px) and (orientation: landscape) {
+  .song-header { min-height: 40px; }
+  .fretboard-bar { display: grid; grid-template-columns: 84px minmax(0, 1fr); align-items: center; }
+  .neck-guide { flex-direction: column-reverse; gap: .35rem; margin-right: .35rem; }
+  .neck-labels span, #fingerCue .fb-name { display: none; }
+  #fingerCue { flex-wrap: wrap; justify-content: center; gap: .25rem; font-size: 10px; }
+  #fingerCue b { max-width: 72px; overflow: hidden; text-overflow: ellipsis; }
   .fretboard-svg, .is-focused .fretboard-svg { min-width: 760px; width: 760px; }
 }
 
@@ -1171,7 +1201,16 @@ a.hdr-btn { transition: background-color 120ms ease; }
       </div>
 
       <div class="fretboard-bar">
-        <span id="fingerCue"></span>
+        <div class="neck-guide">
+          <span id="fingerCue"></span>
+          <label class="neck-labels"><span>Show</span>
+            <select id="markerMode" aria-label="Fretboard labels">
+              <option value="frets">Frets</option>
+              <option value="notes">Notes</option>
+              <option value="fingers">Fingers</option>
+            </select>
+          </label>
+        </div>
         <div class="fretboard-scroll">
           <svg id="fretboardSvg" class="fretboard-svg" viewBox="0 0 1040 185" role="img" aria-label="Fretboard" aria-describedby="fingerCue"></svg>
         </div>
@@ -1328,8 +1367,8 @@ a.hdr-btn { transition: background-color 120ms ease; }
         <div class="kbd-row"><span>Loop a focused section</span><kbd>Shift + Enter</kbd></div>
       </div>
       <ul class="tips-list">
-        <li>Filled circles light up on the beat. Upcoming frets fade in as rings and past notes fade away. Follow the moving light to your next fret. A double ring means hold.</li>
-        <li>Numbers on the neck are frets. Match their colors to the fingers above the neck. “Suggested” marks estimated fingering. Pause for movement details.</li>
+        <li>Play the lit markers. Outlines fade in ahead of the beat. Follow the moving light to the next position and keep fingers with twin side bars in place.</li>
+        <li>Choose Frets, Notes or Fingers above the neck. In Fingers, 0 is open, T is thumb, 1–4 run from index to pinky and a dash means unknown. “Suggested” marks estimated fingering. Pause for movement details.</li>
         <li>Use − and + to change speed by five percentage points. Select the percentage for presets, a precise slider, or a typed value from 25% to 125%. Choose 100% to restore the original speed.</li>
         <li>Choose Focus to expand the neck and score. Follow keeps the current frets in sight.</li>
         <li>Click Loop to repeat the current section, or the song if it has no sections.</li>
@@ -1391,6 +1430,7 @@ const DEMO = {
     themeMode: saved.themeMode === 'light' ? 'light' : 'dark',
     finish: finishes.some(b => b.dataset.theme === saved.finish) ? saved.finish : 'vintage',
     focus: false,
+    markerMode: ['frets', 'notes', 'fingers'].includes(saved.markerMode) ? saved.markerMode : 'frets',
     speedPct: Number.isInteger(saved.speedPct) && saved.speedPct >= 25 && saved.speedPct <= 125 ? saved.speedPct : 100,
     tempo: null,
     metronome: Boolean(saved.metronome),
@@ -1419,7 +1459,7 @@ const DEMO = {
       localStorage.setItem(STORAGE_KEY, JSON.stringify({
         trackChoice: { 1: state.demoTrack }, themeMode: state.themeMode, finish: state.finish, speedPct: state.speedPct,
         metronome: state.metronome, countIn: state.countIn, follow: state.follow, view: state.view,
-        sidebarRail: state.sidebarRail
+        sidebarRail: state.sidebarRail, markerMode: state.markerMode
       }));
     } catch { /* storage unavailable */ }
   }
@@ -2054,13 +2094,13 @@ const DEMO = {
   }
 
   const TICKS_PER_QUARTER = 960;
-  const FB = { frets: 24, nutX: 48, boardW: 976, topY: 44, aheadMs: 2000, behindMs: 1200, maxAhead: 10, maxBehind: 6 };
+  const FB = { frets: 24, nutX: 62, boardW: 964, topY: 18, aheadMs: 2000, behindMs: 1200, maxAhead: 10, maxBehind: 6 };
   const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
   reducedMotion.addEventListener('change', scheduleFretboard);
   const noNotes = [];
   const fb = { tuning: [], strGap: 16, fretX: [], notesLayer: null, timeline: null, lastTick: 0, frame: 0 };
 
-  const fbX = fret => fret === 0 ? FB.nutX - 13 : (fb.fretX[fret - 1] + fb.fretX[fret]) / 2;
+  const fbX = fret => fret === 0 ? FB.nutX - 20 : (fb.fretX[fret - 1] + fb.fretX[fret]) / 2;
   const fbY = string => FB.topY + (string - 1) * fb.strGap;
 
   function renderFretboardBoard(tuning) {
@@ -2068,7 +2108,7 @@ const DEMO = {
     const nStr = t.length;
     fb.tuning = t;
     neckScroll.scrollLeft = 0;
-    fb.strGap = nStr > 1 ? Math.min(25.7, 128.5 / (nStr - 1)) : 25.7;
+    fb.strGap = nStr > 1 ? Math.min(28, 140 / (nStr - 1)) : 28;
     const { frets, nutX, boardW, topY } = FB;
     const botY = topY + fb.strGap * (nStr - 1);
     const weights = Array.from({ length: frets }, (_, f) => Math.pow(0.968, f));
@@ -2076,8 +2116,8 @@ const DEMO = {
     fb.fretX = [nutX];
     weights.reduce((x, w) => { const nx = x + (w / total) * boardW; fb.fretX.push(nx); return nx; }, nutX);
 
-    const y0 = topY - 9;
-    const height = botY - topY + 18;
+    const y0 = topY - 14;
+    const height = botY - topY + 28;
     const glows = [null, 0, 1, 2, 3, 4].map(finger => {
       const color = fingerColor({ finger });
       const id = lightId({ finger });
@@ -2091,16 +2131,25 @@ const DEMO = {
       </linearGradient>`;
     });
     const parts = [`<defs>${glows.join('')}
-      <radialGradient id="polish" cx=".35" cy=".15" r=".85">
-        <stop stop-color="white" stop-opacity=".68"/><stop offset=".66" stop-color="white" stop-opacity="0"/>
-        <stop offset="1" stop-color="#101520" stop-opacity=".16"/>
-      </radialGradient>
+      <linearGradient id="facet" x2="0" y2="1">
+        <stop stop-color="#fff" stop-opacity=".76"/><stop offset=".26" stop-color="white" stop-opacity=".2"/>
+        <stop offset=".54" stop-color="white" stop-opacity="0"/><stop offset="1" stop-color="#091826" stop-opacity=".35"/>
+      </linearGradient>
       <linearGradient id="wire">
-        <stop stop-color="#534c41"/><stop offset=".24" stop-color="#fff6df"/><stop offset=".55" stop-color="var(--hardware)"/><stop offset="1" stop-color="#776d60"/>
+        <stop stop-color="#0c0f13"/><stop offset=".2" stop-color="var(--hardware)"/><stop offset=".42" stop-color="#fffbe9"/>
+        <stop offset=".69" stop-color="#8c8176"/><stop offset="1" stop-color="#110e0e"/>
       </linearGradient>
       <linearGradient id="neckShade" x2="0" y2="1">
-        <stop stop-opacity=".45"/><stop offset=".05" stop-opacity="0"/><stop offset=".45" stop-color="#ffdb9f" stop-opacity=".07"/>
-        <stop offset=".9" stop-opacity=".1"/><stop offset="1" stop-opacity=".42"/>
+        <stop stop-color="#070913" stop-opacity=".85"/><stop offset=".1" stop-color="#130f19" stop-opacity=".46"/>
+        <stop offset=".45" stop-color="#140e12" stop-opacity=".22"/><stop offset=".87" stop-color="#100b0b" stop-opacity=".52"/>
+        <stop offset="1" stop-color="#090912" stop-opacity=".86"/>
+      </linearGradient>
+      <linearGradient id="nut">
+        <stop stop-color="#5a4834"/><stop offset=".3" stop-color="#fff0c5"/><stop offset=".84" stop-color="#d9c19c"/><stop offset="1" stop-color="#675641"/>
+      </linearGradient>
+      <linearGradient id="fretLight" x2="0" y2="1">
+        <stop stop-color="#fff" stop-opacity="0"/><stop offset=".46" stop-color="#fff" stop-opacity=".26"/>
+        <stop offset="1" stop-color="#fff" stop-opacity="0"/>
       </linearGradient>
       <pattern id="winding" width="2.4" height="5" patternUnits="userSpaceOnUse">
         <rect width="2.4" height="5" fill="var(--hardware)"/><path d="M0 5 1 0" stroke="#372912" stroke-opacity=".58"/>
@@ -2116,37 +2165,41 @@ const DEMO = {
     </defs>
     <g transform="translate(${nutX} ${y0})">
       <rect width="${boardW}" height="${height}" fill="var(--fretboard-wood)"/>
-      <rect width="${boardW}" height="${height}" filter="url(#grain)" opacity=".29"/>
-      <rect width="${boardW}" height="${height}" fill="url(#neckShade)" stroke="var(--hardware)" stroke-width="2"/>
-      <rect x="-6" y="-1" width="7" height="${height + 2}" fill="url(#wire)" rx="1"/>
+      <rect width="${boardW}" height="${height}" filter="url(#grain)" opacity=".19"/>
+      <rect width="${boardW}" height="${height}" fill="url(#neckShade)"/>
+      <path d="M0 0H${boardW}M0 ${height}H${boardW}" stroke="var(--hardware)" stroke-width="1.4" opacity=".8"/>
+      <rect x="-4" y="-1" width="6" height="${height + 2}" fill="url(#nut)" rx="1"/>
     </g>`];
     const inlays = [3, 5, 7, 9, 12, 15, 17, 19, 21, 24];
     for (let f = 1; f <= frets; f++) {
       const x = fb.fretX[f].toFixed(1);
-      parts.push(`<rect x="${x - 1.8}" y="${y0}" width="3.6" height="${height}" fill="url(#wire)"/>`);
+      const mid = fbX(f).toFixed(1);
+      parts.push(`<rect x="${x - 2.6}" y="${y0}" width="6" height="${height}" fill="#000" opacity=".25"/>
+        <rect x="${x - 1.6}" y="${y0}" width="3.2" height="${height}" fill="url(#wire)" opacity=".76"/>
+        <rect x="${x - 1.3}" y="${y0}" width="2.6" height="${height}" fill="url(#fretLight)"/>
+        <text x="${mid}" y="${botY + 32}" text-anchor="middle" font-family="var(--font-mono)" font-size="${inlays.includes(f) ? 12 : 10.5}" fill="var(--muted)" opacity="${inlays.includes(f) ? 1 : .64}">${f}</text>`);
       if (inlays.includes(f)) {
-        const mid = fbX(f).toFixed(1);
         const ys = f % 12 === 0 ? [topY + (botY - topY) * 0.3, topY + (botY - topY) * 0.7] : [(topY + botY) / 2];
         for (const y of ys) {
           parts.push(`<g class="inlay" transform="translate(${mid} ${y})">
-            <circle class="dot" r="5.3"/><path class="shark" d="M-9 6 9-7 4 6Z"/>
+            <path class="dot" d="M-6 0 0-4.3 6 0 0 4.3Z"/><path class="shark" d="M-9 6 9-7 4 6Z"/>
             <path class="diamond" d="M-8 0 0-6 8 0 0 6Z"/><path class="block" d="M-7-5H7L5 5H-5Z"/>
             <path class="star" d="M0-8Q1-1 8 0Q1 1 0 8Q-1 1-8 0Q-1-1 0-8"/>
           </g>`);
         }
-        parts.push(`<text x="${mid}" y="${botY + 23}" text-anchor="middle" font-family="var(--font-mono)" font-size="11" fill="var(--muted)">${f}</text>`);
       }
     }
     for (let s = 1; s <= nStr; s++) {
       const y = fbY(s);
-      const weight = 1 + (s - 1) * 2 / nStr;
+      const weight = .95 + (s - 1) * 1.9 / nStr;
       const wound = s > nStr / 2;
       parts.push(`<path d="M${nutX} ${y + 1.4}h${boardW}" stroke="#120e09" stroke-width="${weight + 1}" opacity=".66"/>
-        <path d="M${nutX} ${y}h${boardW}" stroke="${wound ? 'url(#winding)' : '#f6f1db'}" stroke-width="${weight}"/>`);
+        <path d="M${nutX} ${y}h${boardW}" stroke="${wound ? 'url(#winding)' : '#f6f1db'}" stroke-width="${weight}" opacity=".68"/>
+        <path d="M${nutX} ${y - weight * .28}h${boardW}" stroke="white" stroke-width=".45" opacity=".45"/>`);
       parts.push(`<text x="14" y="${y + 4}" text-anchor="middle" font-family="var(--font-mono)" font-size="11" font-weight="700" fill="var(--muted)">${midiName(t[s - 1])}</text>`);
     }
     parts.push('<g id="fbNotes"></g>');
-    el.fretboardSvg.setAttribute('viewBox', `0 0 1040 ${Math.round(botY + 30)}`);
+    el.fretboardSvg.setAttribute('viewBox', `0 0 1040 ${Math.round(botY + 40)}`);
     el.fretboardSvg.innerHTML = parts.join('');
     fb.scene = null;
     fb.notesLayer = el.fretboardSvg.querySelector('#fbNotes');
@@ -2296,39 +2349,60 @@ const DEMO = {
     const y = fbY(n.string);
     const width = FB.nutX + FB.boardW - x;
     return `<g class="fb-string" fill="url(#string-${lightId(n)})">
-      <rect x="${x}" y="${y - 5}" width="${width * .47}" height="10" opacity=".09"/>
-      <rect x="${x}" y="${y - 2.6}" width="${width * .8}" height="5.2" opacity=".23"/>
+      <rect x="${x}" y="${y - 7}" width="${width * .57}" height="14" opacity=".08"/>
+      <rect x="${x}" y="${y - 3}" width="${width * .8}" height="6" opacity=".22"/>
       <rect x="${x}" y="${y - 1.1}" width="${width}" height="2.2"/>
-      <text x="14" y="${y + 4}" fill="var(--cursor)" stroke="var(--surface)" stroke-width="3" paint-order="stroke">${midiName(fb.tuning[n.string - 1])}</text>
+      <g transform="translate(13.5 ${y}) scale(${Math.min(1, fb.strGap / 22)})">
+        <rect x="-11.5" y="-10" width="23" height="20" rx="4" fill="var(--neck-ink)" stroke="${fingerColor(n)}" stroke-opacity=".52"/>
+        <text y="4.5" fill="${fingerColor(n)}">${midiName(fb.tuning[n.string - 1])}</text>
+      </g>
     </g>`;
+  }
+
+  function markerLabel(n) {
+    if (state.markerMode === 'notes') return midiName(fb.tuning[n.string - 1] + n.fret);
+    if (state.markerMode === 'fingers') {
+      if (!n.fret) return '0';
+      return n.finger === 0 ? 'T' : String(n.finger ?? '–');
+    }
+    return String(n.fret);
   }
 
   function drawMarker(n, kind, held = false) {
     const current = kind === 'now', past = kind === 'past';
-    const color = fingerColor(n);
-    const r = Math.min(current ? 11.4 : past ? 9.5 : 10.3, fb.strGap * .44);
+    const color = fingerColor(n), ink = 'var(--neck-ink)';
     const lit = current || kind === 'next';
-    const filled = current || past;
-    return `<g class="fb-${kind}" transform="translate(${fbX(n.fret)} ${fbY(n.string)})">
-      ${lit || past ? `<circle class="fb-glow" r="${r * 2.35}" fill="url(#glow-${lightId(n)})"/>` : ''}
-      ${held ? `<circle class="fb-hold" r="${r + 3}" fill="var(--neck-ink)" stroke="${color}" stroke-width="1.8"/>` : ''}
-      <circle r="${r}" fill="${filled ? color : 'var(--neck-ink)'}" stroke="${filled ? 'var(--neck-ink)' : color}" stroke-width="${lit ? 2 : 1.55}"/>
-      ${current ? `<circle r="${r - 1}" fill="url(#polish)"/>` : ''}
-      <text y=".35em" font-size="${Math.min(r * 1.28, current ? 14 : 12)}" fill="${filled ? 'var(--neck-ink)' : color}">${n.fret}</text>
+    const label = markerLabel(n);
+    const width = n.fret ? fb.fretX[n.fret] - fb.fretX[n.fret - 1] : 34;
+    const size = Math.min(1, fb.strGap / 27) * (lit ? 1 : .86);
+    const span = Math.min(size, (width - 4) / (held ? 39 : 31));
+    const face = 'M-9-11H9L14-6V6L9 11H-9L-14 6V-6Z';
+    return `<g class="fb-${kind}" transform="translate(${fbX(n.fret)} ${fbY(n.string)}) scale(${span} ${size})" color="${color}">
+      ${lit || past ? `<circle class="fb-glow" transform="scale(.94 .72)" r="27" fill="url(#glow-${lightId(n)})"/>` : ''}
+      ${held ? `<g class="fb-hold" stroke-linecap="round">
+        <path d="M-17-7V7M17-7V7" stroke="${ink}" stroke-width="5"/>
+        <path d="M-17-6V6M17-6V6" stroke="currentColor" stroke-width="2"/>
+      </g>` : ''}
+      <path d="${face}" fill="${current || past ? color : ink}" stroke="${ink}" stroke-width="3" stroke-linejoin="round"/>
+      ${current ? `<path d="${face}" fill="url(#facet)" stroke="currentColor" stroke-width="1.4"/>
+        <path d="M-12-5-8-9H8L12-5" stroke="#fff" opacity=".75" fill="none"/>
+        <path d="M-12 6-9 9H9L12 6" stroke="${ink}" opacity=".24" fill="none"/>`
+        : past ? '' : `<path d="${face}" stroke="currentColor" stroke-width="${lit ? 1.9 : 1.35}" fill="none"/>`}
+      <text y=".35em" font-size="${label.length > 1 ? 13 : 15}" fill="${current || past ? ink : color}">${label}</text>
     </g>`;
   }
 
   function drawTravel({ a, b, sameFinger }) {
     const x = fbX(a.fret), y = fbY(a.string);
     const dx = fbX(b.fret) - x, dy = fbY(b.string) - y;
-    const lift = Math.min(32, Math.abs(dx) * .28);
-    const bow = x > 1010 ? -30 : x < 50 || dy > 0 ? 30 : -30;
+    const lift = Math.min(38, Math.abs(dx) * .46);
+    const bow = x > 1000 ? -34 : x < 60 || dy > 0 ? 34 : -34;
     const cx = dx / 2 + (dx ? 0 : bow);
     const cy = dy / 2 + (dy ? 0 : a.string > fb.tuning.length / 2 ? -lift : lift);
     const path = `M0 0 Q${cx} ${cy} ${dx} ${dy}`;
     const color = sameFinger ? fingerColor(a) : '#fff4d5';
     return `<g class="fb-travel" transform="translate(${x} ${y})" stroke="${color}" fill="none" stroke-linecap="round">
-      <path d="${path}" stroke-width="1.65" opacity="${sameFinger ? .4 : .19}"/>
+      <path d="${path}" stroke-width="1.65" opacity="${sameFinger ? .64 : .26}"/>
       <g class="fb-spark" opacity="0">
         <path d="${path}" stroke-width="7" opacity=".26"/>
         <path d="${path}" stroke-width="3.2"/>
@@ -2343,7 +2417,7 @@ const DEMO = {
   function animateTravel(spark) {
     const [glow, tail, head] = spark.children;
     const length = tail.getTotalLength();
-    const rim = Math.min(10, length * .3);
+    const rim = Math.min(13, length * .32);
     return progress => {
       if (progress <= 0) {
         if (spark.getAttribute('opacity') !== '0') spark.setAttribute('opacity', 0);
@@ -2370,7 +2444,7 @@ const DEMO = {
         if ([...held].some(n => n.finger === f)) detail = 'hold';
         else if (move) {
           const { a, b } = move;
-          detail = a.string === b.string ? `${a.fret} to ${b.fret}` : `S${a.string} to S${b.string}`;
+          detail = a.string === b.string ? `${state.markerMode === 'frets' ? '' : 'Fret '}${a.fret} to ${b.fret}` : `S${a.string} to S${b.string}`;
         }
       }
       return `<span><i class="fb-finger" style="background:var(--finger-${f})">${f || 'T'}</i><strong class="fb-name">${fingerNames[f]}</strong>${detail ? `<em class="fb-shift">${detail}</em>` : ''}</span>`;
@@ -2426,11 +2500,19 @@ const DEMO = {
       if (mark) mark.kind = 'next';
       else marks.push({ n: target, ms: end, kind: 'next' });
     }
-    fb.notesLayer.innerHTML = now.map(drawString).join('') +
-      marks.map(m => drawMarker(m.n, m.kind)).join('') +
-      moves.map(drawTravel).join('') + now.map(n => drawMarker(n, 'now', held.has(n))).join('');
+    const positions = [...new Set(now.map(n => n.fret))].filter(Boolean);
+    const fretLights = positions.map(fret => {
+      const x = fb.fretX[fret - 1], width = fb.fretX[fret] - x;
+      const y = fbY(fb.tuning.length);
+      return `<rect x="${x + 2}" y="${FB.topY - 13}" width="${width - 4}" height="${y - FB.topY + 26}" fill="var(--hardware)" opacity=".095"/>
+        <rect x="${fbX(fret) - 11}" y="${y + 17}" width="22" height="20" rx="4" fill="var(--accent)"/>
+        <text x="${fbX(fret)}" y="${y + 32}" fill="var(--on-accent)">${fret}</text>`;
+    });
+    fb.notesLayer.innerHTML = fretLights.join('') + now.map(drawString).join('') +
+      moves.map(drawTravel).join('') + marks.map(m => drawMarker(m.n, m.kind)).join('') +
+      now.map(n => drawMarker(n, 'now', held.has(n))).join('');
     fingerCue(now, next, held, moves);
-    const location = n => `string ${n.string}, fret ${n.fret}${n.finger != null ? ', ' + (n.suggested ? 'suggested ' : '') + fingerNames[n.finger] : ''}`;
+    const location = n => `string ${n.string}, fret ${n.fret}, ${midiName(fb.tuning[n.string - 1] + n.fret)}${n.finger != null ? ', ' + (n.suggested ? 'suggested ' : '') + fingerNames[n.finger] : ''}`;
     el.fretboardSvg.setAttribute('aria-label', [
       'Fretboard', now.length && 'Now ' + now.map(location).join(', '),
       next.length && 'Next ' + next.map(location).join(', ')
@@ -2483,12 +2565,19 @@ const DEMO = {
     lights.forEach((light, i) => {
       const attack = reducedMotion.matches ? 0 : clampUnit(1 - (ms - tickToMs(now[i].start)) / (145 * speed));
       light.setAttribute('opacity', .78 + .22 * attack);
-      light.setAttribute('r', 24 + 5 * attack);
+      light.setAttribute('r', 27 + 4 * attack);
     });
     followFrets(now, next);
   }
 
   const neckScroll = el.fretboardSvg.parentElement;
+  $('markerMode').value = state.markerMode;
+  $('markerMode').addEventListener('change', e => {
+    state.markerMode = e.target.value;
+    fb.scene = null;
+    scheduleFretboard();
+    persist();
+  });
   function followFrets(now, next) {
     if (!state.follow || !now.length || neckScroll.scrollWidth <= neckScroll.clientWidth) return;
     const scale = el.fretboardSvg.clientWidth / 1040;

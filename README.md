@@ -21,6 +21,9 @@ Open **Appearance** using the theme name in the top right or the steaming bowl o
 
 - Select **Focus** or press **F** to give the fretboard and score more room. Use **Exit focus**, **F** or **Esc** to return to your layout and keep your loop.
 - Turn on **Follow** to scroll the score and keep active frets in view. Turn it off to explore the neck manually.
+- Switch the fretboard between **Frets**, **Notes** and **Fingers**. In Fingers view, 1–4 run from index to pinky, T means thumb, 0 means open string and a dash means the finger is unknown. **Suggested** means the player inferred at least one fingering.
+- Play the filled markers and look ahead to the outlines. Side bars mark a finger that stays put. Pause to read the next move. S2 means string 2.
+- Tap the speed percentage to pick a preset, drag the slider or enter a value from 25% to 125%. The − and + buttons change speed by five percentage points. The BPM display follows tempo changes in the score.
 - Select **Loop** to repeat the current section or the whole song if there are no sections. Select it again to clear the loop.
 - Open **Song files** for GP and MIDI downloads and any lesson or backing track links.
 
