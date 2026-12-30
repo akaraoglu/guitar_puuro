@@ -483,6 +483,10 @@ kbd { font-family: var(--font-mono); font-size: var(--t-xs); padding: 0.15rem 0.
 }
 #fingerCue .fb-name { color: var(--text); }
 #fingerCue .fb-shift { font: inherit; }
+#fingerCue .fb-shift small { font: inherit; }
+@media (max-width: 1090px) {
+  #fingerCue .fb-shift small { display: none; }
+}
 #fingerCue small { font-size: .95em; font-weight: 500; }
 @media (max-width: 900px) {
   #fingerCue:has(span:nth-of-type(3)) .fb-shift, .neck-labels span { display: none; }
@@ -1186,7 +1190,7 @@ a.hdr-btn { transition: background-color 120ms ease; }
         </div>
         <div class="score-toolbar-right">
           <span class="tuning-tag fretboard-tuning" id="fretTuningBadge">E A D G B E</span>
-          <span class="fb-legend" aria-hidden="true"><span class="lg lg-now"></span><span>Now</span><span class="lg lg-next"></span><span>Next</span><span class="lg lg-hold"></span><span>Hold</span></span>
+          <span class="fb-legend" aria-hidden="true"><span class="lg lg-now"></span><span>Now</span><span class="lg lg-next"></span><span>Next</span><span class="lg lg-hold"></span><span>Keep down</span></span>
           <label for="viewSelect" class="toolbar-label">View</label>
           <select id="viewSelect" class="select-input">
             <option value="Tab">Tab only</option>
@@ -1367,7 +1371,7 @@ a.hdr-btn { transition: background-color 120ms ease; }
         <div class="kbd-row"><span>Loop a focused section</span><kbd>Shift + Enter</kbd></div>
       </div>
       <ul class="tips-list">
-        <li>Play the lit markers. Outlines fade in ahead of the beat. Follow the moving light to the next position and keep fingers with twin side bars in place.</li>
+        <li>Play the lit markers. Outlines fade in ahead of the beat. A moving light connects positions for the same finger. Twin side bars mean keep the finger down. Pick again if the tab calls for it.</li>
         <li>Choose Frets, Notes or Fingers above the neck. In Fingers, 0 is open, T is thumb, 1–4 run from index to pinky and a dash means unknown. “Suggested” marks estimated fingering. Pause for movement details.</li>
         <li>Use − and + to change speed by five percentage points. Select the percentage for presets, a precise slider, or a typed value from 25% to 125%. Choose 100% to restore the original speed.</li>
         <li>Choose Focus to expand the neck and score. Follow keeps the current frets in sight.</li>
@@ -2331,13 +2335,10 @@ const DEMO = {
     });
     for (const a of now) {
       if (held.has(a) || a.finger == null) continue;
-      const matches = targets.filter(b => b.finger === a.finger);
-      if (matches.length === 1 && now.filter(n => n.finger === a.finger).length === 1) {
-        moves.push({ a, b: matches[0], sameFinger: true });
+      const matches = next.filter(b => b.finger === a.finger);
+      if (matches.length === 1 && targets.includes(matches[0]) && now.filter(n => n.finger === a.finger).length === 1) {
+        moves.push({ a, b: matches[0] });
       }
-    }
-    if (!moves.length && now.length === 1 && targets.length === 1 && next.length === 1) {
-      moves.push({ a: now[0], b: targets[0], sameFinger: false });
     }
     return { held, moves, targets };
   }
@@ -2392,7 +2393,7 @@ const DEMO = {
     </g>`;
   }
 
-  function drawTravel({ a, b, sameFinger }) {
+  function drawTravel({ a, b }) {
     const x = fbX(a.fret), y = fbY(a.string);
     const dx = fbX(b.fret) - x, dy = fbY(b.string) - y;
     const lift = Math.min(38, Math.abs(dx) * .46);
@@ -2400,14 +2401,14 @@ const DEMO = {
     const cx = dx / 2 + (dx ? 0 : bow);
     const cy = dy / 2 + (dy ? 0 : a.string > fb.tuning.length / 2 ? -lift : lift);
     const path = `M0 0 Q${cx} ${cy} ${dx} ${dy}`;
-    const color = sameFinger ? fingerColor(a) : '#fff4d5';
+    const color = fingerColor(a);
     return `<g class="fb-travel" transform="translate(${x} ${y})" stroke="${color}" fill="none" stroke-linecap="round">
-      <path d="${path}" stroke-width="1.65" opacity="${sameFinger ? .64 : .26}"/>
+      <path d="${path}" stroke-width="1.65" opacity=".64"/>
       <g class="fb-spark" opacity="0">
         <path d="${path}" stroke-width="7" opacity=".26"/>
         <path d="${path}" stroke-width="3.2"/>
         <g stroke="none">
-          <circle r="20" fill="url(#glow-${sameFinger ? lightId(a) : 'open'})"/>
+          <circle r="20" fill="url(#glow-${lightId(a)})"/>
           <circle r="5.5" fill="${color}"/><circle r="3.3" fill="white"/>
         </g>
       </g>
@@ -2438,14 +2439,15 @@ const DEMO = {
   function fingerCue(now, next, held, moves) {
     const fingers = [...new Set([...now, ...next].map(n => n.finger).filter(f => f != null))].sort();
     const labels = fingers.map(f => {
-      const move = moves.find(m => m.sameFinger && m.a.finger === f);
+      const move = moves.find(m => m.a.finger === f);
+      const anchor = [...held].find(n => n.finger === f);
       let detail = '';
-      if (!state.isPlaying) {
-        if ([...held].some(n => n.finger === f)) detail = 'hold';
-        else if (move) {
-          const { a, b } = move;
-          detail = a.string === b.string ? `${state.markerMode === 'frets' ? '' : 'Fret '}${a.fret} to ${b.fret}` : `S${a.string} to S${b.string}`;
-        }
+      if (!state.isPlaying && anchor) {
+        detail = `keep down<small> on fret ${anchor.fret}</small>`;
+      } else if (!state.isPlaying && move) {
+        const { a, b } = move;
+        if (a.string === b.string) detail = `<small>move to </small>fret ${b.fret}`;
+        else detail = `<small>move to </small>S${b.string} · fret ${b.fret}`;
       }
       return `<span><i class="fb-finger" style="background:var(--finger-${f})">${f || 'T'}</i><strong class="fb-name">${fingerNames[f]}</strong>${detail ? `<em class="fb-shift">${detail}</em>` : ''}</span>`;
     });
