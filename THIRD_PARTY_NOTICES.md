@@ -5,6 +5,8 @@
 - **MuseScore General Lite** is distributed under MIT. Individual samples also include public-domain and CC0 material. The bank comes from the Ubuntu `musescore-general-soundfont-small_0.2.1-1_all.deb` package. The [copyright notice](vendor/musescore/COPYRIGHT.txt) and [sample sources](vendor/musescore/SAMPLE-SOURCES.csv) accompany the bank.
 - **Flexoki** by Steph Ango is distributed under MIT. Guitar Puuro retains the palette license in [app.html](app.html). [Upstream license](https://github.com/kepano/flexoki/blob/main/LICENSE).
 
+- **Puuro Guitars** adapts FreePats' [FSBS clean bridge small](https://freepats.zenvoid.org/ElectricGuitar/clean-electric-guitar.html), [FSBS dist1 and dist2 bridge](https://freepats.zenvoid.org/ElectricGuitar/distorted-electric-guitar.html), and [YR electric bass by Andrea Biasior](https://freepats.zenvoid.org/ElectricGuitar/clean-electric-bass.html) under CC0 1.0 Universal. The adaptation remaps the samples to General MIDI guitar and bass, mixes the driven guitar recordings to mono, trims their tails, and encodes the bank as SF3. See `vendor/freepats/` for the license, source versions, and preparation script.
+
 ## TinySoundFont and SFZero
 
 alphaTab incorporates code from [TinySoundFont](https://github.com/schellingb/TinySoundFont), which is based on [SFZero](https://github.com/stevefolta/SFZero). The following MIT terms apply to both libraries.

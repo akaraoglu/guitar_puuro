@@ -14,6 +14,7 @@ LICENSE_FILES = (
     "vendor/alphatab/font/Bravura-OFL.txt",
     "vendor/musescore/COPYRIGHT.txt",
     "vendor/musescore/SAMPLE-SOURCES.csv",
+    "vendor/freepats/CC0-1.0.txt",
 )
 
 
@@ -34,6 +35,7 @@ def build():
         "BRAVURA_WOFF2": base64_asset("vendor/alphatab/font/Bravura.woff2"),
         "DEMO_GP": base64_asset("demo/puuro-warm-up.gp"),
         "DEFAULT_SF3": base64_asset("vendor/musescore/MuseScore_General_Lite.sf3"),
+        "GUITAR_SF3": base64_asset("vendor/freepats/Puuro_Guitars.sf3"),
         "LICENSES": escape(licenses),
     }
     placeholder = r"\{\{([A-Z0-9_]+)\}\}"

@@ -6,20 +6,22 @@ Guitar Puuro is a browser-based guitar practice player. It opens with an origina
 
 ## Play online or offline
 
-The hosted player and the offline download use the same standalone HTML file. The first load is about 53 MiB because the demo and sounds are included. To practice without internet access, save `guitar-puuro.html` and open it directly in your browser.
+The hosted player and the offline download use the same standalone HTML file, including the demo and sounds. To practice without internet access, save `guitar-puuro.html` and open it directly in your browser.
 
 Tap or click **Play** when the sounds finish loading. Open **Library** to browse songs or import your own tabs.
 
-- **Open song folder** adds `.gp`, `.gpx`, `.gp5`, `.gp4`, and `.gp3` tabs from the selected folder and its subfolders. Click a song in the sidebar to open it. Choosing another folder replaces the library for that session.
-- **Add files** accepts the same tab formats and works on devices that only offer a file picker. You can add several tabs at once or open a single tab directly. The imported library resets when you reload the page.
-- **Instruments → Load SoundFont** opens an `.sf2` or `.sf3` file. **Use default sounds** restores MuseScore General Lite. Reloading starts with the default sounds.
+- **Open folder** adds `.gp`, `.gpx`, `.gp5`, `.gp4`, and `.gp3` tabs from the selected folder and its subfolders. Click a song in the sidebar to open it. Choosing another folder replaces the library for that session.
+- **Add Song** accepts the same tab formats and works on devices that only offer a file picker. You can add several tabs at once or open a single tab directly. The imported library resets when you reload the page.
+- Click the library search icon or press **Ctrl+F** (**⌘+F** on Mac) to search by text or filter by tuning. Press **Esc** in the library to close search and show all songs.
+- **Instruments** has master volume and a track mixer. Choose **Practice mix** to bring the displayed track forward, or **Song mix** to hear the tab’s balance. Track volume, mute, and solo work in both modes.
+- **Instruments → Load SoundFont** opens an `.sf2` or `.sf3` file. **Use default sounds** restores Puuro's sampled clean, overdriven, and distorted guitars plus fingered and picked bass. Drums and other instruments use MuseScore General Lite. Reloading starts with the default sounds.
 - The app reads local tabs and SoundFonts in your browser. It stores player preferences on your device.
 
 ### Studio controls
 
 Open **Appearance** using the theme name in the top right or the steaming bowl on a phone. The player starts in **Vintage** dark. Choose Vintage, Metal, Grunge, Rock or Pop and switch between light and dark. The finish changes the colors, wood, hardware and inlays while your sound stays the same. The browser remembers your choice when local storage is available.
 
-- Select **Focus** or press **F** to give the fretboard and score more room. The beat counter follows the current bar. Use **Exit focus**, **F** or **Esc** to return to your layout and keep your loop.
+- Select **Focus** or press **F** to give the fretboard and score more room. The beat counter follows the current bar. Use **Exit focus**, **F** or **Esc** to return to your layout and keep your loop. The library icon opens the song list directly from Focus.
 - Turn on **Follow** to scroll the score and keep active frets in view. Turn it off to explore the neck manually.
 - Switch the fretboard between **Frets**, **Notes** and **Fingers**. In Fingers view, 1–4 run from index to pinky, T means thumb, 0 means open string and a dash means the finger is unknown. **Suggested** means the player inferred at least one fingering.
 - Play the filled markers and look ahead to the outlines. A moving light traces a change of position for the same finger. Side bars mean keep the finger down. Pause to read the next move. S2 means string 2.
@@ -31,7 +33,7 @@ Open **Appearance** using the theme name in the top right or the steaming bowl o
 
 ### Add song names and YouTube links
 
-Put a plain-text `songlist.json` at the top of your song folder. Use the exact path relative to that folder as each key, with `/` between directories. The entries appear in the order you write them. Any other tabs appear alphabetically by path and use their filenames as titles. With **Add files**, you can select the manifest alongside its tabs and use filenames as keys.
+Put a plain-text `songlist.json` at the top of your song folder. Use the exact path relative to that folder as each key, with `/` between directories. The entries appear in the order you write them. Any other tabs appear alphabetically by path and use their filenames as titles. With **Add Song**, you can select the manifest alongside its tabs and use filenames as keys.
 
 ```json
 {

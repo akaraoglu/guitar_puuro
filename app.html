@@ -260,13 +260,12 @@ a { color: var(--accent); text-decoration: underline; text-underline-offset: 3px
 }
 
 .sidebar-controls {
-  padding: 0.75rem 0.9rem;
+  padding: .4rem .65rem;
   display: flex;
   flex-direction: column;
-  gap: 0.55rem;
-  border-bottom: 1px solid var(--border);
-  background: var(--surface);
+  gap: .45rem;
 }
+.sidebar-controls[hidden] { display: none; }
 
 .search-wrap { position: relative; display: flex; align-items: center; }
 .search-wrap svg { position: absolute; left: 0.6rem; color: var(--muted); pointer-events: none; }
@@ -313,18 +312,19 @@ a { color: var(--accent); text-decoration: underline; text-underline-offset: 3px
   overflow-y: auto;
   list-style: none;
   margin: 0;
-  padding: 0.4rem 0.4rem 1.25rem;
+  padding: 0.25rem 0.4rem 0.5rem;
   display: flex;
   flex-direction: column;
-  gap: 0.2rem;
+  gap: 0.1rem;
 }
 
 .song-item-btn {
   width: 100%;
   text-align: left;
   justify-content: space-between;
-  align-items: flex-start;
-  padding: 0.85rem 0.75rem;
+  align-items: center;
+  min-height: 44px;
+  padding: 0.25rem 0.6rem;
   border-radius: var(--radius-sm);
   border: 1px solid transparent;
   background: transparent;
@@ -340,8 +340,10 @@ a { color: var(--accent); text-decoration: underline; text-underline-offset: 3px
 }
 .song-item-meta {
   font-size: var(--t-xs); color: var(--muted);
-  display: flex; align-items: center; gap: 0.4rem; margin-top: 0.1rem; flex-wrap: wrap; overflow-wrap: anywhere;
+  display: flex; gap: 0.4rem; line-height: 1.25; white-space: nowrap;
 }
+.song-item-meta > :first-child { overflow: hidden; text-overflow: ellipsis; }
+.song-item-meta .mono { flex-shrink: 0; }
 .song-item-badges { display: flex; flex-direction: column; align-items: flex-end; gap: 0.2rem; flex-shrink: 0; max-width: 40%; }
 
 .tuning-tag {
@@ -522,17 +524,24 @@ body { overflow: hidden; }
 .sidebar { position: relative; height: 100%; }
 .sidebar-brand { min-height: 88px; padding: 0.75rem; }
 #sidebarToggle { order: 1; }
-.library-help { gap: 0.5rem; padding: 1rem; justify-content: flex-start; border-top: 1px solid var(--border); }
+.library-help { gap: .5rem; padding: .55rem .75rem; justify-content: flex-start; border-top: 1px solid var(--border); }
 .library-help kbd { margin-left: auto; }
 .sidebar.is-rail .library-help { padding-inline: 0; justify-content: center; }
 .sidebar-body { display: flex; flex-direction: column; flex: 1; min-height: 0; }
-.sidebar-controls { padding: 0.6rem 0.75rem; gap: 0.45rem; }
 
-.load-block { padding: 0.6rem 0.75rem 0.55rem; border-top: 1px solid var(--border); display: flex; flex-direction: column; gap: 0.25rem; }
-.load-btn { width: 100%; justify-content: center; background: var(--surface-alt); border: 1px solid var(--border); color: var(--text); font-weight: 600; font-size: var(--t-sm); padding: 0.45rem 0.6rem; }
-.load-btn:hover:not(:disabled) { background: var(--border); }
+.load-block { padding: .3rem .65rem; display: grid; gap: .2rem; border-top: 1px solid var(--border); }
+.import-actions { display: flex; gap: .35rem; }
+.load-btn {
+  flex: 1; min-width: 0; min-height: 32px; justify-content: center; white-space: nowrap;
+  gap: .3rem; padding: .2rem .3rem; background: transparent; border: 1px solid var(--border);
+  color: var(--text); font-weight: 600; font-size: var(--t-xs);
+}
+.load-btn svg { flex: none; }
+.load-btn:hover:not(:disabled) { background: var(--surface-alt); }
 .load-btn[hidden] { display: none; }
-.load-block .hint { margin: 0; text-align: center; }
+@media (pointer: coarse) {
+  .load-btn { min-height: 44px; }
+}
 .load-status { margin: 0; font-size: var(--t-xs); color: var(--muted); overflow-wrap: anywhere; }
 .load-status:empty { display: none; }
 .load-status.is-error { color: var(--error); }
@@ -613,6 +622,13 @@ a.hdr-btn { transition: background-color 120ms ease; }
 .soundfont-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 0.4rem; margin-bottom: 0.5rem; }
 .soundfont-controls .btn-secondary { min-height: 30px; }
 .soundfont-controls .load-status { flex-basis: 100%; margin: 0; }
+.mix-controls {
+  display: flex; flex-wrap: wrap; align-items: center; gap: .5rem 1rem; margin: .5rem 0;
+  font-size: var(--t-xs); color: var(--muted);
+}
+.mix-controls label { display: flex; align-items: center; gap: .45rem; }
+.mix-controls input { width: clamp(88px, 24vw, 140px); }
+.mix-controls output { min-width: 4ch; text-align: right; }
 .track-list { display: flex; flex-direction: column; gap: 0.25rem; max-height: 352px; overflow-y: auto; }
 .track-row {
   display: grid; grid-template-columns: minmax(0, 1fr) auto auto 96px;
@@ -810,14 +826,16 @@ a.hdr-btn { transition: background-color 120ms ease; }
 .tips-list { margin: 0.25rem 0 0; padding-left: 1.1rem; font-size: var(--t-sm); color: var(--text); display: grid; gap: 0.35rem; }
 
 .sidebar { background: var(--surface); }
-.sidebar-brand { min-height: 69px; padding: .6rem .9rem; }
+.sidebar-brand { min-height: 54px; padding: .3rem .65rem; gap: .15rem; }
 .brand-mark { gap: .55rem; }
 .bowl { width: 34px; color: var(--accent); }
 .wordmark {
   font-family: var(--font-display); font-size: 1.28rem; font-weight: 600;
   letter-spacing: -.045em; white-space: nowrap;
 }
-#sidebarToggle { margin-left: auto; }
+#searchToggle { margin-left: auto; }
+#searchToggle[aria-expanded="true"] { color: var(--accent); background: var(--surface-alt); }
+.sidebar.is-rail #searchToggle { display: none; }
 .sidebar.is-rail .sidebar-brand { padding-top: .85rem; gap: 0; }
 .sidebar.is-rail .brand-mark, .sidebar.is-rail .load-block { display: none; }
 #sidebarToggle .bowl { display: none; }
@@ -829,11 +847,6 @@ a.hdr-btn { transition: background-color 120ms ease; }
 }
 .sidebar.is-rail #sidebarToggle .rail-label { display: block; font-size: .72rem; }
 .sidebar.is-rail .library-help { margin-top: auto; justify-content: center; }
-.sidebar .load-btn { height: 44px; justify-content: flex-start; background: transparent; }
-.sidebar .load-btn:hover { background: var(--surface-alt); }
-.sidebar-controls, .load-block { padding: .85rem; }
-.sidebar-controls { border-bottom: 0; }
-.load-block .hint { text-align: left; }
 .chip-btn[aria-pressed="true"] { background: var(--surface-alt); border-color: var(--border); color: var(--accent); }
 .song-item-btn[aria-current="true"] { border-left-width: 2px; }
 .sidebar-close { display: none; }
@@ -941,6 +954,8 @@ a.hdr-btn { transition: background-color 120ms ease; }
 
 .app-shell.is-focused { grid-template-columns: minmax(0, 1fr); }
 .is-focused :is(.sidebar, .song-header, .panels-row, #trackSelect, .fb-legend, .fretboard-tuning, .toolbar-label, #viewSelect) { display: none; }
+#focusLibraryBtn { display: none; }
+.is-focused #focusLibraryBtn { display: inline-flex; }
 .is-focused .workspace { padding-top: .45rem; }
 .is-focused .score-toolbar-left:has(.loop-status[hidden]) { display: none; }
 #beatGuide { display: none; }
@@ -1027,7 +1042,7 @@ a.hdr-btn { transition: background-color 120ms ease; }
   .sidebar.is-open { transform: translateX(0); }
   #sidebarToggle { display: none; }
   .sidebar-close, .mobile-only { display: inline-flex; }
-  .sidebar-close { width: 44px; height: 44px; }
+  .sidebar-close, #searchToggle { width: 44px; height: 44px; }
   .workspace { gap: .5rem; }
   .song-header { min-height: 63px; }
   .song-title { font-size: clamp(1.35rem, 3.2vw, 1.85rem); }
@@ -1175,16 +1190,19 @@ a.hdr-btn { transition: background-color 120ms ease; }
         </svg>
         <span class="wordmark sidebar-label">Guitar Puuro</span>
       </div>
+      <button type="button" class="btn-ghost btn-icon" id="searchToggle" aria-label="Search songs" aria-expanded="false" aria-controls="librarySearch" aria-keyshortcuts="Control+F Meta+F" title="Search songs (Ctrl/⌘+F)">
+        <svg width="17" height="17" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="7" cy="7" r="4.8"/><path d="M10.8 10.8 14 14"/></svg>
+      </button>
       <button type="button" class="btn-ghost btn-icon sidebar-close" id="closeDrawerBtn" aria-label="Close song library">
         <svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="m4 4 12 12M16 4 4 16"/></svg>
       </button>
     </div>
 
     <div class="sidebar-body" id="sidebarBody">
-      <div class="sidebar-controls">
+      <div class="sidebar-controls" id="librarySearch" hidden>
         <div class="search-wrap">
           <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="7" cy="7" r="4.8"/><path d="M10.8 10.8 14 14"/></svg>
-          <label for="searchInput" class="sr-only">Search songs by title, band or technique</label>
+          <label for="searchInput" class="sr-only">Search songs by title, artist or filename</label>
           <input type="search" id="searchInput" class="text-input" placeholder="Search songs…" autocomplete="off">
         </div>
         <div class="filter-row" id="tuningChips" role="group" aria-label="Filter by tuning"></div>
@@ -1192,21 +1210,23 @@ a.hdr-btn { transition: background-color 120ms ease; }
       <nav class="sidebar-nav" aria-label="Songs">
         <ul class="song-list" id="songList"></ul>
       </nav>
-    </div>
-    <div class="load-block">
-      <button type="button" class="btn-secondary load-btn" id="openFolderBtn" aria-label="Open song folder" title="Open song folder" hidden>
-        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M1.5 12.5v-9h5l2 2h6v7Z"/></svg>
-        <span class="sidebar-label">Open song folder</span>
-      </button>
-      <button type="button" class="btn-secondary load-btn" id="loadFileBtn" aria-label="Add files" aria-describedby="loadHint" title="Add files">
-        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M8 11V2.5M4.5 6 8 2.5 11.5 6M2.5 10.5v3h11v-3"/></svg>
-        <span class="sidebar-label">Add files</span>
-      </button>
-      <p class="hint sidebar-label" id="loadHint">.gp · .gpx · .gp5 · .gp4 · .gp3</p>
-      <p class="load-status sidebar-label" id="loadStatus" role="status"></p>
-      <p class="load-status sidebar-label" id="selectionStatus" role="status"></p>
-      <input type="file" id="folderInput" webkitdirectory class="sr-only" tabindex="-1" aria-hidden="true">
-      <input type="file" id="fileInput" multiple accept=".gp,.gpx,.gp5,.gp4,.gp3,.json" class="sr-only" tabindex="-1" aria-hidden="true">
+      <div class="load-block">
+        <div class="import-actions">
+          <button type="button" class="btn-secondary load-btn" id="openFolderBtn" aria-label="Open song folder" title="Open song folder" aria-describedby="loadHint" hidden>
+            <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M1.5 12.5v-9h5l2 2h6v7Z"/></svg>
+            <span class="sidebar-label">Open folder</span>
+          </button>
+          <button type="button" class="btn-secondary load-btn" id="loadFileBtn" aria-describedby="loadHint" title="Add Song">
+            <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M8 11V2.5M4.5 6 8 2.5 11.5 6M2.5 10.5v3h11v-3"/></svg>
+            <span class="sidebar-label">Add Song</span>
+          </button>
+        </div>
+        <p class="sr-only" id="loadHint">Guitar Pro files with extensions .gp, .gpx, .gp5, .gp4 or .gp3.</p>
+        <p class="load-status sidebar-label" id="loadStatus" role="status"></p>
+        <p class="load-status sidebar-label" id="selectionStatus" role="status"></p>
+        <input type="file" id="folderInput" webkitdirectory class="sr-only" tabindex="-1" aria-hidden="true">
+        <input type="file" id="fileInput" multiple accept=".gp,.gpx,.gp5,.gp4,.gp3,.json" class="sr-only" tabindex="-1" aria-hidden="true">
+      </div>
     </div>
 
     <button type="button" class="btn-ghost library-help" id="shortcutsBtn" aria-label="Shortcuts and tips" title="Shortcuts and tips (?)">
@@ -1249,6 +1269,16 @@ a.hdr-btn { transition: background-color 120ms ease; }
       <section class="studio-panel" id="instrumentsPanel" aria-labelledby="instrumentsFoldBtn">
         <div class="fold-body" id="instrumentsBody" hidden>
           <p class="fold-summary" id="instrumentsSummary"></p>
+          <div class="mix-controls">
+            <label>Master volume
+              <input type="range" id="masterVolume" min="0" max="100" value="65">
+              <output id="masterVolumeValue" class="mono" aria-hidden="true">65%</output>
+            </label>
+            <select id="mixMode" class="select-input" aria-label="Track mix">
+              <option value="song">Song mix</option>
+              <option value="practice">Practice mix</option>
+            </select>
+          </div>
           <div class="soundfont-controls">
             <button type="button" class="btn-secondary" id="loadSoundFontBtn">Load SoundFont</button>
             <button type="button" class="btn-secondary" id="defaultSoundFontBtn" disabled>Use default sounds</button>
@@ -1283,6 +1313,9 @@ a.hdr-btn { transition: background-color 120ms ease; }
             <option value="Tab">Tab only</option>
             <option value="ScoreTab">Notes + tab</option>
           </select>
+          <button type="button" class="tb-btn btn-icon" id="focusLibraryBtn" aria-label="Open song library" title="Open song library" aria-controls="sidebar">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-width="1.65" aria-hidden="true"><path d="M3.5 6.5H9l2 2h9.5v11h-17zM8 13h8m-8 3h5"/></svg>
+          </button>
           <button type="button" class="tb-btn lamp-toggle" id="followBtn" aria-pressed="true" title="Follow the current bar and active frets"><span class="lamp" aria-hidden="true"></span>Follow</button>
           <button type="button" class="tb-btn" id="focusBtn" aria-keyshortcuts="F" aria-pressed="false" title="Focus mode (F)">
             <svg width="17" height="17" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none" aria-hidden="true"><path d="M9 4H4v5m11-5h5v5M4 15v5h5m6 0h5v-5"/></svg>
@@ -1469,6 +1502,7 @@ a.hdr-btn { transition: background-color 120ms ease; }
         <div class="kbd-row"><span>Metronome click</span><kbd>M</kbd></div>
         <div class="kbd-row"><span>Focus mode</span><kbd>F</kbd></div>
         <div class="kbd-row"><span>Exit Focus, clear loop, then stop</span><kbd>Esc</kbd></div>
+        <div class="kbd-row"><span>Search the song library</span><kbd>Ctrl / ⌘ + F</kbd></div>
         <div class="kbd-row"><span>Previous / next song</span><kbd>↑ / ↓</kbd></div>
         <div class="kbd-row"><span>Loop a focused section</span><kbd>Shift + Enter</kbd></div>
       </div>
@@ -1486,7 +1520,7 @@ a.hdr-btn { transition: background-color 120ms ease; }
       <details>
         <summary>Licenses and source</summary>
         <p>The Guitar Puuro application code, build script, and original Puuro Warm-up exercise are licensed under the GNU General Public License version 3 only (GPL-3.0-only), without warranty.</p>
-        <p>For the matching source and build instructions, open the <a href="https://github.com/akaraoglu/guitar_puuro/releases/tag/v1.1.0">Guitar Puuro v1.1.0 release</a> and choose <strong>Source code</strong> under Assets.</p>
+        <p>Local preview. The matching source is in the project folder with app.html and build.py.</p>
         <p><a href="https://github.com/akaraoglu/guitar_puuro">Guitar Puuro project repository</a></p>
         <pre style="white-space: pre-wrap">{{LICENSES}}</pre>
       </details>
@@ -1500,6 +1534,7 @@ a.hdr-btn { transition: background-color 120ms ease; }
 
 <script id="demoAsset" type="application/octet-stream">{{DEMO_GP}}</script>
 <script id="soundFontAsset" type="application/octet-stream">{{DEFAULT_SF3}}</script>
+<script id="guitarSoundFontAsset" type="application/octet-stream">{{GUITAR_SF3}}</script>
 <script id="alphaTabBundle">{{ALPHATAB_JS}}</script>
 <script>
 const DEMO = {
@@ -1517,7 +1552,6 @@ const DEMO = {
   'use strict';
 
   const STORAGE_KEY = 'guitar_puuro_public_v1';
-  const DEFAULT_SOUND_FONT_NAME = 'MuseScore General Lite';
   const NOTE_NAMES = ['C', 'C#', 'D', 'Eb', 'E', 'F', 'F#', 'G', 'Ab', 'A', 'Bb', 'B'];
   const shortTuning = t => (t || '').replace(' Standard', ' Std');
   const plural = (n, word) => `${n} ${word}${n === 1 ? '' : 's'}`;
@@ -1539,6 +1573,8 @@ const DEMO = {
     focus: false,
     markerMode: ['frets', 'notes', 'fingers'].includes(saved.markerMode) ? saved.markerMode : 'frets',
     speedPct: Number.isInteger(saved.speedPct) && saved.speedPct >= 25 && saved.speedPct <= 125 ? saved.speedPct : 100,
+    masterVolume: Number.isInteger(saved.masterVolume) && saved.masterVolume >= 0 && saved.masterVolume <= 100 ? saved.masterVolume : 65,
+    mixMode: saved.mixMode === 'practice' ? 'practice' : 'song',
     tempo: null,
     metronome: Boolean(saved.metronome),
     countIn: Boolean(saved.countIn),
@@ -1551,6 +1587,7 @@ const DEMO = {
     shownTrack: 0,
     trackMuted: new Set(),
     trackSolo: new Set(),
+    trackVolumes: [],
     sections: [],
     activeSection: -1,
     loop: null,
@@ -1566,7 +1603,7 @@ const DEMO = {
       localStorage.setItem(STORAGE_KEY, JSON.stringify({
         trackChoice: { 1: state.demoTrack }, themeMode: state.themeMode, finish: state.finish, speedPct: state.speedPct,
         metronome: state.metronome, countIn: state.countIn, follow: state.follow, view: state.view,
-        sidebarRail: state.sidebarRail, markerMode: state.markerMode
+        sidebarRail: state.sidebarRail, markerMode: state.markerMode, masterVolume: state.masterVolume, mixMode: state.mixMode
       }));
     } catch { /* storage unavailable */ }
   }
@@ -1590,7 +1627,7 @@ const DEMO = {
     drawerBackdrop: $('drawerBackdrop'), openDrawerBtn: $('openDrawerBtn'),
     openFolderBtn: $('openFolderBtn'), folderInput: $('folderInput'),
     loadFileBtn: $('loadFileBtn'), fileInput: $('fileInput'), loadStatus: $('loadStatus'), selectionStatus: $('selectionStatus'),
-    songList: $('songList'), searchInput: $('searchInput'),
+    songList: $('songList'), searchInput: $('searchInput'), searchToggle: $('searchToggle'), librarySearch: $('librarySearch'),
     songTitle: $('songTitle'), songArtist: $('songArtist'), songMeta: $('songMeta'),
     exportMidiBtn: $('exportMidiBtn'), downloadGpLink: $('downloadGpLink'),
     loadSoundFontBtn: $('loadSoundFontBtn'), defaultSoundFontBtn: $('defaultSoundFontBtn'),
@@ -1598,7 +1635,7 @@ const DEMO = {
     tuningChips: $('tuningChips'),
     lessonLink: $('lessonLink'), backingTrackLink: $('backingTrackLink'),
     instrumentsFoldBtn: $('instrumentsFoldBtn'), instrumentsBody: $('instrumentsBody'), instrumentsSummary: $('instrumentsSummary'),
-    trackList: $('trackList'),
+    trackList: $('trackList'), masterVolume: $('masterVolume'), masterVolumeValue: $('masterVolumeValue'), mixMode: $('mixMode'),
     scorePanel: $('scorePanel'), trackSelect: $('trackSelect'), loopStatus: $('loopStatus'), loopText: $('loopText'),
     clearLoopBtn: $('clearLoopBtn'), viewSelect: $('viewSelect'), followBtn: $('followBtn'),
     sectionTabs: $('sectionTabs'), fretTuningBadge: $('fretTuningBadge'), fretboardSvg: $('fretboardSvg'),
@@ -1730,6 +1767,7 @@ const DEMO = {
   let api = null;
   let soundFontRequest = null;
   let defaultSoundFont = null;
+  let guitarSoundFont = null;
   let usingDefaultSounds = true;
 
   function setSoundFontStatus(message, isError = false) {
@@ -1737,9 +1775,20 @@ const DEMO = {
     el.soundFontStatus.classList.toggle('is-error', isError);
   }
 
+  function completeSoundFontLoad(message, isError = false) {
+    usingDefaultSounds = soundFontRequest.stage !== 'custom';
+    soundFontRequest = null;
+    setSound('ready');
+    setSoundFontStatus(message, isError);
+  }
+
   function soundFontFailed() {
     if (!soundFontRequest) return;
-    if (!soundFontRequest.useDefault) {
+    if (soundFontRequest.stage === 'guitar') {
+      completeSoundFontLoad('Puuro guitar and bass sounds could not load. Using MuseScore General Lite.', true);
+      return;
+    }
+    if (soundFontRequest.stage === 'custom') {
       loadSoundFont(null, true);
       return;
     }
@@ -1750,7 +1799,7 @@ const DEMO = {
 
   async function loadSoundFont(file = null, recovering = false) {
     api.pause();
-    soundFontRequest = { name: file ? file.name : DEFAULT_SOUND_FONT_NAME, useDefault: !file, recovering };
+    soundFontRequest = { name: file?.name, stage: file ? 'custom' : 'base', recovering };
     setSound('loading');
     setSoundFontStatus(recovering ? 'That SoundFont could not load. Restoring default sounds…' : 'Loading sounds…', recovering);
     try {
@@ -1811,11 +1860,22 @@ const DEMO = {
 
     api.soundFontLoaded.on(() => {
       if (!soundFontRequest) return;
-      const { name, useDefault, recovering } = soundFontRequest;
-      soundFontRequest = null;
-      usingDefaultSounds = useDefault;
-      setSound('ready');
-      setSoundFontStatus(recovering ? 'That SoundFont could not load. Default sounds restored.' : name, recovering);
+      const { name, stage, recovering } = soundFontRequest;
+      if (stage === 'base') {
+        soundFontRequest.stage = 'guitar';
+        try {
+          if (!guitarSoundFont) {
+            guitarSoundFont = readEmbeddedAsset('guitarSoundFontAsset');
+            $('guitarSoundFontAsset').remove();
+          }
+          if (!api.loadSoundFont(guitarSoundFont, true)) soundFontFailed();
+        } catch {
+          soundFontFailed();
+        }
+        return;
+      }
+      completeSoundFontLoad(recovering ? 'That SoundFont could not load. Default sounds restored.'
+        : name || 'Puuro guitar and bass · MuseScore General Lite', recovering);
     });
     if (api.player) {
       setSound('loading');
@@ -1834,6 +1894,7 @@ const DEMO = {
     api.playerReady.on(() => {
       state.playerReady = true;
       applyPlayerSettings();
+      applyTrackMix();
       updateTransport();
       scheduleFretboard();
     });
@@ -1873,6 +1934,7 @@ const DEMO = {
   function applyPlayerSettings() {
     if (!api) return;
     api.playbackSpeed = state.speedPct / 100;
+    api.masterVolume = state.masterVolume / 100;
     api.metronomeVolume = state.metronome ? 1 : 0;
     api.countInVolume = state.countIn ? 1 : 0;
   }
@@ -1895,6 +1957,7 @@ const DEMO = {
     state.loop = null;
     state.trackMuted = new Set();
     state.trackSolo = new Set();
+    state.trackVolumes = [];
     el.sectionTabs.innerHTML = '';
     el.sectionTabs.hidden = true;
     el.trackList.innerHTML = '';
@@ -1937,7 +2000,7 @@ const DEMO = {
     resetForNewScore();
     showOverlay('<p>Drawing tab…</p>');
     renderHeader();
-    renderSongList();
+    updateSongSelection();
     showScore(score, Number.isInteger(choice) && choice >= 0 ? choice : 0);
     setLoadStatus(el.selectionStatus, '');
     if (song.source) announce(`Opened ${song.title}`);
@@ -2019,6 +2082,35 @@ const DEMO = {
   // ---------- Instruments ----------
   el.trackSelect.addEventListener('change', () => selectTrack(el.trackSelect.selectedIndex));
 
+  el.masterVolume.value = state.masterVolume;
+  el.masterVolumeValue.value = state.masterVolume + '%';
+  el.masterVolume.addEventListener('input', () => {
+    state.masterVolume = Number(el.masterVolume.value);
+    el.masterVolumeValue.value = state.masterVolume + '%';
+    if (api) api.masterVolume = state.masterVolume / 100;
+    persist();
+  });
+  el.mixMode.value = state.mixMode;
+  el.mixMode.addEventListener('change', () => {
+    state.mixMode = el.mixMode.value;
+    applyTrackMix();
+    persist();
+  });
+
+  function applyTrackVolume(track, index) {
+    const backing = state.mixMode === 'practice' && index !== state.shownTrack;
+    api.changeTrackVolume([track], (state.trackVolumes[index] ?? 1) * (backing ? .45 : 1));
+  }
+
+  function applyTrackMix() {
+    if (!state.scoreReady || !state.playerReady) return;
+    const { tracks } = api.score;
+    tracks.forEach((track, index) => {
+      if (index !== state.shownTrack) applyTrackVolume(track, index);
+    });
+    applyTrackVolume(tracks[state.shownTrack], state.shownTrack);
+  }
+
   function renderTrackMixer(score) {
     el.trackSelect.replaceChildren();
     el.trackSelect.disabled = score.tracks.length < 2;
@@ -2053,7 +2145,13 @@ const DEMO = {
         api.changeTrackSolo([t], on);
         renderInstrumentsSummary();
       });
-      vol.addEventListener('input', () => api.changeTrackVolume([t], Number(vol.value) / 100));
+      vol.addEventListener('input', () => {
+        state.trackVolumes[i] = Number(vol.value) / 100;
+        applyTrackVolume(t, i);
+        if (state.mixMode === 'practice' && i !== state.shownTrack) {
+          applyTrackVolume(score.tracks[state.shownTrack], state.shownTrack);
+        }
+      });
       el.trackList.appendChild(row);
     });
   }
@@ -2064,6 +2162,7 @@ const DEMO = {
     if (!state.song.source) { state.demoTrack = i; persist(); }
     setTrackView(api.score.tracks[i]);
     api.renderTracks([api.score.tracks[i]]);
+    if (state.mixMode === 'practice') applyTrackMix();
     [...el.trackList.children].forEach((row, j) => {
       row.classList.toggle('is-shown', j === i);
       row.querySelector('.track-pick').setAttribute('aria-pressed', String(j === i));
@@ -2807,31 +2906,31 @@ const DEMO = {
     return list;
   }
 
+  let visibleSongs = [];
+
   function renderSongList() {
-    const songs = filteredSongs();
-    el.songList.innerHTML = '';
-    if (!songs.length) {
-      el.songList.innerHTML = '<li class="empty-list">No songs match your search or tuning.</li>';
-      return;
-    }
-    for (const song of songs) {
-      const li = document.createElement('li');
-      const btn = document.createElement('button');
-      btn.type = 'button';
-      btn.className = 'song-item-btn';
-      if (song.path === state.song.path) btn.setAttribute('aria-current', 'true');
-      if (song.path) btn.title = song.path;
-      btn.innerHTML = `
+    visibleSongs = filteredSongs();
+    el.songList.innerHTML = visibleSongs.length ? visibleSongs.map((song, index) => `
+      <li><button type="button" class="song-item-btn" data-song-index="${index}"
+          ${song.path === state.song.path ? 'aria-current="true"' : ''} title="${escapeHtml(song.path || song.title)}">
         <span class="song-item-main">
           <span class="song-item-title">${escapeHtml(song.title)}</span>
           <span class="song-item-meta"><span>${escapeHtml(song.artist || song.path)}</span>${song.tempo ? `<span class="mono">${song.tempo} BPM</span>` : ''}</span>
         </span>
-        ${song.tuning ? `<span class="song-item-badges"><span class="tuning-tag">${escapeHtml(shortTuning(song.tuning))}</span></span>` : ''}`;
-      btn.addEventListener('click', async () => { if (await selectSong(song)) closeDrawer(); });
-      li.appendChild(btn);
-      el.songList.appendChild(li);
-    }
+        ${song.tuning ? `<span class="song-item-badges"><span class="tuning-tag">${escapeHtml(shortTuning(song.tuning))}</span></span>` : ''}
+      </button></li>`).join('') : '<li class="empty-list">No songs match your search or tuning.</li>';
   }
+
+  function updateSongSelection() {
+    el.songList.querySelector('[aria-current]')?.removeAttribute('aria-current');
+    const index = visibleSongs.findIndex(song => song.path === state.song.path);
+    el.songList.children[index]?.firstElementChild.setAttribute('aria-current', 'true');
+  }
+
+  el.songList.addEventListener('click', async event => {
+    const button = event.target.closest('.song-item-btn');
+    if (button && await selectSong(visibleSongs[Number(button.dataset.songIndex)])) closeDrawer();
+  });
 
   function setLoadStatus(element, text, isError = false) {
     element.textContent = text;
@@ -2881,6 +2980,7 @@ const DEMO = {
       setLoadStatus(el.loadStatus, 'No Guitar Pro files found. Choose .gp, .gpx, .gp5, .gp4 or .gp3 files.', true);
       return;
     }
+    setLoadStatus(el.loadStatus, fromFolder ? 'Reading song folder…' : 'Adding songs…');
     const songs = [];
     const warnings = [];
     const manifest = files.find(file => pathOf(file) === 'songlist.json');
@@ -2921,12 +3021,12 @@ const DEMO = {
     state.searchQuery = el.searchInput.value = '';
     renderTuningChips();
     setLoadStatus(el.loadStatus, [`${plural(state.library.length, 'song')} in your library.`, ...warnings].join(' '), warnings.length > 0);
+    renderSongList();
     if (fromFolder) {
       scoreRequest++;
       setLoadStatus(el.selectionStatus, '');
       if (state.song.source) { selectSong(DEMO); return; }
     }
-    renderSongList();
     if (!fromFolder && songs.length === 1 && await selectSong(songs[0])) closeDrawer();
   }
 
@@ -3102,12 +3202,13 @@ const DEMO = {
     el.sidebarToggle.setAttribute('aria-label', rail ? 'Open song library' : 'Collapse song library');
     el.sidebarToggle.title = rail ? 'Open song library' : 'Collapse song library';
   }
-  el.sidebarToggle.addEventListener('click', () => {
-    state.sidebarRail = !state.sidebarRail;
+  function setSidebarRail(rail) {
+    state.sidebarRail = rail;
     applySidebarRail();
     persist();
     window.dispatchEvent(new Event('resize'));
-  });
+  }
+  el.sidebarToggle.addEventListener('click', () => setSidebarRail(!state.sidebarRail));
 
   function drawerOpen() { return el.sidebar.classList.contains('is-open'); }
   function syncDrawerInert() {
@@ -3144,6 +3245,34 @@ const DEMO = {
   mobileQuery.addEventListener('change', syncDrawerInert);
 
   // ---------- Library filters ----------
+  function openLibrary() {
+    if (state.focus) toggleFocus();
+    if (mobileQuery.matches) {
+      if (!drawerOpen()) openDrawer();
+    } else {
+      if (state.sidebarRail) setSidebarRail(false);
+      el.loadFileBtn.focus({ preventScroll: true });
+    }
+  }
+
+  function setLibrarySearch(open) {
+    el.librarySearch.hidden = !open;
+    el.searchToggle.setAttribute('aria-expanded', String(open));
+    if (open) {
+      el.searchInput.focus();
+      el.searchInput.select();
+    } else {
+      if (state.searchQuery || state.tuningFilter !== 'ALL') {
+        state.searchQuery = el.searchInput.value = '';
+        state.tuningFilter = 'ALL';
+        renderTuningChips();
+        renderSongList();
+      }
+      el.searchToggle.focus();
+    }
+  }
+  $('focusLibraryBtn').addEventListener('click', openLibrary);
+  el.searchToggle.addEventListener('click', () => setLibrarySearch(el.librarySearch.hidden));
   el.searchInput.addEventListener('input', e => { state.searchQuery = e.target.value; renderSongList(); });
   function renderTuningChips() {
     const counts = new Map();
@@ -3192,6 +3321,17 @@ const DEMO = {
   // ---------- Keyboard ----------
   document.addEventListener('keydown', e => {
     if (document.querySelector('dialog[open]') || e.defaultPrevented) return;
+    if ((e.ctrlKey || e.metaKey) && !e.altKey && !e.shiftKey && e.key.toLowerCase() === 'f') {
+      e.preventDefault();
+      openLibrary();
+      setLibrarySearch(true);
+      return;
+    }
+    if (e.key === 'Escape' && !el.librarySearch.hidden && el.sidebar.contains(document.activeElement)) {
+      e.preventDefault();
+      setLibrarySearch(false);
+      return;
+    }
     if (drawerOpen()) {
       if (e.key === 'Escape') {
         e.preventDefault();
@@ -3270,6 +3410,7 @@ const DEMO = {
   syncDrawerInert();
   setFold(el.instrumentsFoldBtn, el.instrumentsBody, false);
   renderTuningChips();
+  renderSongList();
   renderInstrumentsSummary();
   selectSong(DEMO);
 })();
