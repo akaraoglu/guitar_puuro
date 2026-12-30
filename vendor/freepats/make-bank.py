@@ -25,7 +25,7 @@ def records(fmt, rows):
     return b"".join(struct.pack(fmt, *row) for row in rows)
 
 
-def encode_sample(data, start, end, rate, right=None):
+def encode_sample(data, start, end, rate, right, treble_shelf):
     left_pcm = data[start * 2:end * 2]
     pcm = bytearray(left_pcm)
     if right is not None:
@@ -33,14 +33,15 @@ def encode_sample(data, start, end, rate, right=None):
         values = zip(struct.iter_unpack("<h", left_pcm), struct.iter_unpack("<h", right_pcm))
         pcm = records("<h", (((l[0] + r[0]) // 2,) for l, r in values))
     args = ["ffmpeg", "-v", "error", "-f", "s16le", "-ar", str(rate), "-ac", "1", "-i", "pipe:0"]
-    if right is not None:
+    if treble_shelf is not None:
+        frequency, gain = treble_shelf
         duration = (end - start) / rate
-        args += ["-af", f"afade=t=out:st={max(0, duration - .2)}:d=0.2"]
+        args += ["-af", f"treble=f={frequency}:g={gain}:w=0.707,afade=t=out:st={max(0, duration - .2)}:d=0.2"]
     args += ["-ar", str(RATE), "-c:a", "libvorbis", "-q:a", "4", "-fflags", "+bitexact", "-f", "ogg", "pipe:1"]
     return subprocess.run(args, input=pcm, stdout=subprocess.PIPE, check=True).stdout
 
 
-def read_samples(path, distorted):
+def read_samples(path, treble_shelf):
     with path.open("rb") as file, mmap.mmap(file.fileno(), 0, access=mmap.ACCESS_READ) as data:
         lists = {data[a:a+4]: (a+4, b) for tag, a, b in chunks(data, 12, len(data)) if tag == b"LIST"}
         sample_start, sample_end = next((a, b) for tag, a, b in chunks(data, *lists[b"sdta"]) if tag == b"smpl")
@@ -50,7 +51,7 @@ def read_samples(path, distorted):
         try:
             for name, start, end, loop_start, loop_end, rate, pitch, cents, link, kind in headers:
                 name = name.rstrip(b"\0")
-                if distorted:
+                if treble_shelf is not None:
                     if kind != 4 or not name.endswith(b"_01_L"):
                         continue
                     end = min(end, start + 8 * rate)
@@ -62,7 +63,8 @@ def read_samples(path, distorted):
                     right = None
                     layer = 0
                     loop = (loop_start - start, loop_end - start)
-                yield pitch, cents, layer, name, loop, encode_sample(samples, start, end, rate, right)
+                encoded = encode_sample(samples, start, end, rate, right, treble_shelf)
+                yield pitch, cents, layer, name, loop, encoded
         finally:
             samples.release()
 
@@ -72,21 +74,20 @@ def build(clean, overdrive, distorted, finger_bass, picked_bass):
     instruments, ibag, igen, samples = [], [], [], []
     ogg = bytearray()
     patches = [
-        (27, b"Puuro Clean Guitar", clean, -1050, 15),
-        (29, b"Puuro Overdrive", overdrive, -1400, 60),
-        (30, b"Puuro Distortion", distorted, -1400, 65),
-        (33, b"Puuro Finger Bass", finger_bass, -1200, 35),
-        (34, b"Puuro Picked Bass", picked_bass, -2084, 35),
+        (27, b"Puuro Clean Guitar", clean, -1050, 45, None),
+        (29, b"Puuro Overdrive", overdrive, -1400, 30, (3800, -3)),
+        (30, b"Puuro Distortion", distorted, -1400, 45, (3500, -4.5)),
+        (33, b"Puuro Finger Bass", finger_bass, -1200, 35, None),
+        (34, b"Puuro Picked Bass", picked_bass, -2084, 35, None),
     ]
-    for program, name, path, release, attenuation in patches:
-        driven = program in (29, 30)
+    for program, name, path, release, attenuation, treble_shelf in patches:
         presets.append((name, program, 0, len(pbag), 0, 0, 0))
         pbag.append((len(pgen), 0))
         pgen.append((41, len(instruments)))
         instruments.append((name, len(ibag)))
         ibag.append((len(igen), 0))
         igen += [(38, release), (48, attenuation)]
-        path_samples = list(read_samples(path, driven))
+        path_samples = list(read_samples(path, treble_shelf))
         for layer in sorted({row[2] for row in path_samples}):
             zones = sorted(row for row in path_samples if row[2] == layer)
             low = 0
@@ -94,7 +95,7 @@ def build(clean, overdrive, distorted, finger_bass, picked_bass):
                 high = (pitch + zones[index+1][0]) // 2 if index + 1 < len(zones) else 127
                 ibag.append((len(igen), 0))
                 igen.append((43, low | high << 8))
-                if driven:
+                if treble_shelf is not None:
                     igen.append((44, (86 | 127 << 8) if layer else (85 << 8)))
                 elif program == 27 and pitch <= 71:
                     igen.append((54, 1))
