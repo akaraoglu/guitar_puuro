@@ -19,10 +19,11 @@ Tap or click **Play** when the sounds finish loading.
 
 Open **Appearance** using the theme name in the top right or the steaming bowl on a phone. The player starts in **Vintage** dark. Choose Vintage, Metal, Grunge, Rock or Pop and switch between light and dark. The finish changes the colors, wood, hardware and inlays while your sound stays the same. The browser remembers your choice when local storage is available.
 
-- Select **Focus** or press **F** to give the fretboard and score more room. Use **Exit focus**, **F** or **Esc** to return to your layout and keep your loop.
+- Select **Focus** or press **F** to give the fretboard and score more room. The beat counter follows the current bar. Use **Exit focus**, **F** or **Esc** to return to your layout and keep your loop.
 - Turn on **Follow** to scroll the score and keep active frets in view. Turn it off to explore the neck manually.
 - Switch the fretboard between **Frets**, **Notes** and **Fingers**. In Fingers view, 1–4 run from index to pinky, T means thumb, 0 means open string and a dash means the finger is unknown. **Suggested** means the player inferred at least one fingering.
-- Play the filled markers and look ahead to the outlines. Side bars mark a finger that stays put. Pause to read the next move. S2 means string 2.
+- Play the filled markers and look ahead to the outlines. A moving light traces a change of position for the same finger. Side bars mean keep the finger down. Pause to read the next move. S2 means string 2.
+- When paused, use **Previous note** and **Next note** beside the phrase controls, or press **,** and **.**, to step through notes and chords. If a loop is active, stepping stops at its boundaries.
 - Tap the speed percentage to pick a preset, drag the slider or enter a value from 25% to 125%. The − and + buttons change speed by five percentage points. The BPM display follows tempo changes in the score.
 - Select **Loop** to repeat the current section or the whole song if there are no sections. Select it again to clear the loop.
 - Open **Song files** for GP and MIDI downloads and any lesson or backing track links.

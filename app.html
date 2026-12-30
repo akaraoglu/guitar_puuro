@@ -935,7 +935,42 @@ a.hdr-btn { transition: background-color 120ms ease; }
 .score-toolbar-right { margin-left: auto; }
 .panel-title { font-size: var(--t-base); }
 .phrase-bar { display: flex; align-items: center; padding-top: .35rem; }
-.phrase-bar:has([hidden]) { display: none; }
+.score-panel.is-notation .phrase-bar:has(#sectionTabs[hidden]) { display: none; }
+.note-steps {
+  display: flex; align-items: center; margin-left: auto; flex-shrink: 0;
+  font-size: var(--t-xs); font-weight: 600; color: var(--muted);
+  border-radius: var(--knob-radius); background: var(--bg);
+}
+.note-steps button { width: 44px; height: 44px; padding: 0; color: var(--text); }
+.note-steps button:disabled { color: var(--muted); }
+.note-steps button:hover:enabled { color: var(--accent); background: var(--surface-alt); }
+.is-notation .note-steps { display: none; }
+#beatGuide { display: none; }
+.is-focused #beatGuide:not([hidden]) {
+  display: flex; align-items: center; gap: .6rem; color: var(--text);
+  font-size: var(--t-xs); font-weight: 600; white-space: nowrap;
+}
+#beatLights { display: flex; gap: 4px; align-items: center; }
+#beatLights i { width: 6px; height: 9px; background: var(--border); border-radius: 2px; }
+#beatLights i:first-child { height: 15px; }
+#beatLights i.active { background: var(--cursor); box-shadow: 0 0 7px color-mix(in srgb, var(--cursor) 45%, transparent); }
+#beatLights:empty { display: none; }
+.is-focused .at-cursor-bar {
+  background: color-mix(in srgb, var(--cursor) 19%, transparent);
+  box-shadow: inset 0 2px var(--cursor);
+}
+@media (max-width: 760px) {
+  .is-focused .score-toolbar-left { display: none; }
+  .section-tab { height: 38px; }
+}
+@media (max-width: 480px) {
+  #beatLights i { width: 4px; }
+  #beatLights:has(i:nth-child(7)) { display: none; }
+  .is-focused #beatGuide:not([hidden]) { gap: .35rem; }
+}
+@media (max-width: 359px) {
+  #beatLights, .note-steps span { display: none; }
+}
 #loopBtn { flex: none; height: 44px; }
 @media (max-width: 560px), (max-height: 550px) and (orientation: landscape) {
   #loopBtn .loop-label { display: none; }
@@ -983,7 +1018,6 @@ a.hdr-btn { transition: background-color 120ms ease; }
   .score-toolbar .select-input, .tb-btn { padding-inline: .45rem; height: 38px; }
   .score-toolbar .select-input { min-width: 0; }
   .is-focused .score-toolbar-right { width: auto; }
-  .is-focused .score-toolbar-left { display: flex; flex: 1; }
   #loopText { max-width: 30vw; }
   .readout-well { padding-inline: .4rem; }
   .readout-pos { gap: .3rem; }
@@ -1009,7 +1043,6 @@ a.hdr-btn { transition: background-color 120ms ease; }
   #totalTime { display: none; }
 }
 @media (max-width: 380px) {
-  .is-focused .score-toolbar-left { display: none; }
   .readout-sep, #elapsedTime { display: none; }
 }
 @media (max-height: 670px) and (orientation: portrait) {
@@ -1039,8 +1072,11 @@ a.hdr-btn { transition: background-color 120ms ease; }
     display: grid; grid-column: 1 / -1; grid-template-columns: minmax(0, 1fr) auto;
     grid-template-rows: 42px auto 1fr; align-self: stretch; min-height: 310px; padding-block: 2px;
   }
-  .score-toolbar { grid-area: 1 / 2; margin-left: .45rem; }
-  .phrase-bar { grid-area: 1 / 1; padding: 0; }
+  .score-toolbar { grid-area: 1 / 2; flex-wrap: nowrap; gap: .3rem; margin-left: .35rem; }
+  .phrase-bar { grid-area: 1 / 1; padding: 0; min-width: 0; }
+  .note-steps span, #beatLights { display: none; }
+  .note-steps button { width: 40px; height: 40px; }
+  .section-tab { height: 32px; }
   .transport-bar #loopBtn { display: inline-flex; height: 40px; }
   .fretboard-bar, .score-scroll { grid-column: 1 / -1; min-width: 0; }
   .fretboard-bar { margin: 0; }
@@ -1049,6 +1085,7 @@ a.hdr-btn { transition: background-color 120ms ease; }
 }
 @media (max-height: 550px) and (orientation: landscape) and (max-width: 520px) {
   #barReadout, .readout-sep { display: none; }
+  .is-focused .score-toolbar #beatGuide:not([hidden]) { display: none; }
   .transport-bar { padding-inline: .4rem; }
   .transport-left { display: none; }
 }
@@ -1191,6 +1228,10 @@ a.hdr-btn { transition: background-color 120ms ease; }
 
     <section class="studio-panel score-panel" id="scorePanel" aria-labelledby="scoreHeading" tabindex="-1">
       <div class="score-toolbar">
+        <div id="beatGuide" role="img" aria-label="Beat" hidden>
+          <span id="beatLights" aria-hidden="true"></span>
+          <span class="mono" id="beatCount"></span>
+        </div>
         <div class="score-toolbar-left">
           <h2 class="panel-title" id="scoreHeading"><span id="scoreType">Tablature</span></h2>
           <select class="select-input" id="trackSelect" aria-label="Displayed track" disabled></select>
@@ -1239,6 +1280,15 @@ a.hdr-btn { transition: background-color 120ms ease; }
       </div>
       <div class="phrase-bar">
         <div class="section-tabs" id="sectionTabs" role="toolbar" aria-label="Song sections: Enter jumps, Shift+Enter or double-click loops" hidden></div>
+        <div class="note-steps" role="group" aria-label="Step through notes while paused">
+          <button type="button" id="prevNote" aria-label="Previous note" title="Previous note (,)" aria-keyshortcuts="," disabled>
+            <svg width="20" height="20" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M4 3h2v14H4zm12 0v14L7 10z"/></svg>
+          </button>
+          <span>Note</span>
+          <button type="button" id="nextNote" aria-label="Next note" title="Next note (.)" aria-keyshortcuts="." disabled>
+            <svg width="20" height="20" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M14 3h2v14h-2zM4 3l9 7-9 7z"/></svg>
+          </button>
+        </div>
       </div>
     </section>
 
@@ -1373,6 +1423,7 @@ a.hdr-btn { transition: background-color 120ms ease; }
     <div class="dialog-body">
       <div class="kbd-grid">
         <div class="kbd-row"><span>Play / pause</span><kbd>Space</kbd></div>
+        <div class="kbd-row"><span>Previous / next note when paused</span><kbd>, / .</kbd></div>
         <div class="kbd-row"><span>Back / forward 5 s</span><kbd>← / →</kbd></div>
         <div class="kbd-row"><span>Previous / next section</span><kbd>Shift + ← / →</kbd></div>
         <div class="kbd-row"><span>Speed −5% / +5%</span><kbd>[ / ]</kbd></div>
@@ -1386,7 +1437,8 @@ a.hdr-btn { transition: background-color 120ms ease; }
         <li>Play the lit markers. Outlines fade in ahead of the beat. A moving light connects positions for the same finger. Twin side bars mean keep the finger down. Pick again if the tab calls for it.</li>
         <li>Choose Frets, Notes or Fingers above the neck. In Fingers, 0 is open, T is thumb, 1–4 run from index to pinky and a dash means unknown. “Suggested” marks estimated fingering. Pause for movement details.</li>
         <li>Use − and + to change speed by five percentage points. Select the percentage for presets, a precise slider, or a typed value from 25% to 125%. Choose 100% to restore the original speed.</li>
-        <li>Choose Focus to expand the neck and score. Follow keeps the current frets in sight.</li>
+        <li>When paused, use Previous note and Next note to study one note or chord at a time.</li>
+        <li>Choose Focus to expand the neck and score and see the current beat. Follow keeps the current frets in sight.</li>
         <li>Click Loop to repeat the current section, or the song if it has no sections.</li>
         <li>Click a note in the tab to jump there.</li>
         <li>Drag across notes to loop that part. Double-click a section name to loop the whole section.</li>
@@ -1601,7 +1653,10 @@ const DEMO = {
     button.setAttribute('aria-pressed', String(state.focus));
     button.querySelector('span').textContent = state.focus ? 'Exit focus' : 'Focus';
     button.focus({ preventScroll: true });
-    if (state.focus) $('main-workspace').scrollTop = 0;
+    if (state.focus) {
+      $('main-workspace').scrollTop = 0;
+      if (state.scoreReady) updateBarReadout(fb.lastTick);
+    }
     window.dispatchEvent(new Event('resize'));
     scheduleFretboard();
   }
@@ -1727,8 +1782,16 @@ const DEMO = {
     }
     api.scoreLoaded.on(score => onScoreLoaded(score));
     api.renderStarted.on(() => { if (!el.scoreOverlay.dataset.sticky && !state.scoreReady) showOverlay('<p>Drawing tab…</p>'); });
-    api.renderFinished.on(() => { if (!el.scoreOverlay.dataset.sticky) hideOverlay(); });
-    api.playerReady.on(() => { state.playerReady = true; applyPlayerSettings(); updateTransport(); });
+    api.renderFinished.on(() => {
+      if (!el.scoreOverlay.dataset.sticky) hideOverlay();
+      if (state.focus) scheduleScoreFollow();
+    });
+    api.playerReady.on(() => {
+      state.playerReady = true;
+      applyPlayerSettings();
+      updateTransport();
+      scheduleFretboard();
+    });
     api.playerStateChanged.on(e => {
       const started = e.state === 1 && !state.isPlaying;
       state.isPlaying = e.state === 1;
@@ -1747,9 +1810,14 @@ const DEMO = {
       }
       fb.lastTick = e.currentTick;
       updateBarReadout(e.currentTick);
+      if (e.isSeek && state.follow && !state.isPlaying) scheduleScoreFollow();
       scheduleFretboard();
     });
-    api.midiLoaded.on(() => { invalidateTimeline(); scheduleFretboard(); });
+    api.midiLoaded.on(() => {
+      invalidateTimeline();
+      if (state.scoreReady) updateBarReadout(fb.lastTick);
+      scheduleFretboard();
+    });
     api.playbackRangeChanged.on(e => onRangeChanged(e.playbackRange));
     api.error.on(err => {
       const msg = err && err.message ? err.message : String(err);
@@ -1788,6 +1856,7 @@ const DEMO = {
     el.trackSelect.replaceChildren();
     el.trackSelect.disabled = true;
     el.barReadout.textContent = '–';
+    $('beatGuide').hidden = true;
     el.elapsedTime.textContent = '0:00';
     el.totalTime.textContent = ' / 0:00';
     el.progressFill.style.width = '0';
@@ -2098,11 +2167,28 @@ const DEMO = {
     if (!api.score || !played || !played.length) return;
     const last = played[played.length - 1];
     const current = played.find(m => tick >= m.start && tick < m.end) || (tick >= last.end ? last : played[0]);
+    if (state.focus) updateBeatGuide(current, tick);
     const mbIndex = current.masterBar.index;
     const total = api.score.masterBars.length;
     el.barReadout.textContent = `${String(mbIndex + 1).padStart(String(total).length, '\u2007')} / ${total}`;
     const secIdx = state.sections.findIndex(s => mbIndex >= s.index && mbIndex <= s.endIndex);
     if (secIdx !== state.activeSection) markActiveSection(secIdx);
+  }
+
+  function updateBeatGuide(bar, tick) {
+    const guide = $('beatGuide');
+    const beats = bar.masterBar.timeSignatureNumerator;
+    const unit = TICKS_PER_QUARTER * 4 / bar.masterBar.timeSignatureDenominator;
+    const beat = Math.min(beats, 1 + Math.floor(Math.max(0, tick - bar.start) / unit));
+    const count = `Beat ${beat} / ${beats}`;
+    if (!guide.hidden && $('beatCount').textContent === count) return;
+    guide.hidden = false;
+    guide.setAttribute('aria-label', `Beat ${beat} of ${beats}`);
+    $('beatCount').textContent = count;
+    const lights = $('beatLights');
+    const size = beats <= 9 ? beats : 0;
+    if (lights.childElementCount !== size) lights.innerHTML = '<i></i>'.repeat(size);
+    for (let i = 0; i < size; i++) lights.children[i].classList.toggle('active', i === beat - 1);
   }
 
   function noteTech(n) {
@@ -2548,6 +2634,43 @@ const DEMO = {
     return { current, now, next, end, marks, lights, sparks, range, playing: state.isPlaying };
   }
 
+  function scheduleScoreFollow() {
+    requestAnimationFrame(() => requestAnimationFrame(followPausedScore));
+  }
+
+  function followPausedScore() {
+    if (!state.scoreReady || !state.follow || state.isPlaying) return;
+    if (fb.lastTick <= 1) el.scoreScroll.scrollTop = 0;
+    else api.scrollToCursor();
+  }
+
+  function adjacentAttack(frames, index, direction, range) {
+    for (let i = index; frames[i]; i += direction) {
+      const frame = frames[i];
+      if (range && (frame.tick < range.startTick || frame.tick >= range.endTick)) break;
+      if (frame.attacks.length) return frame.tick;
+    }
+    return null;
+  }
+
+  function updateNoteSteps(frames, index, tick, loop) {
+    const enabled = !state.isPlaying && state.playerReady;
+    const onAttack = index > 0 && tick - frames[index - 1].tick <= 1;
+    const previous = onAttack ? index - 2 : index - 1;
+    fb.previousTick = enabled ? adjacentAttack(frames, previous, -1, loop) : null;
+    fb.nextTick = enabled ? adjacentAttack(frames, index, 1, loop) : null;
+    $('prevNote').disabled = fb.previousTick == null;
+    $('nextNote').disabled = fb.nextTick == null;
+  }
+
+  function stepNote(tick) {
+    if (tick == null || state.isPlaying || !state.scoreReady || !state.playerReady) return;
+    api.tickPosition = tick;
+  }
+
+  $('prevNote').addEventListener('click', () => stepNote(fb.previousTick));
+  $('nextNote').addEventListener('click', () => stepNote(fb.nextTick));
+
   function renderFretboardNotes() {
     if (!fb.notesLayer) return;
     const frames = ensureTimeline() || [];
@@ -2561,6 +2684,7 @@ const DEMO = {
       else hi = mid;
     }
     const scene = fb.scene;
+    if (!state.isPlaying || !scene?.playing) updateNoteSteps(frames, lo, tick, loop);
     if (!scene || scene.current !== frames[lo - 1] || scene.playing !== state.isPlaying ||
         scene.range?.startTick !== range?.startTick || scene.range?.endTick !== range?.endTick) {
       fb.scene = prepareScene(frames, lo, range);
@@ -2877,6 +3001,7 @@ const DEMO = {
     state.follow = !state.follow;
     if (api) { api.settings.player.scrollMode = state.follow ? alphaTab.ScrollMode.Continuous : alphaTab.ScrollMode.Off; api.updateSettings(); }
     if (state.follow && state.isPlaying) bringScoreIntoView();
+    else followPausedScore();
     scheduleFretboard();
     persist();
     updateTransport();
@@ -3026,6 +3151,11 @@ const DEMO = {
       return;
     }
     if (tag === 'INPUT') return;
+    if ((e.key === ',' || e.key === '.') && !e.altKey && !e.ctrlKey && !e.metaKey) {
+      e.preventDefault();
+      stepNote(e.key === ',' ? fb.previousTick : fb.nextTick);
+      return;
+    }
     if (a?.closest('#speedControl') && e.key.startsWith('Arrow') && !e.altKey && !e.ctrlKey && !e.metaKey) {
       e.preventDefault();
       setSpeed(state.speedPct + (e.key === 'ArrowRight' || e.key === 'ArrowUp' ? 1 : -1));
