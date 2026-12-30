@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Guitar Puuro — Guitar Pro Study Console</title>
+<title>Guitar Puuro</title>
 <link rel="icon" href="data:,">
 <style>
 /*
@@ -27,118 +27,123 @@
  * SOFTWARE.
  */
 
+:root[data-theme="vintage"] {
+  --bg: #E9E8E1;
+  --accent: #745019;
+}
 [data-theme="vintage"] {
-  --bg: #E6F1EB;
-  --accent: #155858;
-  --fretboard-wood: #40271E;
-  --hardware: #E3C691;
-  --knob-radius: 6px;
+  --fretboard-wood: #483023;
+  --hardware: #C2AA84;
 }
 
-[data-mode="dark"] [data-theme="vintage"], [data-mode="dark"][data-theme="vintage"] {
-  --bg: #0B2727;
-  --surface: #133737;
-  --surface-alt: #20524B;
-  --text: #F4EAD4;
-  --accent: #F5BC60;
+:root[data-mode="dark"][data-theme="vintage"] {
+  --bg: #141617;
+  --surface: #1C1F20;
+  --surface-alt: #2A2D2D;
+  --text: #F1EEE6;
+  --accent: #E8BB75;
 }
 
+:root[data-theme="metal"] {
+  --bg: #E7EBEF;
+  --accent: #912339;
+}
 [data-theme="metal"] {
-  --bg: #E9EDF2;
-  --accent: #A31028;
-  --fretboard-wood: #252322;
-  --hardware: #C4CBD5;
-  --knob-radius: 2px;
+  --fretboard-wood: #252728;
+  --hardware: #B1BEC8;
 }
 
-[data-mode="dark"] [data-theme="metal"], [data-mode="dark"][data-theme="metal"] {
-  --bg: #15181D;
-  --surface: #222730;
-  --surface-alt: #383D48;
-  --text: #F4F6FC;
-  --accent: #FF7575;
+:root[data-mode="dark"][data-theme="metal"] {
+  --bg: #15181C;
+  --surface: #1E2329;
+  --surface-alt: #2D343D;
+  --text: #F0F3F6;
+  --accent: #FA8993;
 }
 
+:root[data-theme="grunge"] {
+  --bg: #E9E8DD;
+  --accent: #5E531E;
+}
 [data-theme="grunge"] {
-  --bg: #F2EFDD;
-  --accent: #695411;
-  --fretboard-wood: #48342D;
-  --hardware: #C2AF82;
-  --knob-radius: 3px;
+  --fretboard-wood: #49382B;
+  --hardware: #B2A077;
 }
 
-[data-mode="dark"] [data-theme="grunge"], [data-mode="dark"][data-theme="grunge"] {
-  --bg: #242820;
-  --surface: #32392E;
-  --surface-alt: #414934;
-  --text: #EEEAD5;
-  --accent: #D9C36C;
+:root[data-mode="dark"][data-theme="grunge"] {
+  --bg: #1B1E18;
+  --surface: #23271F;
+  --surface-alt: #33392C;
+  --text: #EEECDD;
+  --accent: #D5C075;
 }
 
+:root[data-theme="rock"] {
+  --bg: #EEE7E1;
+  --accent: #863D21;
+}
 [data-theme="rock"] {
-  --bg: #FFF0DF;
-  --accent: #933313;
-  --fretboard-wood: #4B291E;
-  --hardware: #E5DAC2;
-  --knob-radius: 9px;
+  --fretboard-wood: #542D25;
+  --hardware: #C5A58C;
 }
 
-[data-mode="dark"] [data-theme="rock"], [data-mode="dark"][data-theme="rock"] {
-  --bg: #30171A;
-  --surface: #422327;
-  --surface-alt: #642F28;
-  --text: #FFF0D7;
-  --accent: #FF9C59;
+:root[data-mode="dark"][data-theme="rock"] {
+  --bg: #221A19;
+  --surface: #2C2120;
+  --surface-alt: #3C2B28;
+  --text: #FAEBE2;
+  --accent: #F5AA82;
 }
 
+:root[data-theme="pop"] {
+  --bg: #E8EEEB;
+  --accent: #126659;
+}
 [data-theme="pop"] {
-  --bg: #F3F3FF;
-  --accent: #006962;
-  --fretboard-wood: #ECC790;
-  --hardware: #DDE9FF;
-  --knob-radius: 16px;
+  --fretboard-wood: #B69159;
+  --hardware: #E0CDAF;
 }
 
-[data-mode="dark"] [data-theme="pop"], [data-mode="dark"][data-theme="pop"] {
-  --bg: #1B203B;
-  --surface: #2A3153;
-  --surface-alt: #38436B;
-  --text: #F7F6FF;
-  --accent: #65E0D5;
+:root[data-mode="dark"][data-theme="pop"] {
+  --bg: #172124;
+  --surface: #1F2C30;
+  --surface-alt: #2E3E43;
+  --text: #EDF5F2;
+  --accent: #8DE5D1;
 }
 
 :root {
-  --surface: #fffdf7;
-  --surface-alt: #ede8dc;
-  --text: #202520;
-  --muted: #50584f;
-  --border: #b1aea4;
-  --score: #fff7e5;
-  --staff: #928978;
+  --surface: #F6F4EE;
+  --surface-alt: #E5E3DA;
+  --text: #202321;
+  --muted: #555E57;
+  --border: #C5C5BA;
+  --score: #FDFBF6;
+  --staff: #77786D;
   --success: #436306;
   --success-bg: #edeecf;
   --warning: #765600;
   --warning-bg: #faeec6;
   --error: #a52c23;
   --error-bg: #ffe1d5;
-  --cursor: #216742;
+  --cursor: #745019;
   --on-accent: #ffffff;
   --accent-fill: var(--accent);
   --shadow-float: 0 16px 40px #0004;
 }
 
 :root[data-mode="dark"] {
-  --muted: #c2c8c2;
+  --muted: #B8B7AE;
   --border: color-mix(in srgb, var(--text) 21%, var(--bg));
-  --score: color-mix(in srgb, var(--bg) 86%, black);
-  --staff: #828e87;
+  --score: color-mix(in srgb, var(--surface) 96%, var(--text));
+  --staff: #898F88;
   --success: #b9e583;
   --success-bg: #252d09;
   --warning: #ffce64;
   --warning-bg: #3a2d04;
   --error: #ffa79e;
   --error-bg: #3e1715;
-  --cursor: #86e8ab;
+  --cursor: #E8BB75;
   --on-accent: #101416;
   --shadow-float: 0 16px 40px #0008;
 }
@@ -148,6 +153,7 @@ html[data-mode="dark"] { color-scheme: dark; }
 
 :root {
   --font-sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-display: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
   --font-mono: ui-monospace, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace;
   --t-xs: 0.75rem;
   --t-sm: 0.875rem;
@@ -155,13 +161,14 @@ html[data-mode="dark"] { color-scheme: dark; }
   --t-lg: 1.125rem;
   --t-xl: 1.5rem;
   --radius-sm: 4px;
-  --radius-md: 6px;
+  --radius-md: 7px;
+  --knob-radius: var(--radius-md);
   --radius-lg: 8px;
   --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
   --ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
-  --sidebar-w: 304px;
-  --transport-h: 80px;
-  --rail-w: 52px;
+  --sidebar-w: 260px;
+  --transport-h: calc(70px + env(safe-area-inset-bottom));
+  --rail-w: 68px;
 }
 
 *, *::before, *::after { box-sizing: border-box; }
@@ -247,8 +254,7 @@ a { color: var(--accent); text-decoration: underline; text-underline-offset: 3px
 }
 
 .brand-mark { display: flex; align-items: center; gap: 0.25rem; color: var(--text); min-width: 0; }
-.bowl { width: 65px; flex: none; }
-.wordmark { width: 160px; max-width: calc(100% - 69px); transform: rotate(-3deg); }
+.bowl { display: block; flex: none; }
 @media (forced-colors: active) {
   .bowl { --accent: CanvasText; --bg: Canvas; }
 }
@@ -500,11 +506,6 @@ kbd { font-family: var(--font-mono); font-size: var(--t-xs); padding: 0.15rem 0.
 @media (max-width: 500px) {
   #fingerCue:has(span:nth-of-type(2)) .fb-name { position: absolute; clip-path: inset(50%); }
 }
-@media (max-height: 550px) and (orientation: landscape) {
-  .neck-guide { min-height: 28px; padding-block: 0; }
-  #markerMode { height: 26px; }
-}
-
 /* ---------- Shell: sidebar + scrolling main, fixed transport ---------- */
 html, body { height: 100%; }
 body { overflow: hidden; }
@@ -524,7 +525,6 @@ body { overflow: hidden; }
 .library-help { gap: 0.5rem; padding: 1rem; justify-content: flex-start; border-top: 1px solid var(--border); }
 .library-help kbd { margin-left: auto; }
 .sidebar.is-rail .library-help { padding-inline: 0; justify-content: center; }
-.sidebar.is-rail .bowl { width: 40px; }
 .sidebar-body { display: flex; flex-direction: column; flex: 1; min-height: 0; }
 .sidebar-controls { padding: 0.6rem 0.75rem; gap: 0.45rem; }
 
@@ -541,9 +541,6 @@ body { overflow: hidden; }
 .sidebar.is-rail .sidebar-label,
 .sidebar.is-rail .sidebar-body { display: none; }
 .sidebar.is-rail .sidebar-brand { flex-direction: column; padding: 0.5rem 0; border-bottom: 0; }
-.sidebar.is-rail .load-block { margin-top: auto; padding: 0.25rem 0.35rem; border-bottom: 0; align-items: center; }
-.sidebar.is-rail .load-btn { width: 36px; height: 36px; padding: 0; }
-.sidebar.is-rail .icon-fold { transform: scaleX(-1); }
 
 /* ---------- Main column ---------- */
 .workspace {
@@ -576,7 +573,6 @@ body { overflow: hidden; }
 .song-meta a { color: var(--accent); }
 
 .header-actions { display: flex; align-items: center; gap: 0.35rem; flex-shrink: 0; }
-.tp-divider { width: 1px; height: 22px; background: var(--border); margin: 0 0.2rem; }
 .hdr-btn, .tb-btn {
   display: inline-flex; align-items: center; gap: 0.4rem;
   height: 36px; padding: 0 0.65rem;
@@ -594,12 +590,9 @@ a.hdr-btn { transition: background-color 120ms ease; }
 .lamp-toggle[aria-pressed="true"] { background: var(--bg); }
 .lamp-toggle[aria-pressed="true"] .lamp { background: var(--accent); border-color: var(--accent); }
 
-.mobile-bowl { display: none; width: 32px; }
 @container (max-width: 760px) {
-  .header-actions .hdr-label { display: none; }
-  .header-actions .hdr-btn { width: 40px; height: 40px; padding: 0; justify-content: center; }
-  #themeToggleBtn svg:first-child, #themeToggleBtn svg:last-child, .song-extra { display: none; }
-  .mobile-bowl { display: block; }
+  .header-actions .hdr-label, #themeToggleBtn svg:last-child, .song-extra { display: none; }
+  .header-actions .hdr-btn { width: 44px; height: 44px; padding: 0; justify-content: center; }
 }
 
 .hint { font-size: var(--t-xs); color: var(--muted); }
@@ -694,9 +687,8 @@ a.hdr-btn { transition: background-color 120ms ease; }
   height: var(--transport-h);
   display: grid; grid-template-columns: minmax(0, 1fr) auto auto minmax(0, 1fr); align-items: center;
   gap: 1rem; padding: 0 1.2rem;
-  background: linear-gradient(#ffffff08, #0001), var(--surface);
-  border-top: 1px solid var(--hardware);
-  box-shadow: inset 0 4px 0 #0002;
+  background: var(--surface);
+  border-top: 1px solid var(--border);
 }
 .progress-line { position: absolute; left: 0; right: 0; top: 0; height: 3px; background: var(--border); pointer-events: none; }
 .progress-line span { display: block; height: 100%; width: 0; background: var(--accent); }
@@ -736,18 +728,16 @@ a.hdr-btn { transition: background-color 120ms ease; }
 @keyframes sound-loading { to { transform: rotate(360deg); } }
 .play-btn.is-error { background: var(--error-bg); color: var(--error); box-shadow: 0 0 0 2px var(--error); }
 
-.transport-right { display: flex; align-items: center; justify-content: flex-start; gap: 0.45rem; min-width: 0; }
 .speed-control {
   display: flex; position: relative; flex: none; align-items: center; border-radius: var(--knob-radius);
   background: var(--surface-alt); border: 1px solid color-mix(in srgb, var(--muted) 48%, var(--surface));
-  box-shadow: inset 0 1px 0 #ffffff24, 0 2px 2px #0002;
 }
 .speed-control button { height: 44px; padding: 0; touch-action: manipulation; }
 .speed-step { width: 44px; font-size: 1.45rem; line-height: 1; }
 .speed-control button:hover:not(:disabled, [aria-pressed="true"]) { background: color-mix(in srgb, var(--accent) 12%, transparent); }
 #speedToggle {
   width: 84px; gap: .4rem; border-block: 0; border-inline: 1px solid var(--border); border-radius: 0;
-  background: var(--bg); color: var(--accent); box-shadow: inset 0 2px 4px #0003;
+  background: var(--surface-alt); color: var(--text);
 }
 #speedToggle[aria-expanded="true"] { box-shadow: inset 0 -2px var(--accent); }
 #speedToggle[aria-expanded="true"] svg { transform: rotate(180deg); }
@@ -757,8 +747,8 @@ a.hdr-btn { transition: background-color 120ms ease; }
   position: absolute; z-index: 1; bottom: calc(50% + var(--transport-h) / 2 + 10px); right: -92px;
   width: min(354px, calc(100vw - 20px)); max-height: calc(100dvh - var(--transport-h) - 18px);
   overflow-y: auto; padding: 14px 16px 16px; border: 1px solid var(--border);
-  background: linear-gradient(#ffffff06, transparent), var(--surface);
-  box-shadow: var(--shadow-float), inset 0 1px 0 #ffffff1a; border-radius: 12px;
+  background: var(--surface);
+  box-shadow: var(--shadow-float); border-radius: 12px;
 }
 .speed-head { display: flex; align-items: center; gap: .55rem; }
 .speed-head > div { flex: 1; }
@@ -813,294 +803,351 @@ a.hdr-btn { transition: background-color 120ms ease; }
   #speedPanel:not([hidden]) { animation: speed-open 155ms var(--ease-out); }
 }
 @keyframes speed-open { from { opacity: 0; transform: translateY(7px); } }
-.tb-glyph { display: none; }
 
 /* Press feedback and focus */
 .tp-btn:active:not([aria-disabled="true"]), .play-btn:active:not([aria-disabled="true"]) { transform: scale(0.97); }
 
 .tips-list { margin: 0.25rem 0 0; padding-left: 1.1rem; font-size: var(--t-sm); color: var(--text); display: grid; gap: 0.35rem; }
 
-/* ---------- Narrow screens ---------- */
-
-
-@media (max-width: 980px) {
-  :root { --transport-h: calc(104px + env(safe-area-inset-bottom)); }
-  .app-shell, .app-shell.is-rail { grid-template-columns: minmax(0, 1fr); }
-  .sidebar, .sidebar.is-rail {
-    position: fixed; top: 0; bottom: 0; left: 0; width: min(320px, 88vw); height: 100dvh;
-    transform: translateX(-105%); transition: transform 240ms var(--ease-drawer);
-    box-shadow: var(--shadow-float); z-index: 50;
-  }
-  .sidebar.is-open { transform: translateX(0); }
-  #sidebarToggle { display: none; }
-  .mobile-only { display: inline-flex; }
-  .workspace { padding: 0.6rem 0.65rem; gap: 0.6rem; }
-  .song-header { gap: 0.4rem; }
-  .song-title { font-size: 1.28rem; }
-  .song-artist { display: none; }
-  .song-meta { font-size: var(--t-xs); }
-  #openDrawerBtn { width: 40px; height: 40px; }
-  .fb-legend, .fretboard-tuning { display: none; }
-  .score-panel { min-height: 480px; padding: 0.45rem 0.55rem 0.55rem; }
-  .fretboard-svg { min-width: 840px; }
-
-  .transport-bar {
-    grid-template-columns: 1fr auto auto;
-    grid-template-rows: 46px 52px;
-    gap: 0 0.5rem; padding: 5px 0.6rem calc(1px + env(safe-area-inset-bottom));
-  }
-  .transport-left { grid-column: 1; grid-row: 1; }
-  #loopBtn { grid-column: 2; grid-row: 1; }
-  .transport-right { display: contents; }
-  .speed-control { grid-column: 3; grid-row: 1; justify-self: end; }
-  #speedPanel { right: 0; bottom: calc(100% + 10px); }
-  .transport-center { grid-column: 1 / -1; grid-row: 2; justify-self: center; }
-  .transport-cluster { gap: 0.35rem; grid-template-columns: auto 46px auto; }
-  .cluster-side { gap: 0.35rem; }
-  .play-btn { width: 46px; height: 46px; }
-  .tp-btn { width: 38px; height: 38px; }
-  #countInToggleBtn { grid-column: 1; grid-row: 2; justify-self: start; }
-  #clickToggleBtn { grid-column: 3; grid-row: 2; justify-self: end; }
-  .transport-bar .tb-text { display: none; }
-  .transport-bar .tb-glyph { display: inline-flex; align-items: center; font-size: 0.6875rem; font-weight: 700; letter-spacing: 0.02em; }
-  .transport-bar .tb-btn { height: 36px; padding: 0 0.5rem; gap: 0.3rem; }
-  .tp-divider { display: none; }
-  .readout-well { height: 32px; padding: 0 0.6rem; font-size: var(--t-sm); }
+.sidebar { background: var(--surface); }
+.sidebar-brand { min-height: 69px; padding: .6rem .9rem; }
+.brand-mark { gap: .55rem; }
+.bowl { width: 34px; color: var(--accent); }
+.wordmark {
+  font-family: var(--font-display); font-size: 1.28rem; font-weight: 600;
+  letter-spacing: -.045em; white-space: nowrap;
 }
-
-@media (prefers-reduced-motion: reduce) {
-  .tp-btn:active, .play-btn:active { transform: none; }
+#sidebarToggle { margin-left: auto; }
+.sidebar.is-rail .sidebar-brand { padding-top: .85rem; gap: 0; }
+.sidebar.is-rail .brand-mark, .sidebar.is-rail .load-block { display: none; }
+#sidebarToggle .bowl { display: none; }
+.sidebar.is-rail #sidebarToggle .bowl { display: block; width: 25px; }
+.sidebar.is-rail #sidebarToggle .icon-fold { display: none; }
+#sidebarToggle .rail-label { display: none; }
+.sidebar.is-rail #sidebarToggle {
+  display: flex; flex-direction: column; gap: .18rem; margin: 0; min-width: 48px; min-height: 48px;
 }
-
-
-.sidebar { background: color-mix(in srgb, var(--surface) 62%, var(--bg)); }
-.load-block { padding: 1rem; gap: .5rem; }
-.sidebar-controls { padding: .75rem 1rem; }
-.load-btn { height: 40px; }
+.sidebar.is-rail #sidebarToggle .rail-label { display: block; font-size: .72rem; }
+.sidebar.is-rail .library-help { margin-top: auto; justify-content: center; }
+.sidebar .load-btn { height: 44px; justify-content: flex-start; background: transparent; }
+.sidebar .load-btn:hover { background: var(--surface-alt); }
+.sidebar-controls, .load-block { padding: .85rem; }
+.sidebar-controls { border-bottom: 0; }
+.load-block .hint { text-align: left; }
+.chip-btn[aria-pressed="true"] { background: var(--surface-alt); border-color: var(--border); color: var(--accent); }
+.song-item-btn[aria-current="true"] { border-left-width: 2px; }
+.sidebar-close { display: none; }
 @media (max-height: 550px) {
   .sidebar { overflow-y: auto; }
   .sidebar-body { flex: 1 0 auto; }
   .sidebar-nav { flex: 1 0 84px; }
   .sidebar > * { flex-shrink: 0; }
 }
-#themeToggleBtn svg:first-child, #instrumentsFoldBtn svg { color: var(--accent); }
-.hdr-btn, .tb-btn, .tp-btn, .load-btn, .chip-btn, .section-tab {
-  border-radius: var(--knob-radius);
-  box-shadow: inset 0 1px 0 #ffffff21, 0 2px 1px #0002;
+
+.workspace { gap: .9rem; padding: 0 clamp(.8rem, 2.1vw, 2.45rem) .8rem; }
+.workspace > :is(header, section, .panels-row) {
+  width: 100%; max-width: 1440px; align-self: center;
 }
-.tb-btn, .hdr-btn, .tp-btn { border: 1px solid color-mix(in srgb, var(--muted) 52%, var(--surface)); }
-.lamp-toggle[aria-pressed="true"], #focusBtn[aria-pressed="true"] { color: var(--accent); border-color: var(--accent); }
-.lamp-toggle[aria-pressed="true"] .lamp { box-shadow: 0 0 6px color-mix(in srgb, var(--accent) 65%, transparent); }
-#themeDialog, #filesDialog { width: min(410px, calc(100vw - 2rem)); }
-#filesDialog .hdr-btn { justify-content: center; min-height: 42px; font-size: var(--t-sm); }
-.mode-options { display: flex; gap: .4rem; }
-.mode-options button { flex: 1; gap: .4rem; color: var(--muted); }
-.mode-options button[aria-pressed="true"] { background: var(--accent); color: var(--on-accent); }
-.theme-options { display: grid; gap: .5rem; }
-.theme-options button {
-  display: grid; grid-template-columns: 6rem 1fr 1.2rem; gap: .15rem .75rem; text-align: left;
-  min-height: 60px; background: var(--bg); color: var(--text); font-size: var(--t-xs);
-  border: 1px solid var(--border); border-radius: var(--knob-radius); padding: .6rem;
+.song-header { min-height: 79px; border-bottom: 1px solid var(--border); }
+.song-title {
+  font-family: var(--font-display); font-weight: 600;
+  font-size: clamp(1.5rem, 3vw, 2.4rem); line-height: 1.1; letter-spacing: -.04em;
 }
-.theme-options button strong { align-self: end; font-size: var(--t-base); }
-.theme-options button span { grid-area: 2 / 2; align-self: start; }
-.theme-options button::before {
-  content: ""; grid-row: 1 / 3; height: 36px;
-  background: repeating-linear-gradient(transparent 0 2px, #eeebd1 2px 3px, #100a0566 3px 4px, transparent 4px 6px),
-    radial-gradient(circle, var(--accent) 0 3px, transparent 4px),
-    repeating-linear-gradient(90deg, transparent 0 28px, #bdb8ab 28px 30px), var(--fretboard-wood);
-  border-block: 1px solid var(--hardware);
+.song-meta { margin-top: .26rem; }
+.header-actions { gap: .2rem; }
+.hdr-btn, .tb-btn, .tp-btn {
+  background: transparent; border-radius: var(--radius-md); border-color: transparent;
 }
-.theme-options button[aria-pressed="true"], .theme-options button:hover { border-color: var(--accent); }
-.theme-options button[aria-pressed="true"]::after {
-  content: "✓"; grid-column: 3; grid-row: 1 / 3; font-size: var(--t-lg); color: var(--accent);
+.hdr-btn:hover, .tb-btn:hover, .tp-btn:hover:not([aria-disabled="true"]) { background: var(--surface-alt); }
+.header-actions .hdr-btn { min-height: 42px; color: var(--muted); }
+.header-actions .hdr-btn:hover { color: var(--text); }
+#themeToggleBtn { margin-left: .3rem; }
+#themeToggleBtn .bowl { width: 23px; }
+#themeToggleBtn .hdr-label { color: var(--text); }
+#openDrawerBtn { background: transparent; border-color: transparent; color: var(--muted); }
+#openDrawerBtn:hover { background: var(--surface-alt); }
+#instrumentsPanel { background: var(--surface); }
+#instrumentsPanel .fold-body { padding: .5rem .95rem .9rem; }
+.lamp-toggle[aria-pressed="true"], #focusBtn[aria-pressed="true"] {
+  color: var(--accent); background: var(--surface-alt);
 }
-.theme-options button:focus-visible { outline-offset: -4px; }
-.inlay { fill: url(#pearl); stroke: #33201188; stroke-width: .8; opacity: .65; }
+#focusBtn { border: 1px solid var(--border); }
+#scoreHeading { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.score-panel {
+  gap: .36rem; min-height: 0; padding: 0;
+  background: transparent; border: 0;
+}
+.score-toolbar { min-height: 40px; gap: .4rem .5rem; }
+.score-toolbar-right { margin-left: auto; gap: .35rem; }
+.score-toolbar .select-input, #markerMode {
+  border-color: transparent; background-color: transparent;
+  font-weight: 550; cursor: pointer;
+}
+.score-toolbar .select-input:hover, #markerMode:hover { background-color: var(--surface-alt); }
+#trackSelect { max-width: min(17rem, 35vw); text-overflow: ellipsis; }
+.loop-status { height: auto; min-height: 30px; background: transparent; color: var(--accent); }
+#loopText { max-width: 30ch; overflow: hidden; text-overflow: ellipsis; }
+.fretboard-tuning { background: transparent; border: 0; color: var(--muted); }
+.fb-legend { margin-inline: .2rem .3rem; }
+.fb-legend .lg { width: 11px; height: 9px; }
+.phrase-bar { display: flex; min-width: 0; }
+.phrase-bar:has(#sectionTabs[hidden]) { display: none; }
+.section-tabs {
+  width: 100%; gap: .2rem; padding: 4px; border-bottom: 1px solid var(--border);
+}
+.section-tab {
+  justify-content: flex-start; min-width: min(150px, 38vw); max-width: min(300px, 64vw);
+  gap: .65rem; min-height: 39px; height: auto; padding: .38rem .7rem;
+  border: 1px solid transparent; border-radius: var(--radius-sm) var(--radius-sm) 2px 2px;
+  background: transparent; color: var(--muted);
+}
+.section-tab:hover { background: var(--surface-alt); color: var(--text); }
+.section-name { min-width: 0; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+.section-tab .mono { flex-shrink: 0; margin-left: auto; font-size: .72rem; }
+.section-tab[aria-pressed="true"] {
+  background: var(--surface); color: var(--text); border-color: transparent;
+  border-bottom-color: var(--accent);
+}
+.section-tab:has(.loop-mark) { border: 1px dashed var(--accent); }
+.section-tab .loop-mark { margin: 0; flex: none; color: var(--accent); }
+
+.fretboard-bar { margin: .2rem 0 0; padding: .48rem .5rem 0; border-radius: var(--radius-lg); background: var(--surface); }
+.fretboard-scroll { scrollbar-width: thin; }
+.fretboard-svg { margin-inline: auto; max-width: 1390px; min-width: 752px; }
+.fretboard-tuning, .neck-labels span { font-variant-numeric: tabular-nums; }
+.neck-guide { min-height: 43px; padding: 1px .35rem 2px; }
+.neck-labels span { display: none; }
+#fingerCue { flex: 1; padding: 0; overflow: hidden; }
+#fingerCue .fb-finger { clip-path: none; border-radius: 4px; }
+.note-steps {
+  display: flex; align-items: center; color: var(--muted); flex-shrink: 0;
+  font-size: var(--t-xs); font-weight: 600;
+}
+.note-steps button { width: 37px; height: 40px; padding: 0; color: var(--text); }
+.note-steps button:hover:enabled { color: var(--accent); background: var(--surface-alt); }
+.score-scroll {
+  min-height: 128px; margin-top: .1rem;
+  border-color: color-mix(in srgb, var(--text) 11%, var(--score));
+  scrollbar-width: thin; scrollbar-color: var(--border) var(--score);
+}
+.at-cursor-bar { background: color-mix(in srgb, var(--cursor) 10%, transparent); }
+.at-cursor-beat { width: 2px; }
+.is-notation :is(.fretboard-bar, .fb-legend, .fretboard-tuning, .toolbar-label, #viewSelect) { display: none; }
+.inlay { fill: url(#pearl); stroke: #33201188; stroke-width: .7; opacity: .64; }
 .inlay > * { display: none; }
 [data-theme="vintage"] .dot, [data-theme="metal"] .shark, [data-theme="grunge"] .diamond,
 [data-theme="rock"] .block, [data-theme="pop"] .star { display: inline; }
 [data-theme="pop"] .inlay { fill: #493c34; }
-.fretboard-bar { margin: 0 0 .5rem; }
-.is-notation :is(.fretboard-bar, .fb-legend, .fretboard-tuning, .toolbar-label, #viewSelect) { display: none; }
-.is-notation .score-scroll { grid-row: 2 / -1; }
-.fretboard-scroll { scrollbar-width: thin; }
-.fretboard-svg { margin-inline: auto; max-width: 1360px; }
-.score-toolbar-left { flex-wrap: wrap; }
-#trackSelect { max-width: 15rem; font-weight: 600; }
-@media (max-width: 1320px) {
-  #trackSelect { max-width: 12rem; }
-  .score-toolbar .panel-title { display: none; }
-}
-.score-toolbar-right { margin-left: auto; }
-.panel-title { font-size: var(--t-base); }
-.phrase-bar { display: flex; align-items: center; padding-top: .35rem; }
-.score-panel.is-notation .phrase-bar:has(#sectionTabs[hidden]) { display: none; }
-.note-steps {
-  display: flex; align-items: center; margin-left: auto; flex-shrink: 0;
-  font-size: var(--t-xs); font-weight: 600; color: var(--muted);
-  border-radius: var(--knob-radius); background: var(--bg);
-}
-.note-steps button { width: 44px; height: 44px; padding: 0; color: var(--text); }
-.note-steps button:disabled { color: var(--muted); }
-.note-steps button:hover:enabled { color: var(--accent); background: var(--surface-alt); }
-.is-notation .note-steps { display: none; }
+
+.app-shell.is-focused { grid-template-columns: minmax(0, 1fr); }
+.is-focused :is(.sidebar, .song-header, .panels-row, #trackSelect, .fb-legend, .fretboard-tuning, .toolbar-label, #viewSelect) { display: none; }
+.is-focused .workspace { padding-top: .45rem; }
+.is-focused .score-toolbar-left:has(.loop-status[hidden]) { display: none; }
 #beatGuide { display: none; }
 .is-focused #beatGuide:not([hidden]) {
-  display: flex; align-items: center; gap: .6rem; color: var(--text);
-  font-size: var(--t-xs); font-weight: 600; white-space: nowrap;
+  display: flex; align-items: center; gap: .5rem; font-size: var(--t-xs);
+  font-weight: 600; white-space: nowrap;
 }
 #beatLights { display: flex; gap: 4px; align-items: center; }
-#beatLights i { width: 6px; height: 9px; background: var(--border); border-radius: 2px; }
-#beatLights i:first-child { height: 15px; }
-#beatLights i.active { background: var(--cursor); box-shadow: 0 0 7px color-mix(in srgb, var(--cursor) 45%, transparent); }
+#beatLights i { width: 5px; height: 8px; background: var(--border); border-radius: 2px; }
+#beatLights i:first-child { height: 12px; }
+#beatLights i.active { background: var(--cursor); }
 #beatLights:empty { display: none; }
-.is-focused .at-cursor-bar {
-  background: color-mix(in srgb, var(--cursor) 19%, transparent);
-  box-shadow: inset 0 2px var(--cursor);
+
+.transport-bar {
+  grid-template-columns: minmax(0,1fr) auto auto auto minmax(0,1fr);
+  gap: .65rem; padding: 0 clamp(.6rem, 1.65vw, 1.55rem) env(safe-area-inset-bottom);
+  background: var(--surface); border-top: 1px solid var(--border); box-shadow: none;
 }
-@media (max-width: 760px) {
-  .is-focused .score-toolbar-left { display: none; }
-  .section-tab { height: 38px; }
+.progress-line { height: 2px; background: transparent; }
+.readout-well { background: transparent; padding: 0; }
+.readout-pos { gap: .45rem; }
+.play-btn { border-radius: 13px; }
+#loopBtn { min-height: 44px; border-color: var(--border); }
+#loopBtn[aria-pressed="true"] { border-color: var(--accent); }
+#loopBtn .lamp { display: none; }
+.transport-right { display: contents; }
+.speed-control {
+  background: transparent; border: 1px solid var(--border); box-shadow: none;
 }
-@media (max-width: 480px) {
-  #beatLights i { width: 4px; }
+#speedToggle { background: var(--surface-alt); color: var(--text); box-shadow: none; }
+#speedToggle[aria-expanded="true"] { box-shadow: inset 0 -2px var(--accent); }
+#speedValue { font-size: 1rem; }
+#speedTempo { display: block; }
+#speedPanel { right: auto; left: 0; bottom: calc(100% + 13px); background: var(--surface); box-shadow: var(--shadow-float); }
+.playback-options { position: relative; justify-self: end; }
+.playback-options summary {
+  list-style: none; display: grid; place-items: center; width: 44px; height: 44px;
+  border-radius: var(--radius-md); cursor: pointer; color: var(--muted);
+}
+.playback-options summary::-webkit-details-marker { display: none; }
+.playback-options[open] summary, .playback-options summary:hover { background: var(--surface-alt); color: var(--text); }
+.playback-options:has(button[aria-pressed="true"]) summary { color: var(--accent); }
+.playback-options:not([open]) > div { display: none; }
+.playback-options > div {
+  position: absolute; inset: auto 0 calc(100% + 13px) auto; display: grid; gap: .25rem;
+  min-width: 152px; padding: .35rem; background: var(--surface); border: 1px solid var(--border);
+  border-radius: var(--radius-lg); box-shadow: var(--shadow-float);
+}
+.playback-options .tb-btn { justify-content: flex-start; min-height: 40px; }
+
+#themeDialog, #filesDialog { width: min(420px, calc(100vw - 2rem)); }
+#filesDialog .hdr-btn { min-height: 44px; background: var(--surface-alt); justify-content: center; }
+.mode-options { display: flex; gap: .4rem; }
+.mode-options button { flex: 1; gap: .4rem; min-height: 40px; color: var(--muted); }
+.mode-options button[aria-pressed="true"] { background: var(--surface-alt); color: var(--text); border-color: var(--border); }
+.theme-options { display: grid; gap: .4rem; }
+.theme-options button {
+  display: grid; grid-template-columns: 72px minmax(0, 1fr) 16px;
+  gap: .05rem .75rem; text-align: left; min-height: 59px; padding: .55rem;
+  background: var(--bg); color: var(--text); font-size: var(--t-xs);
+  border: 1px solid var(--border); border-radius: var(--radius-md);
+}
+.theme-options button strong { align-self: end; font-size: var(--t-base); }
+.theme-options button span { grid-area: 2 / 2; align-self: start; color: var(--muted); }
+.theme-options button::before {
+  content: ""; grid-row: 1 / 3; height: 34px; border-radius: 3px;
+  background: repeating-linear-gradient(0deg, transparent 0 6px, #ede5cf88 6px 7px),
+    repeating-linear-gradient(90deg, transparent 0 19px, #c0bab080 19px 20px), var(--fretboard-wood);
+}
+.theme-options button[aria-pressed="true"], .theme-options button:hover { border-color: var(--accent); }
+.theme-options button[aria-pressed="true"]::after { content: "✓"; grid-column: 3; grid-row: 1 / 3; color: var(--accent); }
+
+@media (max-width: 1180px) {
+  .fb-legend { display: none; }
+}
+@media (max-width: 980px) {
+  :root { --transport-h: calc(63px + env(safe-area-inset-bottom)); }
+  .app-shell, .app-shell.is-rail { grid-template-columns: minmax(0, 1fr); }
+  .sidebar, .sidebar.is-rail {
+    position: fixed; inset: 0 auto 0 0; width: min(320px, 88vw); height: 100dvh;
+    transform: translateX(-105%); transition: transform 240ms var(--ease-drawer);
+    box-shadow: var(--shadow-float); z-index: 50;
+  }
+  .sidebar.is-open { transform: translateX(0); }
+  #sidebarToggle { display: none; }
+  .sidebar-close, .mobile-only { display: inline-flex; }
+  .sidebar-close { width: 44px; height: 44px; }
+  .workspace { gap: .5rem; }
+  .song-header { min-height: 63px; }
+  .song-title { font-size: clamp(1.35rem, 3.2vw, 1.85rem); }
+  .song-artist, .fretboard-tuning { display: none; }
+  #openDrawerBtn { width: 44px; height: 44px; }
+  #speedPanel {
+    position: fixed; left: auto; right: .55rem; bottom: calc(var(--transport-h) + .45rem);
+    width: min(354px, calc(100vw - 1.1rem));
+  }
+}
+@media (max-width: 710px) {
+  .workspace { padding-inline: .55rem; }
+  .song-header, .header-actions { gap: .12rem; }
+  .header-actions .hdr-btn { width: 39px; min-height: 44px; }
+  .song-meta { font-size: .75rem; }
+  #themeToggleBtn { margin: 0; }
+  .toolbar-label, .loop-status { display: none; }
+  .score-toolbar .select-input { max-width: 28vw; padding-inline: .18rem; }
+  .score-toolbar .tb-btn { min-height: 40px; padding-inline: .38rem; }
+  .score-toolbar-right { gap: .12rem; }
+  .score-panel { gap: .32rem; }
+  .fretboard-bar { padding-inline: .2rem; }
+  .neck-guide { padding-inline: .22rem; gap: .26rem; }
+  #fingerCue { gap: .12rem .37rem; flex-wrap: wrap; padding-block: .2rem; }
+  #fingerCue > span { min-width: 0; max-width: 100%; }
+  #fingerCue .fb-shift { white-space: normal; }
+  #markerMode { max-width: 78px; padding-inline: .1rem; }
+  .note-steps button { width: 44px; height: 44px; }
+  .transport-bar { gap: .4rem; padding-inline: .55rem; }
+  .readout-sep { margin: 0; }
+  #loopBtn { min-width: 44px; }
+  .transport-cluster, .cluster-side { gap: .15rem; }
+  .transport-cluster { grid-template-columns: auto 48px auto; }
+  .tp-btn { width: 37px; height: 44px; }
+  .play-btn { width: 48px; height: 48px; }
+  #speedToggle { width: 69px; gap: .25rem; border: 0; border-radius: var(--radius-sm); }
+  .speed-step { display: none; }
+}
+@media (max-width: 520px) {
+  .transport-bar {
+    grid-template-columns: auto auto minmax(0,1fr) auto;
+    justify-content: center; gap: .24rem;
+  }
+  .transport-left { display: none; }
+  .transport-left:has(#readoutStatus:not([hidden])) {
+    position: absolute; display: flex; left: .6rem; bottom: calc(100% + 4px);
+    max-width: calc(100vw - 1.2rem); background: var(--surface); border: 1px solid var(--border);
+    border-radius: var(--radius-sm); padding-inline: .5rem;
+  }
+  .transport-left .readout-well { height: 30px; }
+  .speed-control { justify-self: center; }
+  #loopBtn .loop-label { display: none; }
+  #loopBtn { padding-inline: 0; width: 44px; }
+  .score-toolbar-right { margin-left: auto; }
   #beatLights:has(i:nth-child(7)) { display: none; }
-  .is-focused #beatGuide:not([hidden]) { gap: .35rem; }
+}
+@media (min-width: 375px) and (max-width: 520px) {
+  #loopBtn .loop-label { display: inline; }
+  #loopBtn { width: 63px; }
+}
+@media (max-width: 710px) and (min-width: 521px) {
+  #timeReadout { display: none; }
+  .readout-sep { display: none; }
 }
 @media (max-width: 359px) {
-  #beatLights, .note-steps span { display: none; }
+  .header-actions .hdr-btn { width: 34px; }
+  #openDrawerBtn { width: 38px; }
+  #focusBtn svg { display: none; }
+  #beatLights { display: none; }
+  .tp-btn { width: 32px; }
+  #speedToggle { width: 61px; }
+  .playback-options summary { width: 36px; }
+  .transport-bar { padding-inline: .32rem; gap: .15rem; }
 }
-#loopBtn { flex: none; height: 44px; }
-@media (max-width: 560px), (max-height: 550px) and (orientation: landscape) {
-  #loopBtn .loop-label { display: none; }
-  #loopBtn { width: 42px; gap: .22rem; padding: 0; }
-}
-@media (min-width: 981px) and (max-width: 1170px) {
-  .transport-bar .tb-text { display: none; }
-  .transport-bar .tb-glyph { display: inline-flex; font-size: var(--t-xs); }
-  #speedPanel { right: -60px; }
-}
-.loop-status { height: auto; min-height: 30px; }
-#loopText { max-width: 26ch; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
-.readout-well {
-  color: #ffdfa1; background: #111816; border: 1px solid #867960;
-  box-shadow: inset 0 3px 6px #0009, 0 1px 0 #ffffff38;
-}
-.readout-value { color: #fff1d2; }
-.readout-label, .readout-status { color: #cfc8b7; }
-.readout-status.is-error { color: #ffb5a3; }
-.tempo { font-size: var(--t-xs); margin-right: .5rem; }
-#tempoReadout { font-size: var(--t-lg); font-weight: 700; }
-.play-btn {
-  background-image: linear-gradient(#ffffff35, transparent 45%, #0002);
-  border: 2px solid #0004;
-  box-shadow: inset 0 2px 1px #ffffff8a, inset 0 -3px 2px #0003, 0 0 0 3px #141715, 0 0 0 4px var(--hardware), 0 5px 6px #0005;
-}
-.app-shell.is-focused { grid-template-columns: minmax(0, 1fr); }
-.is-focused .sidebar, .is-focused .song-header, .is-focused .panels-row, .is-focused .panel-title,
-.is-focused #trackSelect, .is-focused .fb-legend, .is-focused .fretboard-tuning, .is-focused .toolbar-label, .is-focused #viewSelect { display: none; }
-.is-focused .workspace { padding: 0; }
-.is-focused .score-panel { min-height: 0; border: 0; border-radius: 0; }
-.is-focused .fretboard-svg { min-width: 1040px; max-width: min(1600px, 152vh); }
-.is-focused .score-scroll { min-height: 110px; }
-.is-focused .score-toolbar-left:has(.loop-status[hidden]) { display: none; }
-@media (max-width: 1230px) {
-  .fb-legend, .tempo { display: none; }
-  #speedTempo { display: block; }
-  .transport-bar .tp-divider { display: none; }
-  .transport-right { gap: .35rem; }
-}
-@media (max-width: 640px) {
-  .toolbar-label, .score-toolbar .panel-title, .readout-label { display: none; }
-  .score-toolbar-left { display: none; }
-  .score-toolbar-right { width: 100%; justify-content: space-between; gap: .3rem; }
-  .score-toolbar .select-input, .tb-btn { padding-inline: .45rem; height: 38px; }
-  .score-toolbar .select-input { min-width: 0; }
-  .is-focused .score-toolbar-right { width: auto; }
-  #loopText { max-width: 30vw; }
-  .readout-well { padding-inline: .4rem; }
-  .readout-pos { gap: .3rem; }
-  #speedPanel { right: 4px; }
-  .score-panel { min-height: 0; }
-  .score-scroll { min-height: 100px; }
-  #fingerCue { font-size: 11px; padding-left: 0; gap: .5rem; }
-  .transport-bar { column-gap: .25rem; padding-inline: .35rem; }
-  .transport-cluster { gap: .2rem; }
-  .cluster-side { gap: .2rem; }
-  .tp-btn { width: 34px; }
-  .transport-bar .tb-btn { padding-inline: .3rem; }
-}
-@media (min-width: 981px) and (max-width: 1080px) {
-  .transport-bar .tb-btn { padding-inline: .4rem; }
-}
-@media (max-width: 420px), (max-height: 550px) and (max-width: 620px) and (orientation: landscape) {
-  #speedToggle { width: 74px; }
-  .readout-well { font-size: var(--t-xs); }
-  #barReadout { overflow: hidden; text-overflow: ellipsis; }
-}
-@media (max-width: 470px), (max-height: 550px) and (max-width: 620px) and (orientation: landscape) {
-  #totalTime { display: none; }
-}
-@media (max-width: 380px) {
-  .readout-sep, #elapsedTime { display: none; }
-}
-@media (max-height: 670px) and (orientation: portrait) {
-  .workspace { gap: .3rem; padding-block: .3rem; }
-  .fretboard-svg, .is-focused .fretboard-svg { min-width: 760px; }
-  .score-panel { padding-block: .2rem; }
-  .phrase-bar { padding-top: 0; }
-}
-@media (max-height: 550px) and (orientation: landscape) {
-  :root { --transport-h: calc(56px + env(safe-area-inset-bottom)); }
-  .transport-bar { display: flex; justify-content: space-between; gap: .4rem; padding: 0 .75rem env(safe-area-inset-bottom); }
-  .transport-right { display: flex; }
-  .transport-bar .tb-btn, .transport-bar .tp-divider, .tempo { display: none; }
-  .transport-bar .play-btn { width: 40px; height: 40px; }
-  #speedPanel:not([hidden]) {
-    right: 0; bottom: calc(100% + 14px); display: grid; padding: 8px 12px 12px;
-    grid-template-columns: auto 1fr 36px; gap: 8px 14px; width: min(376px, calc(100vw - 24px));
-  }
-  .speed-head { display: contents; }
-  .speed-head > div, .speed-ticks { display: none; }
-  #speedClose { grid-area: 1 / 3; }
-  .speed-scale { grid-area: 1 / 2; margin: 0; }
-  .speed-presets { grid-column: 1 / -1; }
-  .workspace { padding-block: .25rem; gap: .35rem; }
-  .score-toolbar-left, .is-focused .score-toolbar-left, .toolbar-label, .fretboard-tuning, .fb-legend { display: none; }
+@media (max-height: 420px) and (orientation: landscape) {
+  :root { --transport-h: calc(54px + env(safe-area-inset-bottom)); }
+  .workspace, .is-focused .workspace { padding: .2rem .45rem .3rem; gap: .22rem; }
+  .song-header { min-height: 32px; }
+  .song-header .hdr-btn, #openDrawerBtn { height: 32px; min-height: 32px; }
+  .song-title { font-size: 1.28rem; }
+  .song-meta { display: none; }
   .score-panel {
-    display: grid; grid-column: 1 / -1; grid-template-columns: minmax(0, 1fr) auto;
-    grid-template-rows: 42px auto 1fr; align-self: stretch; min-height: 310px; padding-block: 2px;
+    display: grid; grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-rows: minmax(34px,auto) auto minmax(104px,1fr); gap: .18rem .25rem;
   }
-  .score-toolbar { grid-area: 1 / 2; flex-wrap: nowrap; gap: .3rem; margin-left: .35rem; }
-  .phrase-bar { grid-area: 1 / 1; padding: 0; min-width: 0; }
-  .note-steps span, #beatLights { display: none; }
-  .note-steps button { width: 40px; height: 40px; }
-  .section-tab { height: 32px; }
-  .transport-bar #loopBtn { display: inline-flex; height: 40px; }
-  .fretboard-bar, .score-scroll { grid-column: 1 / -1; min-width: 0; }
-  .fretboard-bar { margin: 0; }
-  .fretboard-svg, .is-focused .fretboard-svg { min-width: 840px; width: 840px; }
-  .score-scroll, .is-focused .score-scroll { min-height: 84px; }
+  .score-toolbar { grid-area: 1 / 2; min-height: 34px; flex-wrap: nowrap; gap: .2rem; }
+  .score-toolbar .tb-btn, .score-toolbar .select-input { min-height: 34px; height: 34px; }
+  .score-toolbar-left, .toolbar-label, .fretboard-tuning, .fb-legend, #beatLights { display: none; }
+  .phrase-bar { grid-area: 1 / 1; }
+  .section-tabs { padding-block: 2px; }
+  .section-tab { min-width: 0; min-height: 32px; padding: .2rem .35rem; gap: .3rem; }
+  .fretboard-bar {
+    grid-area: 2 / 1 / 3 / -1; display: grid; grid-template-columns: 72px minmax(0, 1fr);
+    align-items: center; padding: 0 .2rem; margin: 0;
+  }
+  .fretboard-svg { min-width: 630px; width: 630px; }
+  .neck-guide { grid-area: 1 / 1; display: flex; flex-direction: column; gap: .15rem; padding: 0; align-items: center; }
+  #fingerCue { order: 1; flex-wrap: wrap; justify-content: center; white-space: normal; gap: .14rem; }
+  #fingerCue .fb-name, #fingerCue .fb-shift { display: none; }
+  #markerMode { height: 28px; }
+  .note-steps button { width: 24px; height: 32px; }
+  .note-steps > span { font-size: .68rem; }
+  .string-label, .fret-label.is-anchor { font-size: 14px; fill: var(--text); }
+  .score-scroll { grid-area: 3 / 1 / 4 / -1; min-height: 104px; margin: 0; }
+  .is-notation .score-scroll { grid-area: 2 / 1 / 4 / -1; }
+  .transport-bar { padding-inline: .55rem; }
+  .transport-cluster { grid-template-columns: auto 44px auto; }
+  .play-btn { width: 44px; height: 44px; border-radius: 10px; }
+  .tp-btn { width: 36px; }
+  #speedPanel { max-height: calc(100dvh - var(--transport-h) - 14px); }
 }
-@media (max-height: 550px) and (orientation: landscape) and (max-width: 520px) {
-  #barReadout, .readout-sep { display: none; }
-  .is-focused .score-toolbar #beatGuide:not([hidden]) { display: none; }
-  .transport-bar { padding-inline: .4rem; }
-  .transport-left { display: none; }
+@media (max-height: 420px) and (max-width: 520px) and (orientation: landscape) {
+  .is-focused #beatGuide:not([hidden]) { display: none; }
 }
-@media (max-width: 405px) and (orientation: landscape) {
-  .speed-step { display: none; }
-  #speedToggle { border: 0; border-radius: var(--knob-radius); }
+@media (max-height: 420px) and (orientation: landscape) {
+  #loopBtn .loop-label { display: none; }
+  #loopBtn { width: 44px; padding-inline: 0; }
 }
-@media (max-height: 350px) and (orientation: landscape) {
-  .song-header { min-height: 40px; }
-  .fretboard-bar { display: grid; grid-template-columns: 84px minmax(0, 1fr); align-items: center; }
-  .neck-guide { flex-direction: column-reverse; gap: .35rem; margin-right: .35rem; }
-  .neck-labels span, #fingerCue .fb-name { display: none; }
-  #fingerCue { flex-wrap: wrap; justify-content: center; gap: .25rem; font-size: 10px; }
-  #fingerCue b { max-width: 72px; overflow: hidden; text-overflow: ellipsis; }
-  .fretboard-svg, .is-focused .fretboard-svg { min-width: 760px; width: 760px; }
+@media (forced-colors: active) {
+  .section-tab[aria-pressed="true"], #loopBtn[aria-pressed="true"] { border-color: Highlight; }
 }
 
 </style>
@@ -1113,36 +1160,24 @@ a.hdr-btn { transition: background-color 120ms ease; }
 <div class="app-shell" id="appShell">
   <aside class="sidebar" id="sidebar" aria-label="Song library">
     <div class="sidebar-brand">
-      <button type="button" class="btn-ghost btn-icon" id="sidebarToggle" aria-expanded="true" aria-controls="sidebarBody" aria-label="Hide song list" title="Hide song list">
+      <button type="button" class="btn-ghost btn-icon" id="sidebarToggle" aria-expanded="true" aria-controls="sidebarBody" aria-label="Collapse song library" title="Collapse song library">
         <svg class="icon-fold" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M9.5 3.5 5 8l4.5 4.5M13 3.5 8.5 8l4.5 4.5"/></svg>
+        <svg class="bowl" viewBox="0 0 48 48" fill="none" aria-hidden="true"><use href="#puuroBowl"/></svg>
+        <span class="rail-label">Library</span>
       </button>
-      <div class="brand-mark" role="img" aria-label="Guitar Puuro">
-        <svg class="bowl" viewBox="0 0 100 88" fill="none" aria-hidden="true">
-          <g id="puuroBowl">
-            <g stroke="currentColor" stroke-width="3.3" stroke-linecap="round">
-              <path d="M29 26C37 18 16 17 32 6M47 24C57 13 36 15 51 2M63 22C70 15 58 13 67 8"/>
-            </g>
-            <path fill="var(--accent)" d="M5 38Q6 27 46 27T89 38Q88 66 61 76L62 81Q47 88 32 81L33 76Q9 67 5 38Z"/>
-            <path fill="var(--bg)" d="M9 38C10 27 84 27 85 38S9 49 9 38"/>
-            <path fill="currentColor" d="M13 38Q29 24 50 32Q65 28 81 38Q50 49 13 38"/>
-            <path fill="var(--bg)" d="M12 44Q48 56 85 44Q54 61 12 44M25 63Q43 74 68 66Q53 77 25 63"/>
-            <path fill="var(--accent)" stroke="var(--bg)" stroke-width="3.5" d="M64 28C65 20 91 13 96 19C101 26 91 47 85 50C78 52 64 34 64 28Z"/>
-            <path stroke="var(--bg)" stroke-width="2.5" stroke-linecap="round" d="M72 28Q78 23 89 23"/>
-            <path stroke="var(--bg)" stroke-width="1.2" d="M16 34.5L72 36M13 36L74 37.7M12 37.5L76 39.4M12 39L78 41.1M15 40.5L79 42.8M19 42L77 44.5"/>
+      <div class="brand-mark">
+        <svg class="bowl" viewBox="0 0 48 48" aria-hidden="true">
+          <g id="puuroBowl" fill="none" stroke="currentColor" stroke-width="2.35" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M18 15c4-3-3-4 0-8m7 8c4-4-3-5 0-10m7 10c4-3-3-4 0-8"/>
+            <path d="M6 21h36c-2 10-8.6 16-18 16S8 31 6 21Z"/>
+            <path d="M11 26h26M15 31h18M19 42h10"/>
           </g>
         </svg>
-        <svg class="wordmark sidebar-label" viewBox="0 0 259 60" fill="none" aria-hidden="true">
-          <g transform="translate(12 5) skewX(-15)" stroke="currentColor" stroke-width="5.7" stroke-linejoin="round" stroke-linecap="round">
-            <path d="M29 13C34 -4 4 1 4 26C4 45 26 37 27 21M18 22L30 21M28 22L26 37"/>
-            <path d="M38 19V31C38 42 50 35 51 21V19L51 34Q52 39 58 34M61 19V33Q61 40 70 33M61 10V9M74 10L73 32Q73 40 83 32M68 19L80 18"/>
-            <path d="M97 22C92 14 82 20 83 31C84 41 96 37 97 24M98 19V32Q98 39 105 34M108 19V36M108 31Q111 16 120 20"/>
-            <path d="M138 9L138 38M130 9C143 -1 165 1 160 15C158 22 149 25 138 24"/>
-            <path d="M166 19V32C166 41 178 37 179 22V19L179 33Q179 39 186 34M189 19V32C189 42 201 36 201 21V19L201 32Q201 39 208 33M210 19V36M210 29Q213 16 221 20"/>
-          </g>
-          <path transform="translate(19 0)" d="M220 24C205 23 201 43 213 42C224 42 229 20 218 24Q219 34 235 26" stroke="currentColor" stroke-width="5.7" stroke-linecap="round"/>
-          <path fill="var(--accent)" d="M6 54Q70 39 199 49Q105 47 20 58Z"/>
-        </svg>
+        <span class="wordmark sidebar-label">Guitar Puuro</span>
       </div>
+      <button type="button" class="btn-ghost btn-icon sidebar-close" id="closeDrawerBtn" aria-label="Close song library">
+        <svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="m4 4 12 12M16 4 4 16"/></svg>
+      </button>
     </div>
 
     <div class="sidebar-body" id="sidebarBody">
@@ -1183,8 +1218,8 @@ a.hdr-btn { transition: background-color 120ms ease; }
   <main class="workspace" id="main-workspace">
 
     <header class="song-header">
-      <button type="button" class="btn-secondary btn-icon mobile-only" id="openDrawerBtn" aria-label="Open song list" aria-expanded="false" aria-controls="sidebar">
-        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M2 4h12M2 8h12M2 12h12"/></svg>
+      <button type="button" class="btn-secondary btn-icon mobile-only" id="openDrawerBtn" aria-label="Open song library" title="Open song library" aria-expanded="false" aria-controls="sidebar">
+        <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-width="1.65" aria-hidden="true"><path d="M3.5 6.5H9l2 2h9.5v11h-17zM8 13h8m-8 3h5"/></svg>
       </button>
       <div class="song-heading-group">
         <div class="song-title-line">
@@ -1203,8 +1238,7 @@ a.hdr-btn { transition: background-color 120ms ease; }
           <span class="hdr-label">Song files</span>
         </button>
         <button type="button" class="hdr-btn" id="themeToggleBtn" aria-label="Appearance" title="Appearance" aria-haspopup="dialog">
-          <svg width="20" height="20" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none" aria-hidden="true"><path d="M3 7C3 2 21 2 21 7S15 21 12 21 3 12 3 7ZM7 8Q12 6 17 8"/></svg>
-          <svg class="mobile-bowl" viewBox="0 0 100 88" fill="none" aria-hidden="true"><use href="#puuroBowl"/></svg>
+          <svg class="bowl" viewBox="0 0 48 48" fill="none" aria-hidden="true"><use href="#puuroBowl"/></svg>
           <span class="hdr-label" id="themeName">Vintage</span>
           <svg width="14" height="14" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
         </button>
@@ -1257,38 +1291,38 @@ a.hdr-btn { transition: background-color 120ms ease; }
         </div>
       </div>
 
+      <div class="phrase-bar">
+        <div class="section-tabs" id="sectionTabs" role="toolbar" aria-label="Song sections: Enter jumps, Shift+Enter or double-click loops" hidden></div>
+      </div>
+
       <div class="fretboard-bar">
+        <div class="fretboard-scroll">
+          <svg id="fretboardSvg" class="fretboard-svg" viewBox="0 0 1040 185" role="img" aria-label="Fretboard" aria-describedby="fingerCue"></svg>
+        </div>
         <div class="neck-guide">
           <span id="fingerCue"></span>
-          <label class="neck-labels"><span>Show</span>
+          <label class="neck-labels">
             <select id="markerMode" aria-label="Fretboard labels">
               <option value="frets">Frets</option>
               <option value="notes">Notes</option>
               <option value="fingers">Fingers</option>
             </select>
           </label>
+          <div class="note-steps" role="group" aria-label="Step through notes while paused">
+            <button type="button" id="prevNote" aria-label="Previous note" title="Previous note (,)" aria-keyshortcuts="," disabled>
+              <svg width="20" height="20" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M4 3h2v14H4zm12 0v14L7 10z"/></svg>
+            </button>
+            <span>Note</span>
+            <button type="button" id="nextNote" aria-label="Next note" title="Next note (.)" aria-keyshortcuts="." disabled>
+              <svg width="20" height="20" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M14 3h2v14h-2zM4 3l9 7-9 7z"/></svg>
+            </button>
+          </div>
         </div>
-        <div class="fretboard-scroll">
-          <svg id="fretboardSvg" class="fretboard-svg" viewBox="0 0 1040 185" role="img" aria-label="Fretboard" aria-describedby="fingerCue"></svg>
-        </div>
-
       </div>
 
       <div class="score-scroll" id="scoreScroll">
         <div class="score-overlay" id="scoreOverlay" role="status"></div>
         <div class="score-host" id="scoreHost"></div>
-      </div>
-      <div class="phrase-bar">
-        <div class="section-tabs" id="sectionTabs" role="toolbar" aria-label="Song sections: Enter jumps, Shift+Enter or double-click loops" hidden></div>
-        <div class="note-steps" role="group" aria-label="Step through notes while paused">
-          <button type="button" id="prevNote" aria-label="Previous note" title="Previous note (,)" aria-keyshortcuts="," disabled>
-            <svg width="20" height="20" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M4 3h2v14H4zm12 0v14L7 10z"/></svg>
-          </button>
-          <span>Note</span>
-          <button type="button" id="nextNote" aria-label="Next note" title="Next note (.)" aria-keyshortcuts="." disabled>
-            <svg width="20" height="20" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M14 3h2v14h-2zM4 3l9 7-9 7z"/></svg>
-          </button>
-        </div>
       </div>
     </section>
 
@@ -1302,7 +1336,6 @@ a.hdr-btn { transition: background-color 120ms ease; }
   <div class="transport-left">
     <div class="readout-well" id="readoutWell" aria-describedby="soundStatus">
       <span class="readout-pos" id="readoutPos">
-        <span class="tempo"><span class="mono" id="tempoReadout">–</span> BPM</span>
         <span class="readout-label">Bar</span>
         <span class="mono readout-value" id="barReadout">–</span>
         <span class="readout-sep" aria-hidden="true"></span>
@@ -1364,9 +1397,15 @@ a.hdr-btn { transition: background-color 120ms ease; }
         </div>
       </section>
     </div>
-    <span class="tp-divider" aria-hidden="true"></span>
-    <button type="button" class="tb-btn lamp-toggle" id="countInToggleBtn" aria-pressed="false" aria-label="Count-in" title="One bar of clicks before playback"><span class="lamp" aria-hidden="true"></span><span class="tb-text">Count-in</span><span class="tb-glyph mono" aria-hidden="true">1234</span></button>
-    <button type="button" class="tb-btn lamp-toggle" id="clickToggleBtn" aria-pressed="false" aria-label="Metronome click" title="Metronome click (M)"><span class="lamp" aria-hidden="true"></span><span class="tb-text">Click</span><span class="tb-glyph" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M5.5 1.5h5l3 13h-11l3-13ZM8 12l4-8.5M3.5 11h9"/></svg></span></button>
+    <details class="playback-options" id="playbackOptions">
+      <summary aria-label="Playback options" title="Playback options">
+        <svg width="21" height="21" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="5" cy="12" r="1.65"/><circle cx="12" cy="12" r="1.65"/><circle cx="19" cy="12" r="1.65"/></svg>
+      </summary>
+      <div>
+        <button type="button" class="tb-btn lamp-toggle" id="countInToggleBtn" aria-pressed="false" aria-label="Count-in" title="One bar of clicks before playback"><span class="lamp" aria-hidden="true"></span><span class="tb-text">Count-in</span><span class="tb-glyph mono" aria-hidden="true">1234</span></button>
+        <button type="button" class="tb-btn lamp-toggle" id="clickToggleBtn" aria-pressed="false" aria-label="Metronome click" title="Metronome click (M)"><span class="lamp" aria-hidden="true"></span><span class="tb-text">Click</span></button>
+      </div>
+    </details>
   </div>
 </footer>
 <p class="sr-only" id="soundStatus" role="status"></p>
@@ -1434,7 +1473,7 @@ a.hdr-btn { transition: background-color 120ms ease; }
         <div class="kbd-row"><span>Loop a focused section</span><kbd>Shift + Enter</kbd></div>
       </div>
       <ul class="tips-list">
-        <li>Play the lit markers. Outlines fade in ahead of the beat. A moving light connects positions for the same finger. Twin side bars mean keep the finger down. Pick again if the tab calls for it.</li>
+        <li>Play the lit markers. Outlines fade in ahead of the beat. A glowing line guides the same finger to its next position. Twin side bars mean keep the finger down. Pick again if the tab calls for it.</li>
         <li>Choose Frets, Notes or Fingers above the neck. In Fingers, 0 is open, T is thumb, 1–4 run from index to pinky and a dash means unknown. “Suggested” marks estimated fingering. Pause for movement details.</li>
         <li>Use − and + to change speed by five percentage points. Select the percentage for presets, a precise slider, or a typed value from 25% to 125%. Choose 100% to restore the original speed.</li>
         <li>When paused, use Previous note and Next note to study one note or chord at a time.</li>
@@ -1447,7 +1486,7 @@ a.hdr-btn { transition: background-color 120ms ease; }
       <details>
         <summary>Licenses and source</summary>
         <p>The Guitar Puuro application code, build script, and original Puuro Warm-up exercise are licensed under the GNU General Public License version 3 only (GPL-3.0-only), without warranty.</p>
-        <p>Local preview. The matching source is in the project folder with app.html and build.py.</p>
+        <p>For the matching source and build instructions, open the <a href="https://github.com/akaraoglu/guitar_puuro/releases/tag/v1.1.0">Guitar Puuro v1.1.0 release</a> and choose <strong>Source code</strong> under Assets.</p>
         <p><a href="https://github.com/akaraoglu/guitar_puuro">Guitar Puuro project repository</a></p>
         <pre style="white-space: pre-wrap">{{LICENSES}}</pre>
       </details>
@@ -1505,7 +1544,7 @@ const DEMO = {
     countIn: Boolean(saved.countIn),
     follow: saved.follow !== false,
     view: saved.view || 'Tab',
-    sidebarRail: saved.sidebarRail === true,
+    sidebarRail: saved.sidebarRail !== false,
     instrumentsOpen: false,
     tuningFilter: 'ALL',
     searchQuery: '',
@@ -1597,8 +1636,8 @@ const DEMO = {
 
   function scoreLayout() {
     return shortLandscape.matches
-      ? { scale: 0.8, padding: [10, 4, 10, 4] }
-      : { scale: 1, padding: [35, 35, 35, 35] };
+      ? { scale: 0.8, padding: [8, 3, 8, 3] }
+      : { scale: 1, padding: [25, 16, 25, 24] };
   }
 
   shortLandscape.addEventListener('change', () => {
@@ -1606,6 +1645,11 @@ const DEMO = {
     Object.assign(api.settings.display, scoreLayout());
     api.updateSettings();
     if (api.score) api.render();
+    if (state.scoreReady) {
+      const previousScroll = neckScroll.scrollLeft / Math.max(1, el.fretboardSvg.clientWidth);
+      renderFretboardBoard(shownStaff()?.tuning);
+      if (!state.follow) neckScroll.scrollLeft = el.fretboardSvg.clientWidth * previousScroll;
+    }
   });
 
   function applyScoreColors() {
@@ -1635,11 +1679,12 @@ const DEMO = {
     for (const b of document.querySelectorAll('.mode-options button')) {
       b.setAttribute('aria-pressed', String(b.value === state.themeMode));
     }
-    const color = themeColors().main;
-    const icon = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48">
-      <rect width="48" height="48" rx="12" fill="${getComputedStyle(root).getPropertyValue('--bg').trim()}"/>
-      <path d="M14 18q4-3 0-6t1-6M23 17q4-3 0-6t1-6M32 18q4-3 0-6t1-6" fill="none" stroke="${color}" stroke-width="3"/>
-      <path fill="${color}" d="M5 22H43Q42 34 31 38V41H17V38Q6 34 5 22"/>
+    const css = getComputedStyle(root);
+    const background = css.getPropertyValue('--bg').trim();
+    const accent = css.getPropertyValue('--accent').trim();
+    const icon = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" color="${accent}">
+      <rect width="48" height="48" rx="10" fill="${background}"/>
+      ${$('puuroBowl').outerHTML}
     </svg>`;
     document.querySelector('link[rel=icon]').href = 'data:image/svg+xml,' + encodeURIComponent(icon);
     applyScoreColors();
@@ -2071,7 +2116,10 @@ const DEMO = {
       b.type = 'button';
       b.className = 'section-tab';
       b.setAttribute('aria-pressed', 'false');
-      b.innerHTML = `${escapeHtml(sec.name)}<span class="mono">${sec.index + 1}</span>`;
+      const firstBar = sec.index + 1;
+      const lastBar = sec.endIndex + 1;
+      const barsLabel = firstBar === lastBar ? String(firstBar) : `${firstBar}–${lastBar}`;
+      b.innerHTML = `<span class="section-name">${escapeHtml(sec.name)}</span><span class="mono">${barsLabel}</span>`;
       b.title = `Bars ${sec.index + 1}–${sec.endIndex + 1}. Click to jump, double-click or Shift+Enter to loop.`;
       b.addEventListener('click', () => jumpToSection(i));
       b.addEventListener('dblclick', () => loopSection(i));
@@ -2216,7 +2264,8 @@ const DEMO = {
     const nStr = t.length;
     fb.tuning = t;
     neckScroll.scrollLeft = 0;
-    fb.strGap = nStr > 1 ? Math.min(30, 150 / (nStr - 1)) : 30;
+    const span = shortLandscape.matches ? 98 : 144;
+    fb.strGap = nStr > 1 ? Math.min(30, span / (nStr - 1)) : 30;
     const { frets, nutX, boardW, topY } = FB;
     const botY = topY + fb.strGap * (nStr - 1);
     const weights = Array.from({ length: frets }, (_, f) => Math.pow(0.968, f));
@@ -2233,31 +2282,32 @@ const DEMO = {
         <stop stop-color="${color}"/><stop offset=".42" stop-color="${color}" stop-opacity=".9"/>
         <stop offset=".72" stop-color="${color}" stop-opacity=".21"/><stop offset="1" stop-color="${color}" stop-opacity="0"/>
       </radialGradient>
+      <radialGradient id="note-bloom-${id}">
+        <stop stop-color="${color}" stop-opacity=".85"/>
+        <stop offset=".42" stop-color="${color}" stop-opacity=".65"/>
+        <stop offset=".68" stop-color="${color}" stop-opacity=".22"/>
+        <stop offset="1" stop-color="${color}" stop-opacity="0"/>
+      </radialGradient>
+      <linearGradient id="note-face-${id}" x2="0" y2="1">
+        <stop stop-color="${color}" stop-opacity=".48"/>
+        <stop offset=".43" stop-color="${color}" stop-opacity=".27"/>
+        <stop offset="1" stop-color="${color}" stop-opacity=".12"/>
+      </linearGradient>
       <linearGradient id="string-${id}">
         <stop stop-color="${color}"/><stop offset=".21" stop-color="${color}" stop-opacity=".9"/>
         <stop offset="1" stop-color="${color}" stop-opacity=".1"/>
       </linearGradient>`;
     });
     const parts = [`<defs>${glows.join('')}
-      <linearGradient id="facet" x2="0" y2="1">
-        <stop stop-color="#fff" stop-opacity=".76"/><stop offset=".26" stop-color="white" stop-opacity=".2"/>
-        <stop offset=".54" stop-color="white" stop-opacity="0"/><stop offset="1" stop-color="#091826" stop-opacity=".35"/>
-      </linearGradient>
-      <linearGradient id="wire">
-        <stop stop-color="#0c0f13"/><stop offset=".2" stop-color="var(--hardware)"/><stop offset=".42" stop-color="#fffbe9"/>
-        <stop offset=".69" stop-color="#8c8176"/><stop offset="1" stop-color="#110e0e"/>
-      </linearGradient>
       <linearGradient id="neckShade" x2="0" y2="1">
-        <stop stop-color="#070913" stop-opacity=".85"/><stop offset=".1" stop-color="#130f19" stop-opacity=".46"/>
-        <stop offset=".45" stop-color="#140e12" stop-opacity=".22"/><stop offset=".87" stop-color="#100b0b" stop-opacity=".52"/>
-        <stop offset="1" stop-color="#090912" stop-opacity=".86"/>
+        <stop stop-color="#0A0C0D" stop-opacity=".55"/>
+        <stop offset=".18" stop-color="#0A0C0D" stop-opacity=".22"/>
+        <stop offset=".72" stop-color="#0A0C0D" stop-opacity=".13"/>
+        <stop offset="1" stop-color="#0A0C0D" stop-opacity=".54"/>
       </linearGradient>
       <linearGradient id="nut">
-        <stop stop-color="#5a4834"/><stop offset=".3" stop-color="#fff0c5"/><stop offset=".84" stop-color="#d9c19c"/><stop offset="1" stop-color="#675641"/>
-      </linearGradient>
-      <linearGradient id="fretLight" x2="0" y2="1">
-        <stop stop-color="#fff" stop-opacity="0"/><stop offset=".46" stop-color="#fff" stop-opacity=".26"/>
-        <stop offset="1" stop-color="#fff" stop-opacity="0"/>
+        <stop stop-color="#7F7461"/><stop offset=".35" stop-color="#F1E7CD"/>
+        <stop offset="1" stop-color="#B0A080"/>
       </linearGradient>
       <pattern id="winding" width="2.4" height="5" patternUnits="userSpaceOnUse">
         <rect width="2.4" height="5" fill="var(--hardware)"/><path d="M0 5 1 0" stroke="#372912" stroke-opacity=".58"/>
@@ -2273,19 +2323,18 @@ const DEMO = {
     </defs>
     <g transform="translate(${nutX} ${y0})">
       <rect width="${boardW}" height="${height}" fill="var(--fretboard-wood)"/>
-      <rect width="${boardW}" height="${height}" filter="url(#grain)" opacity=".19"/>
+      <rect width="${boardW}" height="${height}" filter="url(#grain)" opacity=".085"/>
       <rect width="${boardW}" height="${height}" fill="url(#neckShade)"/>
-      <path d="M0 0H${boardW}M0 ${height}H${boardW}" stroke="var(--hardware)" stroke-width="1.4" opacity=".8"/>
+      <path d="M0 0H${boardW}M0 ${height}H${boardW}" stroke="var(--hardware)" stroke-width="1" opacity=".45"/>
       <rect x="-4" y="-1" width="6" height="${height + 2}" fill="url(#nut)" rx="1"/>
     </g>`];
     const inlays = [3, 5, 7, 9, 12, 15, 17, 19, 21, 24];
     for (let f = 1; f <= frets; f++) {
       const x = fb.fretX[f].toFixed(1);
       const mid = fbX(f).toFixed(1);
-      parts.push(`<rect x="${x - 2.6}" y="${y0}" width="6" height="${height}" fill="#000" opacity=".25"/>
-        <rect x="${x - 1.6}" y="${y0}" width="3.2" height="${height}" fill="url(#wire)" opacity=".76"/>
-        <rect x="${x - 1.3}" y="${y0}" width="2.6" height="${height}" fill="url(#fretLight)"/>
-        <text x="${mid}" y="${botY + 32}" text-anchor="middle" font-family="var(--font-mono)" font-size="${inlays.includes(f) ? 12 : 10.5}" fill="var(--muted)" opacity="${inlays.includes(f) ? 1 : .64}">${f}</text>`);
+      parts.push(`<path d="M${x} ${y0}v${height}" stroke="#181411" stroke-width="3" opacity=".55"/>
+        <path d="M${x} ${y0}v${height}" stroke="var(--hardware)" stroke-width="1.3" opacity=".62"/>
+        <text class="fret-label${inlays.includes(f) ? ' is-anchor' : ''}" x="${mid}" y="${botY + 32}" text-anchor="middle" font-family="var(--font-mono)" font-size="${inlays.includes(f) ? 12 : 10.5}" fill="var(--muted)" opacity="${inlays.includes(f) ? 1 : .64}">${f}</text>`);
       if (inlays.includes(f)) {
         const ys = f % 12 === 0 ? [topY + (botY - topY) * 0.3, topY + (botY - topY) * 0.7] : [(topY + botY) / 2];
         for (const y of ys) {
@@ -2302,9 +2351,9 @@ const DEMO = {
       const weight = .95 + (s - 1) * 1.9 / nStr;
       const wound = s > nStr / 2;
       parts.push(`<path d="M${nutX} ${y + 1.4}h${boardW}" stroke="#120e09" stroke-width="${weight + 1}" opacity=".66"/>
-        <path d="M${nutX} ${y}h${boardW}" stroke="${wound ? 'url(#winding)' : '#f6f1db'}" stroke-width="${weight}" opacity=".68"/>
-        <path d="M${nutX} ${y - weight * .28}h${boardW}" stroke="white" stroke-width=".45" opacity=".45"/>`);
-      parts.push(`<text x="14" y="${y + 4}" text-anchor="middle" font-family="var(--font-mono)" font-size="11" font-weight="700" fill="var(--muted)">${midiName(t[s - 1])}</text>`);
+        <path d="M${nutX} ${y}h${boardW}" stroke="${wound ? 'url(#winding)' : '#f6f1db'}" stroke-width="${weight}" opacity=".61"/>
+        <path d="M${nutX} ${y - weight * .28}h${boardW}" stroke="white" stroke-width=".45" opacity=".24"/>`);
+      parts.push(`<text class="string-label" x="14" y="${y + 4}" text-anchor="middle" font-family="var(--font-mono)" font-size="11" font-weight="700" fill="var(--muted)">${midiName(t[s - 1])}</text>`);
     }
     parts.push('<g id="fbNotes"></g>');
     el.fretboardSvg.setAttribute('viewBox', `0 0 1040 ${Math.round(botY + 40)}`);
@@ -2478,65 +2527,75 @@ const DEMO = {
     const color = fingerColor(n), ink = 'var(--neck-ink)';
     const lit = current || kind === 'next';
     const label = markerLabel(n);
-    const width = n.fret ? fb.fretX[n.fret] - fb.fretX[n.fret - 1] : 34;
-    const size = Math.min(1, fb.strGap / 27) * (lit ? 1 : .86);
+    const width = n.fret ? fb.fretX[n.fret] - fb.fretX[n.fret - 1] : current ? 38 : 34;
+    const baseSize = Math.min(1, fb.strGap / (shortLandscape.matches ? 22 : 27));
+    const size = current ? Math.min(baseSize * 1.12, (fb.strGap - 1) / 22) : baseSize * (lit ? 1 : .86);
     const span = Math.min(size, (width - 4) / (held ? 39 : 31));
-    const face = 'M-9-11H9L14-6V6L9 11H-9L-14 6V-6Z';
+    const id = lightId(n);
+    const face = current
+      ? 'M-8-10H8Q9.3-10 10.2-9L12-7.2Q13-6.2 13-4.8V4.8Q13 6.2 12 7.2L10.2 9Q9.3 10 8 10H-8Q-9.3 10-10.2 9L-12 7.2Q-13 6.2-13 4.8V-4.8Q-13-6.2-12-7.2L-10.2-9Q-9.3-10-8-10Z'
+      : 'M-8-10H8Q13-10 13-5V5Q13 10 8 10H-8Q-13 10-13 5V-5Q-13-10-8-10Z';
     return `<g class="fb-${kind}" transform="translate(${fbX(n.fret)} ${fbY(n.string)}) scale(${span} ${size})" color="${color}">
-      ${lit || past ? `<circle class="fb-glow" transform="scale(.94 .72)" r="27" fill="url(#glow-${lightId(n)})"/>` : ''}
+      ${lit || past ? `<circle class="fb-glow" transform="scale(.94 .72)" r="27" fill="url(#${current ? 'note-bloom' : 'glow'}-${id})"/>` : ''}
       ${held ? `<g class="fb-hold" stroke-linecap="round">
         <path d="M-17-7V7M17-7V7" stroke="${ink}" stroke-width="5"/>
         <path d="M-17-6V6M17-6V6" stroke="currentColor" stroke-width="2"/>
       </g>` : ''}
-      <path d="${face}" fill="${current || past ? color : ink}" stroke="${ink}" stroke-width="3" stroke-linejoin="round"/>
-      ${current ? `<path d="${face}" fill="url(#facet)" stroke="currentColor" stroke-width="1.4"/>
-        <path d="M-12-5-8-9H8L12-5" stroke="#fff" opacity=".75" fill="none"/>
-        <path d="M-12 6-9 9H9L12 6" stroke="${ink}" opacity=".24" fill="none"/>`
+      <path d="${face}" fill="${past ? color : ink}" stroke="${ink}" stroke-width="${current ? 2.5 : 3}" stroke-linejoin="round"/>
+      ${current ? `<path d="${face}" fill="url(#note-face-${id})" stroke="currentColor" stroke-width="1.35"/>
+      <path d="M-10-8.7L-9.5-9.2Q-8.9-10-8-10H8Q8.9-10 9.5-9.2L10-8.7" stroke="#fffaf0" stroke-opacity=".72" stroke-width=".9" stroke-linecap="round" fill="none"/>`
         : past ? '' : `<path d="${face}" stroke="currentColor" stroke-width="${lit ? 1.9 : 1.35}" fill="none"/>`}
-      <text y=".35em" font-size="${label.length > 1 ? 13 : 15}" fill="${current || past ? ink : color}">${label}</text>
+      <text y=".35em" font-size="${label.length > 1 ? 13 : 15}" font-weight="${current ? 800 : 750}" fill="${current ? '#fffaf0' : past ? ink : color}">${label}</text>
     </g>`;
   }
 
   function drawTravel({ a, b }) {
     const x = fbX(a.fret), y = fbY(a.string);
     const dx = fbX(b.fret) - x, dy = fbY(b.string) - y;
-    const lift = Math.min(38, Math.abs(dx) * .46);
-    const bow = x > 1000 ? -34 : x < 60 || dy > 0 ? 34 : -34;
-    const cx = dx / 2 + (dx ? 0 : bow);
+    const lift = Math.min(26, Math.abs(dx) * .35);
+    const bow = Math.min(24, Math.abs(dy) * .6);
+    const bowDirection = x > 1000 || (x >= 60 && dy < 0) ? -1 : 1;
+    const cx = dx / 2 + (dx ? 0 : bow * bowDirection);
     const cy = dy / 2 + (dy ? 0 : a.string > fb.tuning.length / 2 ? -lift : lift);
     const path = `M0 0 Q${cx} ${cy} ${dx} ${dy}`;
     const color = fingerColor(a);
     return `<g class="fb-travel" transform="translate(${x} ${y})" stroke="${color}" fill="none" stroke-linecap="round">
-      <path d="${path}" stroke-width="1.65" opacity=".64"/>
+      <path class="fb-route" d="${path}" stroke-width="1.65" opacity=".58"/>
       <g class="fb-spark" opacity="0">
-        <path d="${path}" stroke-width="7" opacity=".26"/>
-        <path d="${path}" stroke-width="3.2"/>
+        <path class="fb-wake" d="${path}" stroke-width="2.4" opacity=".62"/>
+        <path class="fb-halo" d="${path}" stroke-width="6" opacity=".24"/>
+        <path class="fb-bright" d="${path}" stroke-width="2.8"/>
         <g stroke="none">
-          <circle r="20" fill="url(#glow-${lightId(a)})"/>
-          <circle r="5.5" fill="${color}"/><circle r="3.3" fill="white"/>
+          <circle r="14" fill="url(#glow-${lightId(a)})"/>
+          <circle r="3.6" fill="${color}"/><circle r="1.7" fill="white"/>
         </g>
       </g>
     </g>`;
   }
 
-  function animateTravel(spark) {
-    const [glow, tail, head] = spark.children;
-    const length = tail.getTotalLength();
-    const rim = Math.min(13, length * .32);
-    return progress => {
-      if (progress <= 0) {
+  function animateTravel(connection) {
+    const [route, spark] = connection.children;
+    const [wake, halo, bright, head] = spark.children;
+    const length = route.getTotalLength();
+    const rim = Math.min(12, length * .27);
+    return (progress, stationary) => {
+      const reveal = clampUnit(progress / .34);
+      route.setAttribute('opacity', stationary ? .58 : .08 + .47 * reveal);
+      const pass = clampUnit((progress - .24) / .76);
+      if (stationary || pass <= 0) {
         if (spark.getAttribute('opacity') !== '0') spark.setAttribute('opacity', 0);
         return;
       }
-      const t = progress * progress * (3 - 2 * progress);
-      const distance = rim + (length - rim * 2) * t;
-      const { x, y } = tail.getPointAtLength(distance);
+      const weight = pass * pass * (3 - 2 * pass);
+      const distance = rim + (length - rim * 2) * weight;
+      const { x, y } = route.getPointAtLength(distance);
       head.setAttribute('transform', `translate(${x} ${y})`);
-      spark.setAttribute('opacity', Math.min(1, 7 * progress, 1.5 - t));
-      const trail = Math.min(48, length * .28, distance) * Math.min(1, 3 * (1 - progress));
-      const dash = `0 ${distance - trail} ${trail} ${length}`;
-      glow.setAttribute('stroke-dasharray', dash);
-      tail.setAttribute('stroke-dasharray', dash);
+      spark.setAttribute('opacity', clampUnit(pass * 12) * (1 - .32 * clampUnit((pass - .9) * 10)));
+      wake.setAttribute('stroke-dasharray', `${distance} ${length}`);
+      const nearHead = Math.min(64, length * .44, distance);
+      const dash = `0 ${distance - nearHead} ${nearHead} ${length}`;
+      halo.setAttribute('stroke-dasharray', dash);
+      bright.setAttribute('stroke-dasharray', dash);
     };
   }
 
@@ -2610,9 +2669,7 @@ const DEMO = {
     const fretLights = positions.map(fret => {
       const x = fb.fretX[fret - 1], width = fb.fretX[fret] - x;
       const y = fbY(fb.tuning.length);
-      return `<rect x="${x + 2}" y="${FB.topY - 13}" width="${width - 4}" height="${y - FB.topY + 26}" fill="var(--hardware)" opacity=".095"/>
-        <rect x="${fbX(fret) - 11}" y="${y + 17}" width="22" height="20" rx="4" fill="var(--accent)"/>
-        <text x="${fbX(fret)}" y="${y + 32}" fill="var(--on-accent)">${fret}</text>`;
+      return `<rect class="fb-fret" x="${x + 2}" y="${FB.topY - 13}" width="${width - 4}" height="${y - FB.topY + 26}" fill="var(--hardware)" opacity=".095"/>`;
     });
     fb.notesLayer.innerHTML = fretLights.join('') + now.map(drawString).join('') +
       moves.map(drawTravel).join('') + marks.map(m => drawMarker(m.n, m.kind)).join('') +
@@ -2626,12 +2683,12 @@ const DEMO = {
 
     const select = selector => [...fb.notesLayer.querySelectorAll(selector)];
     const lights = select('.fb-now .fb-glow');
-    const sparks = select('.fb-spark').map(animateTravel);
+    const fingerTrails = select('.fb-travel').map(animateTravel);
     select('.fb-next, .fb-ahead, .fb-past').forEach((el, i) => {
       marks[i].el = el;
       marks[i].glow = el.querySelector('.fb-glow');
     });
-    return { current, now, next, end, marks, lights, sparks, range, playing: state.isPlaying };
+    return { current, now, next, end, marks, lights, fingerTrails, range, playing: state.isPlaying };
   }
 
   function scheduleScoreFollow() {
@@ -2689,12 +2746,14 @@ const DEMO = {
         scene.range?.startTick !== range?.startTick || scene.range?.endTick !== range?.endTick) {
       fb.scene = prepareScene(frames, lo, range);
     }
-    const { current, now, next, end, marks, lights, sparks } = fb.scene;
+    const { current, now, next, end, marks, lights, fingerTrails } = fb.scene;
     const ms = tickToMs(tick);
     const speed = state.speedPct / 100;
     const duration = current && end > current.ms ? Math.min(380 * speed, (end - current.ms) * .68) : 0;
     const travel = duration && !reducedMotion.matches ? clampUnit(1 - (end - ms) / duration) : 0;
-    for (const animate of sparks) animate(travel);
+    const stationaryTrails = !state.isPlaying || reducedMotion.matches;
+    const approach = duration && !stationaryTrails ? clampUnit(1 - (end - ms) / (duration * 1.3)) : 0;
+    for (const animate of fingerTrails) animate(approach, stationaryTrails);
     for (const mark of marks) {
       const past = mark.kind === 'past';
       const age = ms - mark.ms;
@@ -2926,7 +2985,6 @@ const DEMO = {
     const pct = state.speedPct;
     const bpm = state.scoreReady ? Math.round((state.tempo || api.score.tempo) * pct / 100) : '–';
     const tempo = bpm + ' BPM';
-    $('tempoReadout').textContent = bpm;
     $('speedTempo').textContent = tempo;
     $('speedBpm').textContent = tempo;
     $('speedToggle').setAttribute('aria-label', `Playback speed, ${pct}%, ${tempo}`);
@@ -2985,8 +3043,15 @@ const DEMO = {
   function dismissSpeedPanel(e) {
     if (!el.speedPanel.hidden && !$('speedControl').contains(e.target)) showSpeedPanel(false);
   }
-  document.addEventListener('pointerdown', dismissSpeedPanel);
-  document.addEventListener('focusin', dismissSpeedPanel);
+  const playbackOptions = $('playbackOptions');
+  document.addEventListener('pointerdown', e => {
+    dismissSpeedPanel(e);
+    if (!playbackOptions.contains(e.target)) playbackOptions.open = false;
+  });
+  document.addEventListener('focusin', e => {
+    dismissSpeedPanel(e);
+    if (!playbackOptions.contains(e.target)) playbackOptions.open = false;
+  });
 
   el.playPauseBtn.addEventListener('click', togglePlay);
   el.stopBtn.addEventListener('click', () => { if (!isDisabled(el.stopBtn)) api.stop(); });
@@ -3034,8 +3099,8 @@ const DEMO = {
     el.sidebar.classList.toggle('is-rail', rail);
     el.sidebarBody.hidden = rail;
     el.sidebarToggle.setAttribute('aria-expanded', String(!rail));
-    el.sidebarToggle.setAttribute('aria-label', rail ? 'Show song list' : 'Hide song list');
-    el.sidebarToggle.title = rail ? 'Show song list' : 'Hide song list';
+    el.sidebarToggle.setAttribute('aria-label', rail ? 'Open song library' : 'Collapse song library');
+    el.sidebarToggle.title = rail ? 'Open song library' : 'Collapse song library';
   }
   el.sidebarToggle.addEventListener('click', () => {
     state.sidebarRail = !state.sidebarRail;
@@ -3047,15 +3112,22 @@ const DEMO = {
   function drawerOpen() { return el.sidebar.classList.contains('is-open'); }
   function syncDrawerInert() {
     const mobile = mobileQuery.matches;
-    el.sidebar.inert = mobile && !drawerOpen();
-    if (!mobile) { el.sidebar.classList.remove('is-open'); el.drawerBackdrop.classList.remove('is-open'); }
+    const open = mobile && drawerOpen();
+    el.sidebar.inert = mobile && !open;
+    $('main-workspace').inert = open;
+    document.querySelector('.transport-bar').inert = open;
+    document.querySelector('.skip-link').inert = open;
+    el.openDrawerBtn.setAttribute('aria-expanded', String(open));
+    if (!mobile) {
+      el.sidebar.classList.remove('is-open');
+      el.drawerBackdrop.classList.remove('is-open');
+    }
     applySidebarRail();
   }
   function openDrawer() {
     el.sidebar.classList.add('is-open');
     el.drawerBackdrop.classList.add('is-open');
-    el.openDrawerBtn.setAttribute('aria-expanded', 'true');
-    el.sidebar.inert = false;
+    syncDrawerInert();
     const selected = el.songList.querySelector('[aria-current="true"]');
     (selected || el.loadFileBtn).focus();
   }
@@ -3063,11 +3135,11 @@ const DEMO = {
     if (!drawerOpen()) return;
     el.sidebar.classList.remove('is-open');
     el.drawerBackdrop.classList.remove('is-open');
-    el.openDrawerBtn.setAttribute('aria-expanded', 'false');
     syncDrawerInert();
     el.openDrawerBtn.focus();
   }
   el.openDrawerBtn.addEventListener('click', openDrawer);
+  $('closeDrawerBtn').addEventListener('click', closeDrawer);
   el.drawerBackdrop.addEventListener('click', closeDrawer);
   mobileQuery.addEventListener('change', syncDrawerInert);
 
@@ -3120,8 +3192,21 @@ const DEMO = {
   // ---------- Keyboard ----------
   document.addEventListener('keydown', e => {
     if (document.querySelector('dialog[open]') || e.defaultPrevented) return;
+    if (drawerOpen()) {
+      if (e.key === 'Escape') {
+        e.preventDefault();
+        closeDrawer();
+      }
+      return;
+    }
     const a = document.activeElement;
     const tag = a ? a.tagName : '';
+    if (e.key === 'Escape' && playbackOptions.open) {
+      e.preventDefault();
+      playbackOptions.open = false;
+      playbackOptions.querySelector('summary').focus();
+      return;
+    }
     if (e.key === 'Escape' && !el.speedPanel.hidden) {
       e.preventDefault();
       el.speedEntry.value = state.speedPct;
@@ -3134,8 +3219,7 @@ const DEMO = {
       return;
     }
     if (e.key === 'Escape') {
-      if (drawerOpen()) closeDrawer();
-      else if (state.focus) toggleFocus();
+      if (state.focus) toggleFocus();
       else if (state.loop) clearLoop();
       else if (api && state.scoreReady) api.stop();
       return;

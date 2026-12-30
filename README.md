@@ -8,14 +8,14 @@ Guitar Puuro is a browser-based guitar practice player. It opens with an origina
 
 The hosted player and the offline download use the same standalone HTML file. The first load is about 53 MiB because the demo and sounds are included. To practice without internet access, save `guitar-puuro.html` and open it directly in your browser.
 
-Tap or click **Play** when the sounds finish loading.
+Tap or click **Play** when the sounds finish loading. Open **Library** to browse songs or import your own tabs.
 
 - **Open song folder** adds `.gp`, `.gpx`, `.gp5`, `.gp4`, and `.gp3` tabs from the selected folder and its subfolders. Click a song in the sidebar to open it. Choosing another folder replaces the library for that session.
 - **Add files** accepts the same tab formats and works on devices that only offer a file picker. You can add several tabs at once or open a single tab directly. The imported library resets when you reload the page.
 - **Instruments → Load SoundFont** opens an `.sf2` or `.sf3` file. **Use default sounds** restores MuseScore General Lite. Reloading starts with the default sounds.
 - The app reads local tabs and SoundFonts in your browser. It stores player preferences on your device.
 
-### Studio controls in the local preview
+### Studio controls
 
 Open **Appearance** using the theme name in the top right or the steaming bowl on a phone. The player starts in **Vintage** dark. Choose Vintage, Metal, Grunge, Rock or Pop and switch between light and dark. The finish changes the colors, wood, hardware and inlays while your sound stays the same. The browser remembers your choice when local storage is available.
 
@@ -23,9 +23,10 @@ Open **Appearance** using the theme name in the top right or the steaming bowl o
 - Turn on **Follow** to scroll the score and keep active frets in view. Turn it off to explore the neck manually.
 - Switch the fretboard between **Frets**, **Notes** and **Fingers**. In Fingers view, 1–4 run from index to pinky, T means thumb, 0 means open string and a dash means the finger is unknown. **Suggested** means the player inferred at least one fingering.
 - Play the filled markers and look ahead to the outlines. A moving light traces a change of position for the same finger. Side bars mean keep the finger down. Pause to read the next move. S2 means string 2.
-- When paused, use **Previous note** and **Next note** beside the phrase controls, or press **,** and **.**, to step through notes and chords. If a loop is active, stepping stops at its boundaries.
+- When paused, use **Previous note** and **Next note** beneath the fretboard, or press **,** and **.**, to step through notes and chords. If a loop is active, stepping stops at its boundaries.
 - Tap the speed percentage to pick a preset, drag the slider or enter a value from 25% to 125%. The − and + buttons change speed by five percentage points. The BPM display follows tempo changes in the score.
 - Select **Loop** to repeat the current section or the whole song if there are no sections. Select it again to clear the loop.
+- Open **Playback options** beside the speed control to set the count-in or metronome.
 - Open **Song files** for GP and MIDI downloads and any lesson or backing track links.
 
 ### Add song names and YouTube links
